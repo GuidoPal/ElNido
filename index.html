@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nido</title>
-<!--PWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8b5a34">
+<!--PWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nido">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><!--PWA-END-->
@@ -347,6 +347,100 @@ html.realm .note small,html.realm .note .ic{color:#6e5838}
 html.realm .note .cm{background:rgba(140,100,40,.12);color:#3a2915}
 html.realm .note input{background:#fffaf0;border-color:#d8c290;color:#3a2915}
 html.realm .note .chip.a{background:#d3e6c1;color:#2c3b1f}html.realm .note .chip.b{background:#f7e6ae;color:#4a3608}
+/* v3: chip de usuario, avatares, títulos, jefe, tipografía */
+.who .me{display:flex;align-items:center;gap:7px;opacity:1;border-color:#fff7e0;padding:3px 12px 3px 4px;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.who .me:not(:has(.ava)){padding-left:13px}
+.who .me .ava{border-radius:50%;flex:none;box-shadow:0 0 0 1.5px rgba(255,247,224,.9)}
+.who .me .mnm{font-weight:800}
+.who .me .wl{display:inline-flex;gap:6px;padding-left:7px;border-left:1px solid rgba(51,41,29,.25)}
+.who .me::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:rgba(51,41,29,.55);border-radius:2px}
+.who .me.holding::after{width:100%;transition:width .65s linear}
+.swu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
+.swb{border:2px solid var(--line);border-radius:18px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 15px var(--sans);color:var(--ink);cursor:pointer;background:var(--card)}
+.swb.a.on{border-color:var(--a);background:var(--as)}.swb.b.on{border-color:var(--b);background:var(--bs)}
+.dk .swb.on{color:var(--ink)}.swb small{font-size:12px;color:var(--mut)}.swb .ava{border-radius:50%}
+.avw{position:relative;width:66px;height:66px;margin-bottom:6px}
+.avw .ava{border-radius:50%;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--a)}
+.hero.b .avw .ava{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--b)}
+.hero.framed .avw .ava{box-shadow:0 0 0 3px #f4cf5c,0 0 0 5px #c9921a}
+.shd{position:absolute;left:-6px;bottom:-4px;width:26px;height:28px;display:grid;place-items:center;color:#fff7e0;background:#4f7d38;clip-path:path('M13 0L26 4V15C26 22 20 26 13 28C6 26 0 22 0 15V4Z')}
+.hero.b .shd{background:#b8860b}
+.avw .pet{right:-6px;bottom:-4px;box-shadow:0 0 0 2px var(--card)}
+.lvl{font:700 11.5px var(--sans);letter-spacing:.6px;text-transform:uppercase;color:#8a5d0a;background:#f7e3a3;border-radius:8px;padding:1px 8px;margin:2px 0}
+.dk .lvl{background:#4d3a14;color:#f4cf5c}
+.hprev{display:flex;align-items:center;gap:14px;margin:2px 0 12px;padding:10px;border-radius:16px;background:var(--glass2)}
+.hprev .ava{border-radius:50%}.hprev b{display:block;font:700 19px 'Cinzel',Georgia,serif}.hprev small{color:var(--mut);font-size:13px}
+.flab{display:block;font:800 12px var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--mut);margin:12px 2px 6px}
+.seg.sx{margin-bottom:4px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rb{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 12.5px var(--sans);color:var(--ink);cursor:pointer}
+.rb .ava{border-radius:50%}.rb.on{border-color:#c9921a;background:#f7e3a3}.dk .rb.on{background:#4d3a14}
+.titles .tl-rule{margin:4px 0 2px;font-size:13.5px;line-height:1.45}
+.tl-r{display:grid;grid-template-columns:1fr auto;gap:0 8px;width:100%;padding:7px 9px;border-radius:12px;border:1px solid var(--line);margin-bottom:5px}
+.tl-r span{font-weight:700;font-size:14px}.tl-r b{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut)}.tl-r em{grid-column:1/-1;font:600 16px/1.1 var(--hand);color:#8a5d0a}
+.tl-r.on{background:#f7e3a3;border-color:#c9921a}.dk .tl-r.on{background:#4d3a14}.dk .tl-r em{color:#f4cf5c}
+.tl-tab{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.tl-x{border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:left}.tl-x b{display:block;font:600 16px/1.1 var(--hand)}.tl-x small{display:block;font-size:12px;line-height:1.3;margin-top:2px}
+.tl-x.on{background:#f7e3a3;border-color:#c9921a}.dk .tl-x.on{background:#4d3a14}
+.hp{position:relative;height:18px;border-radius:9px}.hp i{border-radius:9px}
+.hp span{position:absolute;inset:0;display:grid;place-items:center;font:800 11.5px var(--sans);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.55);font-variant-numeric:tabular-nums}
+.dmg{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}.dmg .chip{font:700 12px var(--sans);color:#33291d;border-radius:10px;padding:2px 8px}
+.bs{display:block;line-height:1.45;font-size:13px}
+.bhow{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.bhow summary{cursor:pointer;font:700 13.5px var(--sans);color:var(--icon);list-style:none;display:flex;align-items:center;gap:6px}
+.bhow summary::-webkit-details-marker{display:none}.bhow summary::before{content:"▸";transition:transform .2s}.bhow[open] summary::before{transform:rotate(90deg)}
+.bhow ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink)}
+/* tipografía y detalles medievales */
+html.realm main h2{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.6px}
+html.realm main h2::before,html.realm main h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--wood) 30%,var(--wood) 70%,transparent);opacity:.55}
+html.realm main h2::before{max-width:22px}
+html.realm .amt,html.realm .tot,html.realm .pc,html.realm .purse,html.realm .debt big{font-variant-numeric:tabular-nums lining-nums}
+html.realm .fab{background:radial-gradient(circle at 38% 32%,#d0563a,#9c2e1c 70%);color:#fff2dc;box-shadow:0 0 0 3px rgba(122,32,18,.35),0 4px 0 #5e1a0e,0 8px 14px var(--sh)}
+html.realm .go:not(.mana):not(.confirm){box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 0 rgba(0,0,0,.18)}
+html.realm .item small,html.realm .tt{font-size:12px!important}
+.dk .bhow ul{color:var(--ink)}
+/* v4: sprites pixelados */
+.ava.px{border-radius:12px;image-rendering:pixelated}
+.who .me .ava.head{border-radius:50%}
+.avw{width:auto;height:auto;cursor:default}.avw[role=button]{cursor:pointer}
+.avw .ava{border-radius:14px;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--a)}
+.hero.b .avw .ava{border-radius:14px;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--b)}
+.hero.framed .avw .ava{box-shadow:0 0 0 2px #f4cf5c,0 0 0 5px #c9921a}
+.shd{left:-8px;top:-6px;bottom:auto}
+.nop{width:30px;height:30px;display:grid;place-items:center;color:var(--mut)}
+.hedit .flab{margin-top:10px}
+.hprev{align-items:flex-start}.hprev .ava{border-radius:16px;flex:none;box-shadow:0 0 0 3px var(--a)}.hprev.b .ava{box-shadow:0 0 0 3px var(--b)}.hprev.framed .ava{box-shadow:0 0 0 2px #f4cf5c,0 0 0 5px #c9921a}
+.hpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1}.hpi .flab{margin:0 0 2px}
+.hname{width:100%;font:700 19px 'Cinzel',Georgia,serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:5px 8px}
+.hpi .xpbar.xs{width:100%;align-self:stretch}.hpi em{font:600 18px/1.1 var(--hand);color:#8a5d0a;margin-top:2px}.dk .hpi em{color:#f4cf5c}.hpi small{font-size:12.5px}.hxp{color:var(--mut)}
+.free{display:flex;align-items:center;gap:6px;margin:0;font:700 13px var(--sans);color:var(--a)}
+.flab small{text-transform:none;letter-spacing:0;font-weight:600}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ib{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11.5px/1.15 var(--sans);color:var(--ink);cursor:pointer;text-align:center}
+.ib.on{border-color:#c9921a;background:#f7e3a3}.dk .ib.on{background:#4d3a14}
+.ib svg,.iic.px svg{image-rendering:pixelated}
+.seg.pets button{font-size:12.5px;padding:7px 2px;gap:3px}
+.frm{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 14px var(--sans);margin-top:4px}
+.item.hedit,.item.ghead{grid-column:1/-1;align-items:stretch;text-align:left}
+.item.ghead{background:none;border:0;padding:4px 2px 0}.item.ghead b{font:700 15px 'Cinzel',Georgia,serif}
+.hedr{display:flex;gap:12px;align-items:center}.hedr div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.hedr .ava{border-radius:12px;flex:none}.hedr .go{margin-top:4px}
+.pr2.gr{color:var(--a)}
+.titles details{width:100%}.titles summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.titles summary::-webkit-details-marker{display:none}
+.titles summary::after{content:"▸";margin-left:auto;color:var(--mut);transition:transform .2s}.titles details[open] summary::after{transform:rotate(90deg)}
+.tsum{font:600 16px/1.1 var(--hand);color:#8a5d0a;background:#f7e3a3;border-radius:10px;padding:2px 8px}.dk .tsum{background:#4d3a14;color:#f4cf5c}
+/* v5: compra de artículos y oferta */
+.ib{position:relative}
+.ib.lock>svg,.ib.lock .nop{opacity:.75}
+.ib .pq{font:800 11px var(--sans);font-style:normal;color:#3d82b8;display:inline-flex;align-items:center;gap:2px}
+.dk .ib .pq{color:#8cc4ef}.ib .pq s{color:var(--mut);font-weight:600}
+.ib.arm{border-color:#3d82b8;background:#e3f0fa}.dk .ib.arm{background:#1f3242}.ib.arm .pq{color:#1f5f94}.dk .ib.arm .pq{color:#bfe0fa}
+.ib.sale{border-color:#c9921a;border-style:dashed}
+.ib .off{position:absolute;top:-7px;right:-4px;font:800 10.5px var(--sans);font-style:normal;background:#b3341f;color:#fff;border-radius:8px;padding:1px 5px}
+.saleb{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;padding:7px 9px;border-radius:12px;background:#f7e3a3;color:#5a3d06;font-size:13px;line-height:1.35}
+.dk .saleb{background:#4d3a14;color:#f4cf5c}.saleb svg{flex:none;margin-top:1px}
+.tl-x .tof{color:#8a5d0a;font-weight:700;margin-top:3px}.dk .tl-x .tof{color:#f4cf5c}
+.frm small{font-weight:600;color:var(--mut)}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 </style></head>
 <body><div class="app">
@@ -450,7 +544,7 @@ function werr(e){toast(e&&e.code=='permission-denied'?'No tenés permiso para gu
 function put(k,o,id){o.id=id||rid();o.ts=Date.now();if(!db){if(!S[k].some(x=>x.id==o.id))S[k].unshift(o);return view()}db.doc(k+'/'+o.id).set(o).catch(werr)}
 function patch(k,id,f){if(!db){const x=S[k].find(x=>x.id==id);if(x)Object.assign(x,f);return view()}db.doc(k+'/'+id).update(f).catch(werr)}
 function rm(k,id){if(!db){S[k]=S[k].filter(x=>x.id!=id);return view()}db.doc(k+'/'+id).delete().catch(werr)}
-function setCfg(f){Object.assign(T,f);if(db)db.doc('cfg/app').set({title:T.title,sub:T.sub}).catch(werr)}
+function setCfg(f){Object.assign(T,f);if(db)db.doc('cfg/app').set({title:T.title,sub:T.sub},{merge:true}).catch(werr)}
 function setMe(k){me=k;if(db&&uid)db.doc('profiles/'+uid).set({me:k}).catch(()=>{});view()}
 const pctB=e=>e.pb!=null?e.pb:(e.sp=='half'?50:e.sp=='a'?0:100);
 const isPay=e=>e.k=='pay'||(e.t=='Cierre de cuentas'&&((e.by=='a'&&pctB(e)==100)||(e.by=='b'&&pctB(e)==0)));
@@ -475,8 +569,8 @@ return `<div class="row tk ${t.by}${d?' done':''}${fut?' fut':''}"><button class
 const cms=n=>[...(n.c||[]),...S.cm.filter(c=>c.nid==n.id).sort((x,y)=>(x.ts||0)-(y.ts||0))];
 function ntCard(n,i=0){return `<div class="card note ${n.by} ${i%2?'tr':'tl'}"><small>${chip(n.by)} ${fd(n.d)}</small><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>${pics(n)}${cms(n).map(c=>`<div class="cm ${c.by}"><b>${P[c.by]}:</b> ${esc(c.x)}</div>`).join('')}<div class="cin"><input id="ci${n.id}" placeholder="Comentar como ${P[me]}" aria-label="Comentario"><button class="go" onclick="cmt('${n.id}')" aria-label="Enviar">${ic('send',18)}</button></div><div class="acts"><button class="ic" onclick="arch('${n.id}')">${ic(n.arc?'unarc':'arc',16)}${n.arc?'Desarchivar':'Archivar'}</button>${trash('nt',n.id)}</div></div>`}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
-function thm(){const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;document.documentElement.classList.toggle('dk',n=='dark');try{localStorage.setItem('nido-theme',n)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=n=='dark'?'#3f2716':'#8b5a34';hdr()}
-function hdr(){const dk=isDark();$('#hd').innerHTML=`${BRANCH}<h1 id="ti" tabindex="0" role="button" onclick="edit('title')" onkeydown="if(event.key=='Enter')edit('title')">${esc(T.title)}<span class="pe">${ic('pencil',13)}</span></h1><p id="su" tabindex="0" role="button" onclick="edit('sub')" onkeydown="if(event.key=='Enter')edit('sub')">${esc(T.sub)}<span class="pe">${ic('pencil',12)}</span></p><div class="who"><span>Estás como</span><button class="a${me=='a'?' on':''}" onclick="who('a')">${P.a}${realm?wallet('a'):''}</button><button class="b${me=='b'?' on':''}" onclick="who('b')">${P.b}${realm?wallet('b'):''}</button><button class="rlm${realm?' on':''}" onclick="setRealm(!realm)" aria-pressed="${realm}" aria-label="${realm?'Salir del Modo Reino':'Entrar al Modo Reino'}" title="Modo Reino">${ic('crown',17)}</button><button class="thm" onclick="thm()" aria-label="${dk?'Cambiar a modo día':'Cambiar a modo noche'}">${ic(dk?'sun':'moon',17)}</button>${db?`<button class="out" onclick="logout()">Salir</button>`:''}</div>`}
+function thm(){const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;document.documentElement.classList.toggle('dk',n=='dark');try{localStorage.setItem('nido-theme',n)}catch(e){}applyMode();hdr()}
+function hdr(){const dk=isDark();$('#hd').innerHTML=`${BRANCH}<h1 id="ti" tabindex="0" role="button" onclick="edit('title')" onkeydown="if(event.key=='Enter')edit('title')">${esc(T.title)}<span class="pe">${ic('pencil',13)}</span></h1><p id="su" tabindex="0" role="button" onclick="edit('sub')" onkeydown="if(event.key=='Enter')edit('sub')">${esc(T.sub)}<span class="pe">${ic('pencil',12)}</span></p><div class="who"><button class="me ${me}" id="mebtn" aria-label="${P[me]}. Tocá para editar tu héroe; mantené apretado para cambiar de usuario" title="Tocá: editar héroe · Mantené: cambiar de usuario">${realm?avatar(myCh()||{id:me},26,pbg(me),'head'):''}<span class="mnm">${P[me]}</span>${realm?`<span class="wl">${wallet(me)}</span>`:''}</button><button class="rlm${realm?' on':''}" onclick="setRealm(!realm)" aria-pressed="${realm}" aria-label="${realm?'Salir del Modo Reino':'Entrar al Modo Reino'}" title="Modo Reino">${ic('crown',17)}</button><button class="thm" onclick="thm()" aria-label="${dk?'Cambiar a modo día':'Cambiar a modo noche'}">${ic(dk?'sun':'moon',17)}</button>${db?`<button class="out" onclick="logout()">Salir</button>`:''}</div>`;bindHold()}
 function edit(k){const el=$(k=='title'?'#ti':'#su'),i=document.createElement('input');i.value=T[k];i.className='ed '+(k=='title'?'t':'s');i.maxLength=40;i.setAttribute('aria-label','Editar');el.replaceWith(i);i.focus();i.select();let end=false;const f=s=>{if(end)return;end=true;if(s&&i.value.trim()){setCfg({[k]:i.value.trim()});toast('Guardado')}hdr()};i.onblur=()=>f(true);i.onkeydown=e=>{if(e.key=='Enter')f(true);if(e.key=='Escape')f(false)}}
 function toast(t,c){const e=$('#ts');e.textContent=t;e.className=c||'';e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 const srch=(ph,v,k)=>`<div class="srch">${ic('search',17)}<input id="q" type="search" placeholder="${ph}" value="${esc(v)}" oninput="q[${k}]=this.value;paint()" aria-label="${ph}"></div>`;
@@ -502,7 +596,7 @@ return `<div class="sth"><button class="ic back" onclick="go('ex')">${ic('chevL'
 <h2>Por categoría</h2>${rows.length?`<div class="card chart">${bars}<p class="hint">Tocá una categoría para ver cuánto puso cada uno y cómo varió por mes.</p></div>`:E('plant','No hay gastos en este mes.')}`}
 /* ===== Modo Reino ===== */
 /*RM*/let realm=false;try{realm=localStorage.getItem('nido-realm')=='1'}catch(e){}/*RM-END*/
-let shopT='tree',rwInit=null;
+let shopT='hero',rwInit=null;
 const GOLD={1:5,2:15,3:30},DIF={1:'Fácil',2:'Media',3:'Difícil'},BOSS_HP=150;
 const oth=w=>w=='a'?'b':'a';
 const COIN=(s=14)=>`<svg class="coin" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9b52b" stroke="#9c6b0c" stroke-width="1.6"/><circle cx="12" cy="12" r="6.3" fill="none" stroke="#fbe08a" stroke-width="1.3"/><path d="M12 8.6v6.8" stroke="#9c6b0c" stroke-width="1.7" stroke-linecap="round"/></svg>`;
@@ -510,7 +604,7 @@ const MANA=(s=14)=>`<svg class="coin" width="${s}" height="${s}" viewBox="0 0 24
 const CLS=[['arq','Arco élfico','bow'],['dru','Druida','leaf'],['mag','Magia arcana','staff'],['cab','Espada y escudo','sword'],['bar','Música bárdica','lute']];
 const TREE=[['farol','Faroles',60,'lamp'],['luci','Luciérnagas',80,'spark'],['hongo','Hongos brillantes',100,'mush'],['columpio','Columpio',150,'swing'],['buho','Búho guardián',200,'owl'],['arroyo','Arroyo encantado',250,'wave'],['cristal','Cristal élfico',400,'gem']];
 const HERO=[['p_gato','Mascota: Gato',100,'pet','cat','cat'],['p_zorro','Mascota: Zorro',150,'pet','paw','paw'],['p_drag','Mascota: Dragoncito',300,'pet','flame','flame'],['marco','Marco dorado',180,'frame','1','crown']];
-const TITLES=[[/plato|vajilla|lavaplato/,'Azote de los Platos'],[/basura|residuo|reciclaj/,'Guardia de la Basura'],[/planta|regar|jardin|balcon|maceta/,'Voz del Bosque'],[/barr|aspir|polvo|limpi|bano|trapo|piso/,'Terror del Polvo'],[/ropa|sabana|tender|planch|lavarropa/,'Guardia de las Sábanas'],[/compra|super|mercado|verduler/,'Mano del Mercado'],[/cocin|comida|cena|almuerzo|desayuno/,'Magia de la Cocina'],[/pag|expensa|factura|cuenta|impuesto/,'Guardia del Tesoro'],[/orden|placard|guardar/,'Señorío del Orden']];
+const TITLES=[[/plato|vajilla|lavaplato/,'Azote de los Platos','lavar platos, vajilla, lavaplatos'],[/basura|residuo|reciclaj/,'Guardia de la Basura','sacar la basura, residuos, reciclaje'],[/planta|regar|jardin|balcon|maceta/,'Voz del Bosque','regar, plantas, macetas, jardín, balcón'],[/barr|aspir|polvo|limpi|bano|trapo|piso/,'Terror del Polvo','limpiar, barrer, aspirar, baño, trapo, piso'],[/ropa|sabana|tender|planch|lavarropa/,'Guardia de las Sábanas','ropa, sábanas, tender, planchar, lavarropas'],[/compra|super|mercado|verduler/,'Mano del Mercado','compras, súper, mercado, verdulería'],[/cocin|comida|cena|almuerzo|desayuno/,'Magia de la Cocina','cocinar, comida, cena, almuerzo, desayuno'],[/pag|expensa|factura|cuenta|impuesto/,'Guardia del Tesoro','pagar, expensas, facturas, cuentas, impuestos'],[/orden|placard|guardar/,'Señorío del Orden','ordenar, placard, guardar cosas']];
 const RW0=[['Elegís la peli',40],['Me salteo lavar los platos',60],['Cena elegida por vos',80],['Masaje de 15 minutos',100],['Desayuno en la cama',120]];
 const STAGES=[[0,'Semilla'],[100,'Brote'],[300,'Arbolito'],[700,'Árbol joven'],[1500,'Árbol mágico'],[3000,'Árbol ancestral']];
 const BOSSES=['El Troll del Desorden','La Hidra de los Platos','El Dragón del Polvo','El Espectro de la Ropa Sucia','La Bruja de las Migas'];
@@ -536,7 +630,8 @@ const wk=weekKey();if(bossDmg(wk,t)>=BOSS_HP){if(award('a',40,`¡Derrotaron a ${
 const after=lvl(xp(w)+(db?g:0)).l;if(after>before)setTimeout(()=>toast(`¡${P[w]} subió a nivel ${after}!`,'gold'),1300)}
 function burst(el,g){try{const a=$('.app').getBoundingClientRect(),r=el.getBoundingClientRect(),d=document.createElement('div');d.className='burst';d.style.left=(r.left-a.left+r.width/2+20)+'px';d.style.top=(r.top-a.top-6)+'px';
 d.innerHTML=`<span class="bn2">${COIN(18)}+${g}<span class="bm">${MANA(18)}+${g}</span></span>`+[-34,-18,0,18,34].map((x,i)=>`<i style="--dx:${x}px;--dy:${-30-Math.abs(x)/2-i*3}px;animation-delay:${i*40}ms">${i%2?MANA(12):COIN(12)}</i>`).join('');$('.app').appendChild(d);setTimeout(()=>d.remove(),1400)}catch(e){}}
-function applyMode(){const h=document.documentElement;h.classList.toggle('realm',realm);h.classList.toggle('dk',isDark())}
+function applyMode(){const h=document.documentElement,dk=isDark();h.classList.toggle('realm',realm);h.classList.toggle('dk',dk);h.style.colorScheme=dk?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#1e1712':(realm?'#6b4426':'#8b5a34')}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!document.documentElement.dataset.theme){applyMode();view()}})}catch(e){}
 function seedRw(){if(db){if(rwInit!==false||!live)return;RW0.forEach((r,i)=>db.doc('rw/d'+i).set({id:'d'+i,n:r[0],p:r[1],st:'ok',ts:Date.now()}).catch(()=>{}));db.doc('cfg/rwinit').set({done:1}).catch(()=>{});rwInit=true}}
 function setRealm(on){realm=on;try{localStorage.setItem('nido-realm',on?'1':'0')}catch(e){}applyMode();if(!on&&tab=='rn')tab='home';if(on)seedRw();view();if(on){toast('Bienvenidos al Reino del Nido','gold');if(!myCh())setTimeout(pickClass,400)}}
 const ago=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?'recién':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:fd(ymd(new Date(ts)))};
@@ -549,15 +644,15 @@ const rwPend=()=>S.rw.filter(r=>r.st&&r.st!='ok');
 const rwForMe=()=>rwPend().filter(r=>r.by!=me);
 const asks=()=>S.vl.filter(v=>v.who!=me&&v.st=='pedido');
 const notif=()=>asks().length+rwForMe().length;
-function rwText(r,mine){const v=mine?'Propusiste':'propone';return r.st=='new'?`${v} el premio "${r.n}" por ${r.p} de oro`:r.st=='edit'?(r.pn==r.n?`${v} cambiar el precio de "${r.n}" de ${r.p} a ${r.pp}`:r.pp==r.p?`${v} renombrar "${r.n}" como "${r.pn}"`:`${v} cambiar "${r.n}" (${r.p}) por "${r.pn}" (${r.pp})`):`${v} quitar el premio "${r.n}"`}
-function accRw(id){const r=S.rw.find(x=>x.id==id);if(!r)return;if(r.st=='del'){rm('rw',id);toast('Premio quitado del mercado');return}
+function rwText(r,mine){const v=mine?'Propusiste':'propone';return r.st=='new'?`${v} el conjuro "${r.n}" por ${r.p} de oro`:r.st=='edit'?(r.pn==r.n?`${v} cambiar el precio de "${r.n}" de ${r.p} a ${r.pp}`:r.pp==r.p?`${v} renombrar "${r.n}" como "${r.pn}"`:`${v} cambiar "${r.n}" (${r.p}) por "${r.pn}" (${r.pp})`):`${v} quitar el conjuro "${r.n}"`}
+function accRw(id){const r=S.rw.find(x=>x.id==id);if(!r)return;if(r.st=='del'){rm('rw',id);toast('Conjuro quitado del mercado');return}
 if(r.st=='edit')patch('rw',id,{n:r.pn,p:r.pp,st:'ok',pn:null,pp:null,by:null,tu:Date.now()});else patch('rw',id,{st:'ok',by:null,tu:Date.now()});vib(12);toast('Acuerdo cerrado: ya está en el mercado','gold')}
 function rejRw(id){const r=S.rw.find(x=>x.id==id);if(!r)return;if(r.st=='new')rm('rw',id);else patch('rw',id,{st:'ok',pn:null,pp:null,by:null,tu:Date.now()});toast(r.by==me?'Propuesta cancelada':'Propuesta rechazada')}
 function delRw(id){const r=S.rw.find(x=>x.id==id);if(!r)return;if(armed!='rd'+id){armed='rd'+id;return view()}armed=null;
 if(r.st=='new'&&r.by==me){rm('rw',id);toast('Propuesta cancelada');return}patch('rw',id,{st:'del',by:me,pn:null,pp:null,tu:Date.now()});toast('Le pedimos a '+P[oth(me)]+' que acepte quitarlo')}
 function rwSheet(id){const r=id&&S.rw.find(x=>x.id==id),counter=r&&r.st=='new'&&r.by!=me;
-openSheet(`<form onsubmit="return saveRw(event,'${id||''}')"><div class="sh-h"><h2>${!r?'Proponer un premio':counter?'Contraoferta':'Proponer un cambio'}</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>
-<small class="fhint">${P[oth(me)]} tiene que aceptarlo para que ${!r?'entre al':'cambie el'} mercado.</small><label>Premio<input id="f1" required maxlength="40" placeholder="Ej: Elegís el restaurante" value="${r?esc(r.st=='edit'?r.pn:r.n):''}"></label><label>Precio en oro<input id="f2" type="number" min="5" max="9999" step="1" required inputmode="numeric" value="${r?(r.st=='edit'?r.pp:r.p):''}"></label><button class="go save" style="padding:12px">${!r?'Proponer':counter?'Enviar contraoferta':'Proponer cambio'}</button></form>`);$('#f1').focus()}
+openSheet(`<form onsubmit="return saveRw(event,'${id||''}')"><div class="sh-h"><h2>${!r?'Proponer un conjuro':counter?'Contraoferta':'Proponer un cambio'}</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>
+<small class="fhint">${P[oth(me)]} tiene que aceptarlo para que ${!r?'entre al':'cambie el'} mercado.</small><label>Conjuro<input id="f1" required maxlength="40" placeholder="Ej: Elegís el restaurante" value="${r?esc(r.st=='edit'?r.pn:r.n):''}"></label><label>Precio en oro<input id="f2" type="number" min="5" max="9999" step="1" required inputmode="numeric" value="${r?(r.st=='edit'?r.pp:r.p):''}"></label><button class="go save" style="padding:12px">${!r?'Proponer':counter?'Enviar contraoferta':'Proponer cambio'}</button></form>`);$('#f1').focus()}
 function saveRw(ev,id){ev.preventDefault();const n=$('#f1').value.trim().replace(/\s+/g,' '),p=Math.round(+$('#f2').value);if(!n||!(p>=5))return false;const r=id&&S.rw.find(x=>x.id==id);
 if(!r)put('rw',{n,p,st:'new',by:me});else if(r.st=='new')patch('rw',id,{n,p,by:me,tu:Date.now()});else if(r.n==n&&r.p==p){closeSheet();return false}else patch('rw',id,{st:'edit',by:me,pn:n,pp:p,tu:Date.now()});
 closeSheet();shopT='rw';toast('Propuesta enviada a '+P[oth(me)]);return false}
@@ -612,9 +707,8 @@ ${G('hongo')?mush(104,214,'#d4583f')+mush(256,214,'#5aa6d6')+mush(270,216,'#d458
 ${G('luci')?[[90,120],[120,70],[250,82],[285,132],[206,40],[150,150],[232,152],[62,92],[300,170],[40,150]].map(([x,y],i)=>`<circle class="ff" style="animation-delay:${(i*.37).toFixed(2)}s" cx="${x}" cy="${y}" r="2" fill="#fff6a6"/>`).join(''):''}</svg>`;
 return _tc[key]=svg}
 /* --- héroes, jefe, mercado --- */
-function heroCard(w){const ch=myCh(w)||{},c=CLS.find(x=>x[0]==ch.cls),L=lvl(xp(w)),T=autoTitle(w);
-return `<div class="hero ${w}${ch.frame?' framed':''}"><div class="emb">${ic(c?c[2]:'crown',26)}${ch.pet?`<span class="pet">${ic(ch.pet,15)}</span>`:''}</div><b>${P[w]}</b><small>${c?c[1]:'Sin clase'} · Nivel ${L.l}</small>${T?`<em>${esc(T.title)}</em><small class="tt">por "${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small class="tt">Sin título este mes</small>'}<div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div><span class="purse">${wallet(w,16)}</span>${w==me?`<button class="ic sm2" onclick="pickClass()">Cambiar clase</button>`:''}</div>`}
-function bossCard(){const wk=weekKey(),d=Math.min(bossDmg(wk),BOSS_HP),dead=d>=BOSS_HP;return `<div class="card boss${dead?' dead':''}"><div class="bt4"><span class="bico">${ic('flame',22)}</span><div><small>Jefe de la semana</small><b>${bossName(wk)}</b></div></div><div class="hp" role="img" aria-label="Vida ${BOSS_HP-d} de ${BOSS_HP}"><i style="width:${100-d/BOSS_HP*100}%"></i></div><small class="bs">${dead?'¡Derrotado! +40 de oro y maná para cada uno.':`Vida ${BOSS_HP-d}/${BOSS_HP}. Cada misión le quita su oro. Termina el ${fd(addDays(wk,6))}.`}</small></div>`}
+function heroCard(w){const ch=myCh(w)||{id:w},c=CLS.find(x=>x[0]==ch.cls),L=lvl(xp(w)),T=autoTitle(w);
+return `<div class="hero ${w}${ch.frame?' framed':''}"><div class="avw"${w==me?' onclick="pickClass()" role="button" aria-label="Editar héroe"':''}>${avatar(ch,76,pbg(w))}<span class="shd" title="${c?c[1]:'Sin clase'}">${ic(c?c[2]:'crown',14)}</span></div><b>${P[w]}</b><small>${raceName(ch)}${c?' · '+c[1]:''}</small><span class="lvl">Nivel ${L.l}</span>${T?`<em>${esc(T.title)}</em><small class="tt">"${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small class="tt">Sin título este mes</small>'}<div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div><span class="purse">${wallet(w,16)}</span>${w==me?`<button class="ic sm2" onclick="pickClass()">Editar héroe</button>`:''}</div>`}
 function catItem(k,id){if(k=='tree'){const t=TREE.find(x=>x[0]==id);return t&&{n:t[1],p:t[2],i:t[3],cur:'m'}}if(k=='hero'){const h=HERO.find(x=>x[0]==id);return h&&{n:h[1],p:h[2],type:h[3],v:h[4],i:h[5],cur:'m'}}const r=S.rw.find(x=>x.id==id&&x.st!='new');return r&&{n:r.n,p:r.p,i:'scroll',cur:'g'}}
 const owns=(k,id,w)=>S.inv.some(x=>x.k==k&&x.item==id&&(k=='tree'||x.who==(w||me)));
 function equipped(it){const ch=myCh()||{};return it.type=='pet'?ch.pet==it.v:!!ch.frame}
@@ -622,11 +716,11 @@ const bal=c=>c=='g'?gold(me):mana(me),cIc=(c,s=13)=>c=='g'?COIN(s):MANA(s),cName
 function shopBtn(k,id,p,c){const key='buy'+k+id,g=bal(c);if(armed==key)return `<button class="go sm confirm" onclick="buy('${k}','${id}')">¿Comprar por ${p}?</button>`;return g<p?`<button class="sec sm" disabled>Te faltan ${p-g} de ${cName(c)}</button>`:`<button class="go sm${c=='m'?' mana':''}" onclick="buy('${k}','${id}')">${cIc(c)} Comprar</button>`}
 function rwProps(){const L=rwPend();if(!L.length)return'';return `<div class="card rwprops"><b class="vh">Propuestas del mercado</b>${L.map(r=>{const mine=r.by==me;return `<div class="vr${mine?'':' hot'}">${ic('scroll',18)}<span>${mine?'':`<b>${P[r.by]}</b> `}${esc(rwText(r,mine))}</span><div class="pbt">${mine?`<button class="sec sm" onclick="rejRw('${r.id}')">Cancelar</button>`:`<button class="go sm" onclick="accRw('${r.id}')">Aceptar</button>${r.st!='del'?`<button class="sec sm" onclick="rwSheet('${r.id}')">${r.st=='new'?'Contraoferta':'Otra idea'}</button>`:''}<button class="sec sm" onclick="rejRw('${r.id}')">Rechazar</button>`}</div></div>`}).join('')}</div>`}
 function shop(){let h='';
-if(shopT=='tree')h=TREE.map(([id,n,p,i])=>`<div class="item${owns('tree',id)?' own':''}" id="it_${id}"><span class="iic">${ic(i,22)}</span><b>${n}</b><span class="pr2">${MANA(13)} ${p}</span>${owns('tree',id)?'<span class="okb">En el árbol</span>':shopBtn('tree',id,p,'m')}</div>`).join('');
-if(shopT=='hero'){const T=autoTitle(me);h=`<div class="item titles"><b>Títulos</b><small>Se ganan solos: cada mes tu título sale de la misión que más hiciste. No cuestan nada.</small><div class="tlist">${[...TITLES.map(t=>t[1]),'Guardia del Hogar'].map(t=>`<span class="tchip${T&&T.title==t?' on':''}">${t}</span>`).join('')}</div></div>`+HERO.map(([id,n,p,type,v,i])=>{const o=owns('hero',id),it={type,v};return `<div class="item${o?' own':''}" id="it_${id}"><span class="iic">${ic(i,22)}</span><b>${n.replace(/^[^:]+: /,'')}</b><small>${n.split(':')[0]}</small><span class="pr2">${MANA(13)} ${p}</span>${o?(equipped(it)?'<span class="okb">Equipado</span>':`<button class="sec sm" onclick="equip('${id}')">Equipar</button>`):shopBtn('hero',id,p,'m')}</div>`}).join('')}
-if(shopT=='rw')h=rwActive().map(r=>{const pend=r.st=='edit'||r.st=='del';return `<div class="item rw" id="it_${r.id}"><span class="iic">${ic('scroll',22)}</span><b>${esc(r.n)}</b><span class="pr2">${COIN(13)} ${r.p}</span>${pend?`<small class="pendt">${r.st=='del'?'Pedido de quitar':'Cambio propuesto'}</small>`:''}${shopBtn('rw',r.id,r.p,'g')}<div class="rwact"><button class="ic" onclick="rwSheet('${r.id}')" aria-label="Proponer cambio">${ic('pencil',15)}</button><button class="ic${armed=='rd'+r.id?' warn':''}" onclick="delRw('${r.id}')" aria-label="Proponer quitar">${armed=='rd'+r.id?'¿Quitar?':ic('trash',15)}</button></div></div>`}).join('')+`<button class="item newrw" onclick="rwSheet()"><span class="iic">${ic('plus',22)}</span><b>Proponer un premio</b><small>${P[oth(me)]} tiene que aceptarlo</small></button>`;
-const tabs=[['tree','Árbol'],['hero','Héroe'],['rw','Premios']];
-return `<div class="seg shopseg">${tabs.map(([k,l])=>`<button class="${shopT==k?'on':''}" onclick="shopT='${k}';armed=null;view()">${l}${k=='rw'&&rwForMe().length?' <span class="dotn in"></span>':''}</button>`).join('')}</div><p class="hint shint">${shopT=='rw'?`Los premios se pagan con oro ${COIN(12)}`:`Se paga con maná ${MANA(12)}`}</p>${shopT=='rw'?rwProps():''}<div class="shop">${h}</div>`}
+if(shopT=='hero'){const ch=myCh()||{id:me};h=titlesBox()+`<div class="item hedit"><div class="hedr">${avatar(ch,64,pbg(me))}<div><b>Tu héroe</b><small>Artículos y mascotas se compran con maná. Una vez tuyos, los ponés y sacás gratis.</small><button class="go sm" onclick="pickClass()">Editar héroe</button></div></div>
+${hGrid(ch,1)}<label class="frm"><span>Marco dorado <small>· gratis</small></span><span class="sw"><input type="checkbox" ${ch.frame?'checked':''} onchange="shopHero('frame',this.checked)"><span class="tr"></span></span></label></div>`}
+if(shopT=='rw')h=rwActive().map(r=>{const pend=r.st=='edit'||r.st=='del';return `<div class="item rw" id="it_${r.id}"><span class="iic">${ic('scroll',22)}</span><b>${esc(r.n)}</b><span class="pr2">${COIN(13)} ${r.p}</span>${pend?`<small class="pendt">${r.st=='del'?'Pedido de quitar':'Cambio propuesto'}</small>`:''}${shopBtn('rw',r.id,r.p,'g')}<div class="rwact"><button class="ic" onclick="rwSheet('${r.id}')" aria-label="Proponer cambio">${ic('pencil',15)}</button><button class="ic${armed=='rd'+r.id?' warn':''}" onclick="delRw('${r.id}')" aria-label="Proponer quitar">${armed=='rd'+r.id?'¿Quitar?':ic('trash',15)}</button></div></div>`}).join('')+`<button class="item newrw" onclick="rwSheet()"><span class="iic">${ic('plus',22)}</span><b>Proponer un conjuro</b><small>${P[oth(me)]} tiene que aceptarlo</small></button>`;
+const tabs=[['hero','Héroe'],['rw','Conjuros']];
+return `<div class="seg shopseg">${tabs.map(([k,l])=>`<button class="${shopT==k?'on':''}" onclick="shopT='${k}';armed=null;view()">${l}${k=='rw'&&rwForMe().length?' <span class="dotn in"></span>':''}</button>`).join('')}</div><p class="hint shint">${shopT=='rw'?`Los conjuros se pagan con oro ${COIN(12)}`:`Se compra con maná ${MANA(12)}`}</p>${shopT=='rw'?rwProps():''}<div class="shop">${h}</div>`}
 function buy(k,id){const it=catItem(k,id);if(!it)return;if(bal(it.cur)<it.p){toast('Te faltan '+(it.p-bal(it.cur))+' de '+cName(it.cur));return}
 if(armed!='buy'+k+id){armed='buy'+k+id;return view()}armed=null;vib(20);
 put('gl',it.cur=='g'?{who:me,g:-it.p,why:'Compra: '+it.n,d:today()}:{who:me,m:-it.p,why:'Compra: '+it.n,d:today()});
@@ -638,13 +732,125 @@ function useVale(id){patch('vl',id,{st:'pedido',tu:Date.now()});vib(12);toast('L
 function doneVale(id){patch('vl',id,{st:'hecho',tu:Date.now()});vib(12);toast('¡Vale cumplido!','gold')}
 function vales(){const mine=S.vl.filter(v=>v.who==me&&v.st!='hecho'),ask=asks();
 return `<h2>Vales</h2><div class="card vales"><b class="vh">Te piden</b>${ask.map(v=>`<div class="vr hot">${ic('scroll',18)}<span>${P[v.who]} usó <b>${esc(v.n)}</b></span><button class="go sm" onclick="doneVale('${v.id}')">Cumplido</button></div>`).join('')||'<p class="hint">Nada pendiente.</p>'}
-<b class="vh">Tus vales</b>${mine.map(v=>`<div class="vr">${ic('scroll',18)}<span>${esc(v.n)}</span>${v.st=='nuevo'?`<button class="sec sm" onclick="useVale('${v.id}')">Usar</button>`:`<small>Esperando a ${P[oth(me)]}</small>`}</div>`).join('')||'<p class="hint">Comprá premios en el mercado con tu oro.</p>'}</div>`}
-function realmView(){seedRw();const T=xp('a')+xp('b'),si=stageIdx(T),nx=STAGES[si+1],own=new Set(S.inv.filter(x=>x.k=='tree').map(x=>x.item)),pr=nx?Math.round((T-STAGES[si][0])/(nx[0]-STAGES[si][0])*100):100;
-return `<div class="card rtree"><div class="rt-h"><b>El Árbol del Nido</b><span>${STAGES[si][1]}</span></div>${treeSVG(si,own)}<div class="xpbar"><i style="width:${pr}%"></i></div><small class="hint">${nx?`Faltan ${nx[0]-T} de experiencia para ${nx[1].toLowerCase()}`:'Alcanzó su forma ancestral'} · ${own.size} de ${TREE.length} mejoras</small></div>
-<h2>Héroes</h2><div class="heroes">${heroCard('a')}${heroCard('b')}</div>${bossCard()}<h2>Mercado</h2>${shop()}${vales()}
-<details class="card howto"><summary>Cómo ganar oro y maná</summary><ul><li>Cada misión da la misma cantidad de oro y de maná: fácil ${GOLD[1]}, media ${GOLD[2]}, difícil ${GOLD[3]}.</li><li>+5 si una misión que se repite se hace a tiempo.</li><li>Racha: +2 por cada día seguido (hasta +14) en tu primera misión del día.</li><li>Combo de pareja: +10 cada uno el día que los dos completan una misión.</li><li>Jefe de la semana: +40 cada uno al derrotarlo.</li><li>+5 por pagar un gasto fijo a tiempo.</li><li>El oro se usa solo para premios. El maná, para el árbol y tu héroe.</li><li>La experiencia es todo lo que ganaste: sube tu nivel y hace crecer el árbol, aunque gastes.</li></ul></details>`}
-function pickClass(){const ch=myCh()||{};openSheet(`<form onsubmit="return false"><div class="sh-h"><h2>Elegí tu clase, ${P[me]}</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div><small class="fhint">Es solo estética: todas ganan lo mismo.</small><div class="clsg">${CLS.map(c=>`<button type="button" class="clsb${ch.cls==c[0]?' on':''}" onclick="setClass('${c[0]}')"><span class="emb">${ic(c[2],26)}</span>${c[1]}</button>`).join('')}</div></form>`)}
-function setClass(c){const ch={...(myCh()||{})};delete ch.id;delete ch.ts;ch.cls=c;setDoc('ch',me,ch);closeSheet();toast('Tu héroe está listo','gold')}
+<b class="vh">Tus vales</b>${mine.map(v=>`<div class="vr">${ic('scroll',18)}<span>${esc(v.n)}</span>${v.st=='nuevo'?`<button class="sec sm" onclick="useVale('${v.id}')">Usar</button>`:`<small>Esperando a ${P[oth(me)]}</small>`}</div>`).join('')||'<p class="hint">Comprá conjuros en el mercado con tu oro.</p>'}</div>`}
+function realmView(){seedRw();if(shopT!='rw')shopT='hero';
+return `<h2>Héroes</h2><div class="heroes">${heroCard('a')}${heroCard('b')}</div>
+${bossCard()}<h2>Mercado</h2>${shop()}${vales()}
+<details class="card howto"><summary>Cómo ganar oro y maná</summary><ul><li>Cada misión da la misma cantidad de oro y de maná: fácil ${GOLD[1]}, media ${GOLD[2]}, difícil ${GOLD[3]}.</li><li>+5 si una misión que se repite se hace a tiempo.</li><li>Racha: +2 por cada día seguido (hasta +14) en tu primera misión del día.</li><li>Combo de pareja: +10 cada uno el día que los dos completan una misión.</li><li>Jefe de la semana: +40 cada uno al derrotarlo.</li><li>+5 por pagar un gasto fijo a tiempo.</li><li>El oro se usa solo para conjuros. El maná, para artículos y mascotas de tu héroe.</li><li>Tu título del mes pone a mitad de precio un artículo relacionado.</li><li>La experiencia es todo lo que ganaste: sube tu nivel aunque gastes.</li></ul></details>`}
+function pickClass(){_hd=null;armed=null;heroSheet()}
+/* --- avatares, cambio de usuario --- */
+const RACES=[['hum','Humano','Humana'],['elf','Elfo','Elfa'],['ena','Enano','Enana'],['med','Mediano','Mediana'],['dru','Druida','Druida'],['mag','Mago','Maga']];
+const SKIN={hum:'#eec09a',elf:'#f5dcc4',ena:'#dca37c',med:'#f0c39b',dru:'#e6b98f',mag:'#f1cfb0'},HAIR={hum:'#5a3a1e',elf:'#e2c35e',ena:'#b0582b',med:'#6b4226',dru:'#7a5233',mag:'#d6dadc'},CLOTH={hum:'#4f6fa8',elf:'#4f7d38',ena:'#8b5a34',med:'#c08a2a',dru:'#5b7d34',mag:'#5b3f8f'};
+const pbg=w=>w=='a'?'#d3e6c1':'#f7e6ae';
+const sexOf=ch=>ch&&ch.sex||(ch&&ch.id=='b'?'f':'m');
+const raceName=ch=>{ch=ch||{};const r=RACES.find(x=>x[0]==ch.race)||RACES[0];return sexOf(ch)=='f'?r[2]:r[1]};
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*(1+a))));return '#'+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
+/* artículos en píxeles: H = mano */
+const ITEMS=[['escoba','Escoba',['.b','.b','.b','.b','.b','.b','.b','Hb','.b','.b','.t','yyy','yyy','yyy'],{b:'#8a5a2c',t:'#a0412c',y:'#e2b84a'},60],
+['olla','Olla',['...s.','..s..','.llll','Hkkkk','.kkkk','..kk.'],{s:'#e9eef0',l:'#5d6a72',k:'#7d8b93'},80],
+['bolsa','Bolsa de residuos',['Ht...','.bbb.','bbbbb','bbbbb','.bbb.'],{t:'#c9a46a',b:'#3e4a3a'},50],
+['regadera','Regadera',['..hh..','.h..h.','Hwwww.s','.wwwwss','.wwww..'],{h:'#4f7590',w:'#6f93ad',s:'#4f7590'},70],
+['canasto','Canasto de ropa',['..cc..','.wwcw.','Hkkkkk','.kxkxk','.kkkkk'],{c:'#9fc3e0',w:'#f1f3f4',k:'#c99a55',x:'#8a5a2c'},70],
+['compras','Bolsa de compras',['.g.g.','..gB.','Hpppp','.pppp','.pppp'],{g:'#5aa34a',B:'#e2b84a',p:'#d9b47a'},60],
+['cucharon','Cucharón',['.b.','.b.','.b.','Hb.','.b.','ooo','.o.'],{b:'#b07a45',o:'#8b5a34'},60],
+['monedero','Monedero',['..t..','.ppp.','Hpypp','.ppp.'],{t:'#c9a46a',p:'#8a4a2a',y:'#f4cf5c'},110],
+['llave','Llave',['.yy.','Hy.y','.yy.','..y.','..yy','..y.','..yy'],{y:'#d6a62a'},80],
+['farol','Farol',['.mmm.','.m.m.','Hmmmm','.yYy.','.yYy.','.mmm.'],{m:'#3b3f45',y:'#f4cf5c',Y:'#fff2b0'},100],
+['planta','Planta',['..g.g','.gGg.','..g..','Hppp.','.ppp.','..p..'],{g:'#5aa34a',G:'#3d7a32',p:'#c0643a'},60],
+['pocion','Poción',['..c..','..g..','.gLg.','HLLLg','.gLg.'],{c:'#8a5a2c',g:'#cfe7f0',L:'#c23b6a'},120],
+['libro','Libro de recetas',['.rrr','Hrwr','.rwr','.rrr'],{r:'#a0412c',w:'#f3e6c6'},90]];
+const PETS=[['','Ninguna'],['cat','Gato',['o.o...','ooo..o','oeo..o','.oooo.','.o..o.'],{o:'#d88a3a',e:'#2b1d12'},'p_gato',150],['paw','Zorro',['o.o...','ooo..w','eoooo.','.oooo.','.o..o.'],{o:'#c8582a',e:'#2b1d12',w:'#fff4e0'},'p_zorro',200],['flame','Dragoncito',['.g....','gge.w.','.gggww','.gggg.','.g..gg'],{g:'#5aa34a',e:'#2b1d12',w:'#3d7a32'},'p_drag',300]];
+const TITEM={'Azote de los Platos':'olla','Guardia de la Basura':'bolsa','Voz del Bosque':'regadera','Terror del Polvo':'escoba','Guardia de las Sábanas':'canasto','Mano del Mercado':'compras','Magia de la Cocina':'cucharon','Guardia del Tesoro':'monedero','Señorío del Orden':'llave','Guardia del Hogar':'farol'};
+const itemName=id=>(ITEMS.find(x=>x[0]==id)||['',''])[1];
+const saleId=()=>{const T=autoTitle(me);return T?TITEM[T.title]:null};
+function hBtn(kind,it,on,shop,s){const oid=kind=='i'?'i_'+it[0]:it[4],own=!oid||owns('hero',oid),base=kind=='i'?it[4]:it[5],sale=kind=='i'&&it[0]==s,p=sale?Math.ceil(base/2):base,arm=armed=='bh'+oid;
+const icon=it[2]?itemIcon(it[2],it[3],30):`<span class="nop">${ic('x',18)}</span>`;
+return `<button type="button" class="ib${on?' on':''}${own?'':' lock'}${sale&&!own?' sale':''}${arm?' arm':''}" onclick="hTap('${kind}','${it[0]}',${shop?1:0})" aria-pressed="${on}">${sale&&!own?'<i class="off">-50%</i>':''}${icon}<span>${it[1]}</span>${own?'':arm?`<em class="pq">¿Comprar por ${p}?</em>`:`<em class="pq">${MANA(11)} ${sale?`<s>${base}</s> `:''}${p}</em>`}</button>`}
+function hGrid(ch,shop){const acc=ch.acc||[],s=saleId(),T=autoTitle(me);return `${s?`<p class="saleb">${ic('spark',15)}<span>Oferta por tu título <b>${esc(T.title)}</b>: ${itemName(s)} a mitad de precio.</span></p>`:''}<span class="flab">Artículos <small>· hasta 2, uno por mano</small></span><div class="igrid">${ITEMS.map(it=>hBtn('i',it,acc.includes(it[0]),shop,s)).join('')}</div><span class="flab">Mascota</span><div class="igrid">${PETS.map(pt=>hBtn('p',pt,(ch.pet||'')==pt[0],shop)).join('')}</div>`}
+function hRer(shop){if(shop)view();else rerSheet()}
+function hTap(kind,k,shop){const it=kind=='i'?ITEMS.find(x=>x[0]==k):PETS.find(x=>x[0]==k);if(!it)return;const oid=kind=='i'?'i_'+k:it[4];
+if(oid&&!owns('hero',oid)){const base=kind=='i'?it[4]:it[5],p=kind=='i'&&k==saleId()?Math.ceil(base/2):base;if(mana(me)<p){armed=null;toast('Te faltan '+(p-mana(me))+' de maná');return hRer(shop)}
+if(armed!='bh'+oid){armed='bh'+oid;return hRer(shop)}armed=null;vib(20);put('gl',{who:me,m:-p,why:'Compra: '+it[1],d:today()});put('inv',{who:me,k:'hero',item:oid,n:'Héroe: '+it[1]});toast('¡'+it[1]+' es tuyo!','gold')}else armed=null;
+if(kind=='i')togAcc(k,shop);else{const cur=((_hd&&_hd.id==me?_hd:myCh())||{}).pet||'',v=cur==k?'':k;if(shop)shopHero('pet',v);else setHero({pet:v})}}
+const _spc={};
+function sprite(ch){const r=ch.race||'hum',f=sexOf(ch)=='f',acc=(ch.acc||[]).slice(0,2),key=[r,f,acc.join(','),ch.pet||''].join('|');if(_spc[key])return _spc[key];
+const W=26,H=27,g=Array.from({length:H},()=>Array(W).fill(null)),p=(x,y,c)=>{if(x>=0&&x<W&&y>=0&&y<H)g[y][x]=c},R=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)p(x,y,c)};
+const sk=SKIN[r],hr=HAIR[r],cl=CLOTH[r],cd=shade(cl,-.3),short=r=='ena'||r=='med',oy=short?3:0,wide=r=='ena',bx0=wide?8:9,bx1=wide?17:16,robe=r=='mag'||r=='dru';
+// pelo largo detrás
+if(f&&r!='ena')R(8,oy+5,17,oy+13,hr);
+// cuerpo
+R(bx0,oy+12,bx1,oy+17,cl);R(bx0,oy+15,bx1,oy+15,robe?'#c9a46a':'#5a3a22');
+if(robe){R(bx0,oy+16,bx1,19,cl);R(bx0-1,20,bx1+1,22,cl);R(bx0,22,bx1,22,cd);R(10,23,11,24,'#4a3426');R(14,23,15,24,'#4a3426')}
+else if(f){R(bx0,oy+16,bx1,oy+17,cl);R(bx0-1,oy+18,bx1+1,short?22:20,cl);R(bx0-1,short?22:20,bx1+1,short?22:20,cd);if(!short){R(10,21,11,22,sk);R(14,21,15,22,sk)}R(9,23,11,24,'#5a3a22');R(14,23,16,24,'#5a3a22')}
+else{R(10,oy+18,11,22,'#4a3b2c');R(14,oy+18,15,22,'#4a3b2c');if(r=='med'){R(9,24,11,24,sk);R(14,24,16,24,sk);R(10,23,11,23,sk);R(14,23,15,23,sk)}else{R(9,23,11,24,'#5a3a22');R(14,23,16,24,'#5a3a22')}}
+// brazos y manos
+const hl=bx0-1,hr2=bx1+1;R(hl,oy+12,hl,oy+15,cl);R(hr2,oy+12,hr2,oy+15,cl);
+// cabeza
+R(9,oy+5,16,oy+11,sk);p(9,oy+11,null);p(16,oy+11,null);
+p(11,oy+8,'#1d140c');p(14,oy+8,'#1d140c');p(12,oy+10,shade(sk,-.28));p(13,oy+10,shade(sk,-.28));if(f){p(10,oy+9,'#e8988a');p(15,oy+9,'#e8988a')}
+if(r!='elf'&&!(f&&r!='ena')){p(8,oy+8,sk);p(17,oy+8,sk)}
+// pelo
+if(r=='med'){[10,12,14].forEach(x=>p(x,oy+3,hr));R(9,oy+4,16,oy+5,hr);R(9,oy+6,9,oy+7,hr);R(16,oy+6,16,oy+7,hr)}
+else{R(10,oy+3,15,oy+3,hr);R(9,oy+4,16,oy+5,hr);R(9,oy+6,9,oy+7,hr);R(16,oy+6,16,oy+7,hr);R(10,oy+6,11,oy+6,hr)}
+if(r=='elf'){[[8,8],[7,7],[6,6]].forEach(([x,y])=>{p(x,oy+y,sk);p(25-x,oy+y,sk)})}
+if(r=='ena'&&!f){R(10,oy+10,15,oy+13,hr);R(11,oy+14,14,oy+14,hr);R(12,oy+15,13,oy+15,hr);p(12,oy+10,shade(hr,-.25));p(13,oy+10,shade(hr,-.25))}
+if(r=='ena'&&f){R(8,oy+6,8,oy+13,hr);R(17,oy+6,17,oy+13,hr);p(8,oy+11,'#c9921a');p(17,oy+11,'#c9921a')}
+if(r=='mag'){const hc='#4a2f78';R(6,oy+4,19,oy+4,hc);R(9,oy+3,16,oy+3,hc);R(10,oy+2,15,oy+2,hc);R(11,oy+1,14,oy+1,hc);R(13,0,15,0,hc);p(12,oy+2,'#f4cf5c');if(!f){R(10,oy+10,15,oy+14,hr);R(11,oy+15,14,oy+15,hr);R(12,oy+16,13,oy+17,hr);p(12,oy+10,shade(hr,-.2));p(13,oy+10,shade(hr,-.2))}}
+if(r=='dru'){const hc='#3d6a2e';R(9,oy+3,16,oy+5,hc);R(10,oy+2,15,oy+2,hc);R(8,oy+5,8,oy+12,hc);R(17,oy+5,17,oy+12,hc);R(9,oy+5,9,oy+6,hc);R(16,oy+5,16,oy+6,hc);p(12,oy+1,'#9fd07c');p(13,oy+0,'#9fd07c')}
+// artículos
+const put=(id,hx,hy,mir)=>{const it=ITEMS.find(x=>x[0]==id);if(!it)return;const rows=it[2];let ax=0,ay=0;rows.forEach((s,y)=>{const i=s.indexOf('H');if(i>=0){ax=i;ay=y}});rows.forEach((s,y)=>[...s].forEach((c,x)=>{if(c=='.'||c=='H')return;p(hx+(mir?-(x-ax):x-ax),hy+y-ay,it[3][c])}))};
+if(acc[0])put(acc[0],hr2,oy+16,0);if(acc[1])put(acc[1],hl,oy+16,1);
+p(hl,oy+16,sk);p(hr2,oy+16,sk);
+// mascota
+const pt=PETS.find(x=>x[0]==ch.pet&&x[2]);if(pt)pt[2].forEach((s,y)=>[...s].forEach((c,x)=>{if(c!='.')p(x,20+y,pt[3][c])}));
+// doble resolución con volumen
+const W2=W*2,H2=H*2,EY='#1d140c',A=Array.from({length:H2},(_,y)=>Array.from({length:W2},(_,x)=>g[y>>1][x>>1])),G=A.map(r=>r.slice()),cl2={},L2=c=>cl2['l'+c]||(cl2['l'+c]=shade(c,.13)),D2=c=>cl2['d'+c]||(cl2['d'+c]=shade(c,-.17));
+for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){const c=A[y][x];if(!c||c==EY)continue;const rt=A[y][x+1],dn=y<H2-1?A[y+1][x]:null,lf=A[y][x-1],up=y?A[y-1][x]:null;
+if(!rt||!dn)G[y][x]=D2(c);else if(!lf||!up)G[y][x]=L2(c);if(c==sk&&up==hr)G[y][x]=D2(c)}
+[[11,oy+8],[14,oy+8]].forEach(([x,y])=>{G[y*2][x*2+1]='#fff6e6'});
+for(let x=24;x<28;x++)G[(oy+10)*2][x]=sk;if(f){[20,30].forEach(x=>{G[(oy+9)*2][x]=sk;G[(oy+9)*2][x+1]=sk})}
+if(!robe){G[(oy+15)*2][25]='#e2b84a';G[(oy+15)*2][26]='#e2b84a';G[(oy+15)*2+1][25]='#c9921a';G[(oy+15)*2+1][26]='#c9921a'}
+const O='#2b1d12',src=G.map(r=>r.slice());for(let y=0;y<H2;y++)for(let x=0;x<W2;x++)if(!src[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>src[y+b]&&src[y+b][x+a]))G[y][x]=O;
+let out='';G.forEach((row,y)=>{let x=0;while(x<W2){const c=row[x];if(!c){x++;continue}let n=1;while(x+n<W2&&row[x+n]==c)n++;out+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;x+=n}});
+return _spc[key]={out,oy}}
+function avatar(ch,s=40,bg,mode){ch=ch||{};const S2=sprite(ch);if(mode=='head'){const y=S2.oy;return `<svg class="ava px head" width="${s}" height="${s}" viewBox="10 ${y*2} 32 32" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="${y*2}" width="32" height="32" fill="${bg||'#f3e6c6'}"/>${S2.out}</svg>`}
+return `<svg class="ava px" width="${s}" height="${Math.round(s*27/26)}" viewBox="0 0 52 54" shape-rendering="crispEdges" aria-hidden="true"><rect width="52" height="54" fill="${bg||'#f3e6c6'}"/><rect x="14" y="50" width="24" height="2" fill="rgba(0,0,0,.16)"/>${S2.out}</svg>`}
+function itemIcon(rows,pal,s=30){const w=Math.max(...rows.map(r=>r.length)),h=rows.length,m=Math.max(w,h);let o='';rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='H')c='.';if(c!='.')o+=`<rect x="${x+(m-w)/2}" y="${y+(m-h)/2}" width="1" height="1" fill="${pal[c]}"/>`}));return `<svg width="${s}" height="${s}" viewBox="-1 -1 ${m+2} ${m+2}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
+const clsName=ch=>{const c=CLS.find(x=>x[0]==(ch||{}).cls);return c?c[1]:''};
+function heroSheet(ch){ch=ch||{...(myCh()||{id:me})};const R=ch.race||'hum',F=sexOf(ch),acc=ch.acc||[],L=lvl(xp(me)),T=autoTitle(me);
+openSheet(`<form onsubmit="return false" class="hsheet"><div class="sh-h"><h2>Tu héroe</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>
+<div class="hprev ${me}${ch.frame?' framed':''}">${avatar(ch,104,pbg(me))}<div class="hpi"><label class="flab" for="hname">Nombre</label><input id="hname" class="hname" maxlength="14" value="${esc(P[me])}" onchange="setName(this.value)" enterkeyhint="done" autocomplete="off"><small>${raceName(ch)}${clsName(ch)?' · '+clsName(ch):''}</small><span class="lvl">Nivel ${L.l}</span><div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div><small class="hxp">${L.cur} / ${L.need} de experiencia</small>${T?`<em>${esc(T.title)}</em><small>"${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small>Sin título este mes</small>'}</div></div>
+<p class="free">${ic('check',14,2.4)} Avatar, especie, escudo y marco son gratis</p>
+<span class="flab">Avatar</span><div class="seg sx">${[['m','Hombre'],['f','Mujer']].map(([k,l])=>`<button type="button" class="${F==k?'on':''}" onclick="setHero({sex:'${k}'})">${l}</button>`).join('')}</div>
+<span class="flab">Especie</span><div class="rgrid">${RACES.map(r=>`<button type="button" class="rb${R==r[0]?' on':''}" onclick="setHero({race:'${r[0]}'})">${avatar({...ch,race:r[0],acc:[],pet:''},54,'#efe3c6')}<span>${F=='f'?r[2]:r[1]}</span></button>`).join('')}</div>
+${hGrid(ch,0)}
+<label class="frm"><span>Marco dorado en tu tarjeta</span><span class="sw"><input type="checkbox" ${ch.frame?'checked':''} onchange="setHero({frame:this.checked})"><span class="tr"></span></span></label>
+<span class="flab">Escudo de clase</span><div class="clsg">${CLS.map(c=>`<button type="button" class="clsb${ch.cls==c[0]?' on':''}" onclick="setHero({cls:'${c[0]}'})"><span class="emb">${ic(c[2],24)}</span>${c[1]}</button>`).join('')}</div><small class="fhint">Es solo estética: todas las opciones ganan lo mismo.</small><button type="button" class="go save" style="padding:12px" onclick="closeSheet();toast('Tu héroe está listo','gold')">Listo</button></form>`)}
+let _hd=null;function heroSet(p){const base=_hd&&_hd.id==me?_hd:(myCh()||{id:me});_hd={...base,...p,id:me};const o={..._hd};delete o.id;delete o.ts;setDoc('ch',me,o);return _hd}
+function rerSheet(ch){const f=$('#sh form'),st=f?f.scrollTop:0;heroSheet(ch||(_hd&&_hd.id==me?_hd:null));const f2=$('#sh form');if(f2)f2.scrollTop=st}
+function setHero(p){rerSheet(heroSet(p))}
+function togAcc(id,inShop){const cur=((_hd&&_hd.id==me?_hd:myCh())||{}).acc||[];let a=cur.includes(id)?cur.filter(x=>x!=id):[...cur,id];if(a.length>2){a=a.slice(-2);toast('Máximo 2 artículos: uno por mano')}if(inShop){_hd=null;heroSet({acc:a});_hd=null;view()}else setHero({acc:a})}
+function shopHero(k,v){_hd=null;heroSet({[k]:v});_hd=null;view()}
+function setName(v){v=(v||'').replace(/[^\p{L}\p{N} .-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);const i=$('#hname');if(!v||v==P[me]){if(i)i.value=P[me];return}P[me]=v;if(db)db.doc('cfg/app').set({names:{a:P.a,b:P.b}},{merge:true}).catch(werr);hdr();view();toast('Ahora te llamás '+v)}
+function switchUser(){openSheet(`<form onsubmit="return false"><div class="sh-h"><h2>¿Quién usa este celular?</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div><small class="fhint">Lo que cargues desde ahora queda con ese nombre y color.</small><div class="swu">${['a','b'].map(k=>`<button type="button" class="swb ${k}${me==k?' on':''}" onclick="pick('${k}');toast('Ahora estás como ${P[k]}')">${avatar(myCh(k)||{id:k},60,pbg(k))}<b>${P[k]}</b>${me==k?'<small>Actual</small>':''}</button>`).join('')}</div></form>`)}
+function bindHold(){const b=$('#mebtn');if(!b)return;let t=null;const stop=()=>{if(t){clearTimeout(t);t=null}b.classList.remove('holding')};
+b.onpointerdown=()=>{b.classList.add('holding');t=setTimeout(()=>{t=null;b.classList.remove('holding');vib(25);switchUser()},650)};
+b.onpointerup=()=>{if(t){stop();pickClass()}};b.onpointerleave=stop;b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault();
+b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pickClass()}}}
+/* --- títulos explicados --- */
+function taskCounts(w){const cur=today().slice(0,7),c={};S.tk.forEach(x=>{if(x.done==w&&x.dd&&x.dd.slice(0,7)==cur){const k=norm(x.t.trim());c[k]=c[k]||{n:0,t:x.t,d:''};c[k].n++;if(x.dd>c[k].d)c[k].d=x.dd}});return Object.values(c).sort((a,b)=>b.n-a.n||b.d.localeCompare(a.d))}
+const titleFor=t=>{const r=TITLES.find(x=>x[0].test(norm(t)));return r?r[1]:'Guardia del Hogar'};
+let titOpen=false;function titlesBox(){const C=taskCounts(me),T=autoTitle(me),mes=ml(today().slice(0,7)).split(' ')[0].toLowerCase(),alt=T&&C.find(c=>titleFor(c.t)!=T.title);
+return `<div class="item titles"><details${titOpen?' open':''} ontoggle="titOpen=this.open"><summary><b>Títulos</b><span class="tsum">${T?esc(T.title):'Sin título este mes'}</span></summary><p class="tl-rule">Cada mes tu título sale de la misión que <b>más veces completaste</b>. Si hay empate, gana la más reciente. Se renueva el 1° de cada mes y no cuesta nada.</p>
+<span class="flab">Tus misiones de ${mes}</span>${C.slice(0,3).map((c,i)=>`<div class="tl-r${i==0?' on':''}"><span>${esc(c.t)}</span><b>${c.n} ${c.n==1?'vez':'veces'}</b><em>${titleFor(c.t)}</em></div>`).join('')||'<p class="hint">Todavía no completaste misiones este mes.</p>'}
+${alt?`<p class="hint">Si hacés "${esc(alt.t)}" ${C[0].n-alt.n+1} ${C[0].n-alt.n+1==1?'vez':'veces'} más que ahora, pasás a ser <b>${titleFor(alt.t)}</b>.</p>`:''}
+<span class="flab">Qué misiones dan cada título</span><div class="tl-tab">${TITLES.map(t=>`<div class="tl-x${T&&T.title==t[1]?' on':''}"><b>${t[1]}</b><small>${t[2]}</small><small class="tof">Oferta: ${itemName(TITEM[t[1]])}</small></div>`).join('')}<div class="tl-x${T&&T.title=='Guardia del Hogar'?' on':''}"><b>Guardia del Hogar</b><small>cualquier otra misión</small><small class="tof">Oferta: Farol</small></div></div></details></div>`}
+/* --- jefe explicado --- */
+function bossCard(){const wk=weekKey(),end=addDays(wk,6),by={a:0,b:0};S.tk.forEach(x=>{if(x.done&&x.dd>=wk&&x.dd<=end)by[x.done]=(by[x.done]||0)+GOLD[x.dif||2]});const tot=by.a+by.b,dead=tot>=BOSS_HP,left=Math.max(0,BOSS_HP-tot),days=Math.round((new Date(end+'T12:00')-new Date(today()+'T12:00'))/864e5)+1;
+return `<div class="card boss${dead?' dead':''}"><div class="bt4"><span class="bico">${ic('flame',22)}</span><div><small>Jefe de la semana · ${fd(wk)} al ${fd(end)}</small><b>${bossName(wk)}</b></div></div><div class="hp" role="img" aria-label="Vida ${left} de ${BOSS_HP}"><i style="width:${left/BOSS_HP*100}%"></i><span>${left} / ${BOSS_HP}</span></div>
+<div class="dmg"><span class="chip a">${P.a} le quitó ${by.a}</span><span class="chip b">${P.b} le quitó ${by.b}</span></div>
+<small class="bs">${dead?'¡Derrotado! Ya cobraron +40 de oro y +40 de maná cada uno. El lunes llega otro jefe.':`Le quedan ${left} de vida: unas ${Math.ceil(left/15)} misiones medias o ${Math.ceil(left/30)} difíciles entre los dos. ${days<=1?'Hoy es el último día.':`Quedan ${days} días.`}`}</small>
+<details class="bhow"><summary>¿Cómo funciona?</summary><ul><li>Cada lunes aparece un jefe nuevo con ${BOSS_HP} de vida.</li><li>Cada misión que completa cualquiera de los dos le quita vida: fácil ${GOLD[1]}, media ${GOLD[2]}, difícil ${GOLD[3]}.</li><li>Si lo derrotan antes de que termine el domingo, cada uno gana +40 de oro y +40 de maná.</li><li>Si no llegan, se va sin premio y el lunes llega otro. No se pierde nada.</li></ul></details></div>`}
 const L=(a,b)=>realm?b:a;
 function view(){
 const m=$('#m'),T0=today(),pend=S.tk.filter(t=>!t.done),due=pend.filter(t=>!(t.due&&t.due>T0)),pn=pend.length,dn=S.tk.length-pn;
@@ -754,7 +960,7 @@ const er=e=>banner(e&&e.code=='permission-denied'?'Esta cuenta no tiene permiso.
 ['ex','tk','nt','cm','fx','gl','inv','vl','ch','rw'].forEach(k=>db.collection(k).onSnapshot(sn=>{S[k]=sn.docs.map(d=>d.data()).sort((x,y)=>(y.ts||0)-(x.ts||0));if(!sn.metadata.fromCache){live=true;clearTimeout(tm);banner('')}view()},er));
 db.doc('cfg/rwinit').onSnapshot(sn=>{rwInit=sn.exists;if(realm)seedRw()},er);
 db.doc('cfg/cats').onSnapshot(sn=>{CX=sn.exists&&Array.isArray(sn.data().list)?sn.data().list.filter(c=>c&&typeof c.id=='string'&&typeof c.n=='string'):[];view()},er);
-db.doc('cfg/app').onSnapshot(sn=>{if(sn.exists){const d=sn.data();T.title=d.title||T.title;T.sub=d.sub||T.sub;hdr()}},er);
+db.doc('cfg/app').onSnapshot(sn=>{if(sn.exists){const d=sn.data();T.title=d.title||T.title;T.sub=d.sub||T.sub;const nm=d.names||{},ch=(nm.a&&nm.a!=P.a)||(nm.b&&nm.b!=P.b);if(nm.a)P.a=nm.a;if(nm.b)P.b=nm.b;hdr();if(ch)view()}},er);
 db.doc('profiles/'+uid).onSnapshot(sn=>{if(sn.exists){me=sn.data().me||'a';view()}else askMe()},er);
 });
 })();
