@@ -1042,9 +1042,9 @@ function catSel(sel){const w=$('#ncw');if(sel.value=='__new'){w.hidden=false;$('
 function addCat(){const i=$('#ncn'),n=(i&&i.value||'').trim().replace(/\s+/g,' ');if(!n){if(i)i.focus();return null}
 const ex=cats().find(c=>norm(c[1])==norm(n));let id;if(ex)id=ex[0];else{id='c'+rid();CX=[...CX,{id,n}];if(db)db.doc('cfg/cats').set({list:CX}).catch(werr);toast('Categoría agregada')}
 const sel=$('#f8');if(sel){sel.innerHTML=catOpts();sel.value=id}i.value='';$('#ncw').hidden=true;return id}
-function repUI(w){const a=$('#f6'),b=$('#f11');if(w==6&&a.checked)b.checked=false;if(w==11&&b.checked)a.checked=false;const r=a.checked,c=b.checked,on=r||c;$('#fdw').hidden=!on;$('#fdl').hidden=on;$('#f5').required=!on;$('#cqw').hidden=!c;const ml=$('#f2').closest('label');if(ml&&ml.firstChild)ml.firstChild.textContent=c?'Monto total':'Monto';$('#sh button.save').textContent=c?'Agregar en cuotas':r?'Agregar a gastos fijos':'Guardar';cuoUI()}
+function repUI(w){const a=$('#f6'),b=$('#f11');if(w==6&&a.checked)b.checked=false;if(w==11&&b.checked)a.checked=false;const r=a.checked,c=b.checked,on=r||c;$('#fdw').hidden=!on;$('#fdl').hidden=on;$('#f5').required=!on;$('#cqw').hidden=!c;const ml=$('#f2').closest('label');if(ml&&ml.firstChild)ml.firstChild.textContent=c?'Monto de cada cuota':'Monto';$('#sh button.save').textContent=c?'Agregar en cuotas':r?'Agregar a gastos fijos':'Guardar';cuoUI()}
 function ownUI(){const o=$('#f10').checked;$('#fpw').hidden=o}
-function cuoUI(){const h=$('#cqh');if(!h||$('#cqw').hidden)return;const n=Math.max(2,Math.min(60,Math.round(+$('#f12').value)||2)),m=+$('#f2').value||0,nx=$('#f13').value=='1';h.textContent=(m?`${n} cuotas de ${money(Math.round(m/n*100)/100)}. `:'')+`Aparece en gastos fijos desde ${nx?'el mes que viene':'este mes'}.`}
+function cuoUI(){const h=$('#cqh');if(!h||$('#cqw').hidden)return;const n=Math.max(2,Math.min(60,Math.round(+$('#f12').value)||2)),m=+$('#f2').value||0,nx=$('#f13').value=='1';h.textContent=(m?`${n} cuotas de ${money(m)} · total ${money(Math.round(m*n*100)/100)}. `:'')+`Aparece en gastos fijos desde ${nx?'el mes que viene':'este mes'}.`}
 function fqUI(){const v=$('#f7')&&$('#f7').value;document.querySelectorAll('.chipb').forEach(b=>b.classList.toggle('on',b.dataset.n==v))}
 const sw=(id,on,lab,fn)=>`<label class="sw"><input type="checkbox" id="${id}"${on?' checked':''}${fn?` onchange="${fn}"`:''}><span class="tr" aria-hidden="true"></span><span>${lab}</span></label>`;
 function sheet(k,id){
@@ -1067,7 +1067,7 @@ let msg='';
 if(k=='ex'||k=='fx'){if(!(+v('f2')>0))return false;let cv=v('f8');if(cv=='__new')cv=addCat()||catsSorted()[0][0];const o={t:v('f1'),m:+v('f2'),by:v('f3'),pb:+$('#f4').value,cat:cv};
 const isOwn=ed?(k=='fx'?fxK(ed)=='pfx':exK(ed)=='pex'):!!($('#f10')&&$('#f10').checked);if(isOwn){o.by=me;o.pb=me=='a'?0:100;o.own=1}
 if(k=='fx'){o.day=+v('f9');patch(fxK(ed),ed,o);msg='Gasto fijo actualizado'}
-else if(!ed&&$('#f11')&&$('#f11').checked){const n=Math.max(2,Math.min(60,Math.round(+v('f12'))||2)),c0=today().slice(0,7),q0=v('f13')=='1'?addMonths(c0,1):c0;o.tot=o.m;o.m=Math.round(o.m/n*100)/100;o.q=n;o.q0=q0;o.since=q0;o.day=+v('f9');put(isOwn?'pfx':'fx',o);fxOpen=true;msg=`Agregado en ${n} cuotas de ${money(o.m)}`}
+else if(!ed&&$('#f11')&&$('#f11').checked){const n=Math.max(2,Math.min(60,Math.round(+v('f12'))||2)),c0=today().slice(0,7),q0=v('f13')=='1'?addMonths(c0,1):c0;o.tot=Math.round(o.m*n*100)/100;o.q=n;o.q0=q0;o.since=q0;o.day=+v('f9');put(isOwn?'pfx':'fx',o);fxOpen=true;msg=`Agregado en ${n} cuotas de ${money(o.m)}`}
 else if(!ed&&$('#f6').checked){o.day=+v('f9');o.since=today().slice(0,7);put(isOwn?'pfx':'fx',o);msg='Agregado a gastos fijos, sin pagar'}
 else{o.d=v('f5');if(ed)patch(exK(ed),ed,o);else put(isOwn?'pex':'ex',o);if(isOwn&&!ed)msg='Gasto propio guardado'}}
 if(k=='tk'){const id=rid(),o={t:v('f1'),by:me,c:today(),done:null,dd:null,dif:realm?+(document.querySelector('input[name=dif]:checked')||{value:2}).value:2};if($('#f6').checked){o.fq=Math.max(1,Math.min(365,Math.round(+$('#f7').value)||7));o.due=today();o.ser=id}put('tk',o,id);seg.tk='todo'}
