@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nido</title>
-<!--PWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="56063eca76"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nido">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><!--PWA-END-->
@@ -503,6 +503,9 @@ html.realm.dk .note .chip.a{background:#33462a;color:#d8ecc6}html.realm.dk .note
 .hdiv{height:1px;margin:14px 2px 16px;background:linear-gradient(90deg,transparent,var(--wood) 12%,var(--wood) 88%,transparent);opacity:.9}
 .sum .debt{overflow:hidden;will-change:max-height}
 #sumsp{height:0}
+.netdot{display:none;position:absolute;top:calc(17px + env(safe-area-inset-top,0px));right:44px;z-index:3;width:16px;height:16px;border:0;padding:0;border-radius:50%;background:#9a9a92;box-shadow:0 0 0 2px rgba(255,247,224,.5);cursor:pointer;animation:npulse 2s ease-in-out infinite}
+html.offline .netdot{display:block}
+@keyframes npulse{50%{opacity:.45}}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 </style></head>
 <body><div class="app">
@@ -602,6 +605,12 @@ const E=(i,t)=>`<div class="empty">${i=='plant'?PLANT:ic(i,34,1.5)}<br>${t}</div
 /*SEED*/const S={ex:[],tk:[],nt:[],cm:[],fx:[],gl:[],inv:[],vl:[],ch:[],rw:[],pex:[],pfx:[]};/*SEED-END*/
 let db=null,uid=null,live=false;
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let netOK=true;function setNet(ok){if(ok===netOK)return;netOK=ok;document.documentElement.classList.toggle('offline',!ok)}
+function netInfo(){toast(netOK?'Conectado':'Sin señal: lo que cargues se guarda en el teléfono y se sube solo al volver la conexión')}
+addEventListener('offline',()=>setNet(false));addEventListener('online',()=>{if(db)db.enableNetwork().catch(()=>{})});
+let _hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){_hid=Date.now();return}if(db)db.enableNetwork().catch(()=>{});if(Date.now()-_hid>4000)checkUpdate()});
+async function checkUpdate(){try{const me2=document.querySelector('meta[name=nido-build]');if(!me2||!navigator.onLine)return;const t=await fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/name="nido-build" content="([^"]+)"/);if(!m||m[1]==me2.content)return;
+const go2=()=>{if($('#sh').classList.contains('open')||document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return setTimeout(go2,3000);location.reload()};go2()}catch(e){}}
 function banner(t){const b=$('#bn');b.textContent=t||'';b.style.display=t?'block':'none'}
 function werr(e){toast(e&&e.code=='permission-denied'?'No tenés permiso para guardar':'No se pudo guardar')}
 const PRIV={pex:1,pfx:1},cpath=k=>PRIV[k]?'priv/'+uid+'/'+k:k;
@@ -638,7 +647,7 @@ const cms=n=>[...(n.c||[]),...S.cm.filter(c=>c.nid==n.id).sort((x,y)=>(x.ts||0)-
 function ntCard(n,i=0){return `<div class="card note ${n.by} ${i%2?'tr':'tl'}"><small>${chip(n.by)} ${fd(n.d)}</small><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>${pics(n)}${cms(n).map(c=>`<div class="cm ${c.by}"><b>${P[c.by]}:</b> ${esc(c.x)}</div>`).join('')}<div class="cin"><input id="ci${n.id}" placeholder="Comentar como ${P[me]}" aria-label="Comentario"><button class="go" onclick="cmt('${n.id}')" aria-label="Enviar">${ic('send',18)}</button></div><div class="acts"><button class="ic" onclick="arch('${n.id}')">${ic(n.arc?'unarc':'arc',16)}${n.arc?'Desarchivar':'Archivar'}</button>${trash('nt',n.id)}</div></div>`}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 function thm(){const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;document.documentElement.classList.toggle('dk',n=='dark');try{localStorage.setItem('nido-theme',n)}catch(e){}applyMode();hdr()}
-function hdr(){const dk=isDark();$('#hd').innerHTML=`${BRANCH}<h1 id="ti" tabindex="0" role="button" onclick="edit('title')" onkeydown="if(event.key=='Enter')edit('title')">${esc(T.title)}<span class="pe">${ic('pencil',13)}</span></h1><p id="su" tabindex="0" role="button" onclick="edit('sub')" onkeydown="if(event.key=='Enter')edit('sub')">${esc(T.sub)}<span class="pe">${ic('pencil',12)}</span></p><div class="who"><button class="me ${me}" id="mebtn" aria-label="${P[me]}. Tocá para editar tu héroe; mantené apretado para cambiar de usuario" title="Tocá: editar héroe · Mantené: cambiar de usuario">${realm?avatar(myCh()||{id:me},26,pbg(me),'head'):''}<span class="mnm">${P[me]}</span>${realm?`<span class="wl">${wallet(me)}</span>`:''}</button><button class="rlm${realm?' on':''}" onclick="setRealm(!realm)" aria-pressed="${realm}" aria-label="${realm?'Salir del Modo Reino':'Entrar al Modo Reino'}" title="Modo Reino">${ic('crown',17)}</button><button class="thm" onclick="thm()" aria-label="${dk?'Cambiar a modo día':'Cambiar a modo noche'}">${ic(dk?'sun':'moon',17)}</button></div><button type="button" class="dotm" onclick="dotMenu()" aria-label="Más opciones" title="Más opciones"></button>`;bindHold()}
+function hdr(){const dk=isDark();$('#hd').innerHTML=`${BRANCH}<h1 id="ti" tabindex="0" role="button" onclick="edit('title')" onkeydown="if(event.key=='Enter')edit('title')">${esc(T.title)}<span class="pe">${ic('pencil',13)}</span></h1><p id="su" tabindex="0" role="button" onclick="edit('sub')" onkeydown="if(event.key=='Enter')edit('sub')">${esc(T.sub)}<span class="pe">${ic('pencil',12)}</span></p><div class="who"><button class="me ${me}" id="mebtn" aria-label="${P[me]}. Tocá para editar tu héroe; mantené apretado para cambiar de usuario" title="Tocá: editar héroe · Mantené: cambiar de usuario">${realm?avatar(myCh()||{id:me},26,pbg(me),'head'):''}<span class="mnm">${P[me]}</span>${realm?`<span class="wl">${wallet(me)}</span>`:''}</button><button class="rlm${realm?' on':''}" onclick="setRealm(!realm)" aria-pressed="${realm}" aria-label="${realm?'Salir del Modo Reino':'Entrar al Modo Reino'}" title="Modo Reino">${ic('crown',17)}</button><button class="thm" onclick="thm()" aria-label="${dk?'Cambiar a modo día':'Cambiar a modo noche'}">${ic(dk?'sun':'moon',17)}</button></div><button type="button" class="netdot" onclick="netInfo()" aria-label="Sin señal" title="Sin señal"></button><button type="button" class="dotm" onclick="dotMenu()" aria-label="Más opciones" title="Más opciones"></button>`;bindHold()}
 function edit(k){const el=$(k=='title'?'#ti':'#su'),i=document.createElement('input');i.value=T[k];i.className='ed '+(k=='title'?'t':'s');i.maxLength=40;i.setAttribute('aria-label','Editar');el.replaceWith(i);i.focus();i.select();let end=false;const f=s=>{if(end)return;end=true;if(s&&i.value.trim()){setCfg({[k]:i.value.trim()});toast('Guardado')}hdr()};i.onblur=()=>f(true);i.onkeydown=e=>{if(e.key=='Enter')f(true);if(e.key=='Escape')f(false)}}
 function toast(t,c){const e=$('#ts');e.textContent=t;e.className=c||'';e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 const srch=(ph,v,k)=>`<div class="srch">${ic('search',17)}<input id="q" type="search" placeholder="${ph}" value="${esc(v)}" oninput="q[${k}]=this.value;paint()" aria-label="${ph}"></div>`;
@@ -1089,9 +1098,9 @@ let started=false;
 firebase.auth().onAuthStateChanged(u=>{
 if(!u){$('#lg').style.display='flex';return}
 $('#lg').style.display='none';uid=u.uid;hdr();if(started)return;started=true;
-const tm=setTimeout(()=>{if(!live)banner('Sin conexión: mostrando los datos guardados en el teléfono.')},10000);
+const fc={},tm=setTimeout(()=>{if(!live)setNet(false)},10000);
 const er=e=>banner(e&&e.code=='permission-denied'?'Esta cuenta no tiene permiso. Revisá los emails en las reglas de Firebase.':'No se pudieron leer los datos.');
-['ex','tk','nt','cm','fx','gl','inv','vl','ch','rw','pex','pfx'].forEach(k=>db.collection(cpath(k)).onSnapshot(sn=>{S[k]=sn.docs.map(d=>d.data()).sort((x,y)=>(y.ts||0)-(x.ts||0));if(!sn.metadata.fromCache){live=true;clearTimeout(tm);banner('')}view()},er));
+['ex','tk','nt','cm','fx','gl','inv','vl','ch','rw','pex','pfx'].forEach(k=>db.collection(cpath(k)).onSnapshot({includeMetadataChanges:true},sn=>{fc[k]=sn.metadata.fromCache;if(!sn.metadata.fromCache){live=true;clearTimeout(tm)}if(live)setNet(!Object.values(fc).some(Boolean)&&navigator.onLine!==false);if(!S[k]._l||sn.docChanges().length){S[k]=sn.docs.map(d=>d.data()).sort((x,y)=>(y.ts||0)-(x.ts||0));S[k]._l=1;view()}},er));
 db.doc('cfg/rwinit').onSnapshot(sn=>{rwInit=sn.exists;if(realm)seedRw()},er);
 db.doc('cfg/cats').onSnapshot(sn=>{CX=sn.exists&&Array.isArray(sn.data().list)?sn.data().list.filter(c=>c&&typeof c.id=='string'&&typeof c.n=='string'):[];view()},er);
 db.doc('cfg/app').onSnapshot(sn=>{if(sn.exists){const d=sn.data();T.title=d.title||T.title;T.sub=d.sub||T.sub;const nm=d.names||{},ch=(nm.a&&nm.a!=P.a)||(nm.b&&nm.b!=P.b);if(nm.a)P.a=nm.a;if(nm.b)P.b=nm.b;hdr();if(ch)view()}},er);
@@ -1100,5 +1109,5 @@ db.doc('profiles/'+uid).onSnapshot(sn=>{if(sn.exists){me=sn.data().me||'a';view(
 })();
 function login(e){e.preventDefault();$('#lerr').textContent='';firebase.auth().signInWithEmailAndPassword($('#le').value.trim(),$('#lp').value).catch(x=>{$('#lerr').textContent=x.code=='auth/network-request-failed'?'Sin conexión':'Email o contraseña incorrectos'});return false}
 function logout(){firebase.auth().signOut().then(()=>location.reload())}
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));/*FB-END*/
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});setTimeout(checkUpdate,2500)});/*FB-END*/
 </script></body></html>
