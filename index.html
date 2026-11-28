@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nido</title>
-<!--PWA--><meta name="nido-build" content="c7d28b60d4"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="67b564edf6"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nido">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><!--PWA-END-->
@@ -553,6 +553,12 @@ ul.li .empty.e2{padding:8px 0}ul.li .empty.e2 .eart{width:72px;height:auto}
 @keyframes tinl{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 #l1>*{animation:fi .18s ease-out}
 @media (prefers-reduced-motion:reduce){#m.tin-r>*,#m.tin-l>*,#l1>*,.fall,.branch .bulb,.empty.e2 .eart{animation:none}}
+.crow{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.crb{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;cursor:pointer;color:var(--ink)}
+.crb small{font:700 10.5px/1.15 var(--sans);text-align:center;color:var(--mut)}
+.csh{width:34px;height:38px;display:grid;place-items:center;color:#fff7e0;background:#8a7a62;clip-path:path('M17 0L34 5V20C34 29 26 35 17 38C8 35 0 29 0 20V5Z');transition:transform .15s,background .15s}
+.crb.on .csh{background:linear-gradient(160deg,#e2b84a,#a87412);transform:scale(1.1)}.crb.on small{color:var(--ink)}
+.hero.b .crb.on .csh{background:#b8860b}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 </style></head>
 <body><div class="app">
@@ -689,7 +695,7 @@ const exRow=e=>isPay(e)?`<div class="row ex pay ${e.by}"><span class="cico pay">
 :e.own?`<div class="row ex own ${e.by}">${exIcon(e)}<div class="t"><b>${esc(e.t)}${e.ser?`<span class="rp" title="Gasto fijo">${ic('repeat',13,2)}</span>`:''}<span class="ownt">Propio</span></b><small>${fd(e.d)}</small></div><div class="amt">${money(e.m)}</div><button class="ic" onclick="sheet('ex','${e.id}')" aria-label="Editar gasto propio">${ic('pencil',17)}</button>${trash('pex',e.id)}</div>`:`<div class="row ex ${e.by}">${exIcon(e)}<div class="t"><b>${esc(e.t)}${e.ser?`<span class="rp" title="Gasto fijo">${ic('repeat',13,2)}</span>`:''}</b><small>Pagó ${P[e.by]} · ${fd(e.d)} · ${spl(e)}</small></div><div class="amt">${money(e.m)}</div><button class="ic" onclick="sheet('ex','${e.id}')" aria-label="Editar gasto">${ic('pencil',17)}</button>${trash('ex',e.id)}</div>`;
 const lastDone=t=>{if(!t.ser)return null;let b=null;S.tk.forEach(x=>{if(x.ser==t.ser&&x.done&&x.dd&&(!b||x.dd>b.dd))b=x});return b};
 function tkRow(t,home){const d=t.done,fut=!d&&t.due&&t.due>today(),ld=!d&&t.fq?lastDone(t):null;const meta=d?'Hecha por '+P[d]+' · '+fd(t.dd):fut?'Vuelve el '+fd(t.due)+(ld?' · última vez '+fd(ld.dd):''):ld?'Última vez '+fd(ld.dd)+' por '+P[ld.done]:'Cargada por '+P[t.by]+' · '+fd(t.c);
-return `<div class="row tk ${t.by}${d?' done':''}${fut?' fut':''}"><button class="chk${d?' on '+d:''}" onclick="${d?'undo':'fin'}('${t.id}',this)" aria-label="${d?'Volver a pendiente':'Marcar como hecha'}">${ic('check',16,3)}</button><div class="t"><b>${esc(t.t)}</b><small>${meta}${t.fq?` · <span class="rp">${ic('repeat',12,2)}</span> ${fqName(t.fq)}`:''}</small></div>${realm?(d?(S.gl.some(x=>x.id=='tk_'+t.id)?`<span class="gb got"><span class="cm2">${COIN(12)}${MANA(12)}</span>+${(S.gl.find(x=>x.id=='tk_'+t.id)||{}).g}</span>`:''):`<span class="gb" title="${DIF[t.dif||2]}: ${taskGold(t)} de oro y ${taskGold(t)} de maná"><span class="cm2">${COIN(13)}${MANA(13)}</span>${taskGold(t)}</span>${weak(t)?`<span class="x2" title="Le hace el doble de daño a ${bossName(weekKey())}">${ic('flame',11)}×2</span>`:''}`):''}${home?'':trash('tk',t.id)}</div>`}
+return `<div class="row tk ${t.by}${d?' done':''}${fut?' fut':''}"><button class="chk${d?' on '+d:''}" onclick="${d?'undo':'fin'}('${t.id}',this)" aria-label="${d?'Volver a pendiente':'Marcar como hecha'}">${ic('check',16,3)}</button><div class="t"><b>${esc(t.t)}</b><small>${meta}${t.fq?` · <span class="rp">${ic('repeat',12,2)}</span> ${fqName(t.fq)}`:''}</small></div>${realm?(d?(S.gl.some(x=>x.id=='tk_'+t.id)?`<span class="gb got"><span class="cm2">${COIN(12)}${MANA(12)}</span>+${(S.gl.find(x=>x.id=='tk_'+t.id)||{}).g}</span>`:''):`<span class="gb" title="${DIF[t.dif||2]}: ${taskGold(t)} de oro y ${taskGold(t)} de maná"><span class="cm2">${COIN(13)}${MANA(13)}</span>${taskGold(t)}</span>${weak(t)?`<span class="x2" title="Le hace el doble de daño a ${bossName(weekKey())}">${ic('flame',11)}×2</span>`:''}`):''}${home||d?'':`<button class="ic" onclick="sheet('tk','${t.id}')" aria-label="Editar">${ic('pencil',17)}</button>`}${home?'':trash('tk',t.id)}</div>`}
 const cms=n=>[...(n.c||[]),...S.cm.filter(c=>c.nid==n.id).sort((x,y)=>(x.ts||0)-(y.ts||0))];
 function ntCard(n,i=0){if(isList(n))return listCard(n,i);return `<div class="card note ${n.by} ${i%2?'tr':'tl'}"><small>${chip(n.by)} ${fd(n.d)}</small><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>${pics(n)}${cms(n).map(c=>`<div class="cm ${c.by}"><b>${P[c.by]}:</b> ${esc(c.x)}</div>`).join('')}<div class="cin"><input id="ci${n.id}" placeholder="Comentar como ${P[me]}" aria-label="Comentario"><button class="go" onclick="cmt('${n.id}')" aria-label="Enviar">${ic('send',18)}</button></div><div class="acts"><button class="ic" onclick="arch('${n.id}')">${ic(n.arc?'unarc':'arc',16)}${n.arc?'Desarchivar':'Archivar'}</button>${trash('nt',n.id)}</div></div>`}
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
@@ -846,7 +852,7 @@ ${G('luci')?[[90,120],[120,70],[250,82],[285,132],[206,40],[150,150],[232,152],[
 return _tc[key]=svg}
 /* --- héroes, jefe, mercado --- */
 function heroCard(w){const ch=myCh(w)||{id:w},c=CLS.find(x=>x[0]==ch.cls),L=lvl(xp(w)),T=autoTitle(w);
-return `<div class="hero ${w}${ch.frame?' framed':''}"><div class="avw"${w==me?' onclick="pickClass()" role="button" aria-label="Editar héroe"':''}>${avatar(ch,76,pbg(w))}<span class="shd" title="${c?c[1]:'Sin clase'}">${ic(c?c[2]:'crown',14)}</span></div><b>${P[w]}</b><small>${raceName(ch)}${c?' · '+c[1]:''}</small><span class="lvl">Nivel ${L.l}</span>${T?`<em>${esc(T.title)}</em><small class="tt">"${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small class="tt">Sin título este mes</small>'}<div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div><span class="purse">${wallet(w,16)}</span>${achRow(w)}${w==me?`<button class="ic sm2" onclick="pickClass()">Editar héroe</button>`:''}</div>`}
+return `<div class="hero ${w}${ch.frame?' framed':''}"><div class="avw"${w==me?' onclick="pickClass()" role="button" aria-label="Editar héroe"':''}>${avatar(ch,64,pbg(w))}<span class="shd" title="${c?c[1]:'Sin clase'}">${ic(c?c[2]:'crown',14)}</span></div><b>${P[w]}</b><small>${raceName(ch)}${c?' · '+c[1]:''}</small><span class="lvl">Nivel ${L.l}</span>${T?`<em>${esc(T.title)}</em><small class="tt">"${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small class="tt">Sin título este mes</small>'}<div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div><span class="purse">${wallet(w,16)}</span>${achRow(w)}${w==me?`<button class="ic sm2" onclick="pickClass()">Editar héroe</button>`:''}</div>`}
 function catItem(k,id){if(k=='tree'){const t=TREE.find(x=>x[0]==id);return t&&{n:t[1],p:t[2],i:t[3],cur:'m'}}if(k=='hero'){const h=HERO.find(x=>x[0]==id);return h&&{n:h[1],p:h[2],type:h[3],v:h[4],i:h[5],cur:'m'}}const r=S.rw.find(x=>x.id==id&&x.st!='new');return r&&{n:r.n,p:r.p,i:'scroll',cur:'g'}}
 const owns=(k,id,w)=>S.inv.some(x=>x.k==k&&x.item==id&&(k=='tree'||x.who==(w||me)));
 function equipped(it){const ch=myCh()||{};return it.type=='pet'?ch.pet==it.v:!!ch.frame}
@@ -951,25 +957,117 @@ if(!robe){G[(oy+15)*2][25]='#e2b84a';G[(oy+15)*2][26]='#e2b84a';G[(oy+15)*2+1][2
 const O='#2b1d12',src=G.map(r=>r.slice());for(let y=0;y<H2;y++)for(let x=0;x<W2;x++)if(!src[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>src[y+b]&&src[y+b][x+a]))G[y][x]=O;
 let out='';G.forEach((row,y)=>{let x=0;while(x<W2){const c=row[x];if(!c){x++;continue}let n=1;while(x+n<W2&&row[x+n]==c)n++;out+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;x+=n}});
 return _spc[key]={out,oy}}
-function avatar(ch,s=40,bg,mode){ch=ch||{};const S2=sprite(ch);if(mode=='head'){const y=S2.oy;return `<svg class="ava px head" width="${s}" height="${s}" viewBox="10 ${y*2} 32 32" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="${y*2}" width="32" height="32" fill="${bg||'#f3e6c6'}"/>${S2.out}</svg>`}
-return `<svg class="ava px" width="${s}" height="${Math.round(s*27/26)}" viewBox="0 0 52 54" shape-rendering="crispEdges" aria-hidden="true"><rect width="52" height="54" fill="${bg||'#f3e6c6'}"/><rect x="14" y="50" width="24" height="2" fill="rgba(0,0,0,.16)"/>${S2.out}</svg>`}
+/* --- avatares v2: retrato definido + cuerpo entero moderno --- */
+const mixH=(a,b,f)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*f).toString(16).padStart(2,'0')).join('')};
+const P3=(c,k=.22)=>[shade(c,-k),c,shade(c,k*.8)];
+function PxC(W,H){const g=Array.from({length:H},()=>Array(W).fill(null));const C={W,H,g,
+ set(x,y,c){x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<W&&y<H)g[y][x]=c},
+ tone(p,t){return typeof p=='string'?p:t>.45?p[2]:t<-.38?p[0]:p[1]},
+ ell(cx,cy,rx,ry,p){for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry;if(dx*dx+dy*dy<=1)C.set(x,y,C.tone(p,(-dx-dy*.8)*.8))}},
+ poly(P,p){const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2||1,ry=(y1-y0)/2||1;
+  for(let y=Math.floor(y0);y<=y1;y++)for(let x=Math.floor(x0);x<=x1;x++){const px=x+.5,py=y+.5;let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>py)!=(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi))ins=!ins}
+  if(ins)C.set(x,y,C.tone(p,(-(px-cx)/rx-(py-cy)/ry*.6)*.75))}},
+ rect(x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)C.set(x+i,y+j,c)},
+ line(x0,y0,x1,y1,c){const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*2||1;for(let i=0;i<=n;i++)C.set(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,c)}};return C}
+function pxOut(C,mode){const src=C.g.map(r=>r.slice());for(let y=0;y<C.H;y++)for(let x=0;x<C.W;x++){if(src[y][x])continue;const n=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>src[y+b]&&src[y+b][x+a]).filter(Boolean);if(n.length)C.g[y][x]=mode=='sel'?shade(n[0],-.55):'#1e140c'}}
+function pxSvg(C){let o='';C.g.forEach((r,y)=>{let x=0;while(x<C.W){const c=r[x];if(!c){x++;continue}let n=1;while(x+n<C.W&&r[x+n]==c)n++;o+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;x+=n}});return o}
+const SPC={hum:{sk:'#e7b48c',hm:'#4a2c17',hf:'#8a3b1e',ear:'r',beard:'short'},elf:{sk:'#f2d3b8',hm:'#d9b04a',hf:'#e6c766',ear:'elf'},ena:{sk:'#d9a27a',hm:'#9a4a22',hf:'#b0582b',ear:'r',short:1,wide:1,beard:'big',braids:1},
+med:{sk:'#efc29a',hm:'#6b4226',hf:'#7a4a28',ear:'small',short:1,curly:1,bare:1},dru:{sk:'#c9a27a',hm:'#3f4a22',hf:'#556126',ear:'small',leaves:1,freck:1},mag:{sk:'#efcfb2',hm:'#d6dadc',hf:'#e3e5e8',ear:'r',beard:'long',old:1}};
+const OUT={'':null,arq:{a:'#4f6b35',b:'#7a5233',c:'#4a3b2c'},dru:{a:'#4f7d38',b:'#6aa24c',c:'#3d6a2e',robe:1},mag:{a:'#4a3a8a',b:'#d6a83a',c:'#3b2c6e',robe:1},cab:{a:'#9aa3ad',b:'#8a2a22',c:'#d6a83a'},bar:{a:'#b3341f',b:'#e2b84a',c:'#7a2e22'}};
+function look(ch){const r=SPC[ch.race]||SPC.hum,f=sexOf(ch)=='f',o=OUT[ch.cls||'']||{a:CLOTH[ch.race]||'#4f6fa8',b:shade(CLOTH[ch.race]||'#4f6fa8',.25),c:'#4a3b2c',plain:1};return{r,f,o,sk:r.sk,hr:f?r.hf:r.hm}}
+/* rasgos de cabeza comunes; s=escala (1 cuerpo, 2 retrato) */
+function pxHead(C,L,cx,cy,s){const{r,f,o,sk,hr}=L,SK=P3(sk,.15),HR=P3(hr,.3),rx=(s>1?8.6:4.3),ry=(s>1?10.4:5.2);
+ if(r.ear=='r'){C.ell(cx-rx-.6*s,cy+.6*s,.9*s,1.4*s,SK);C.ell(cx+rx+.6*s,cy+.6*s,.9*s,1.4*s,SK)}
+ C.ell(cx,cy,rx,ry,SK);
+ if(r.curly){for(let i=-3;i<=3;i++)C.ell(cx+i*rx/3.2,cy-ry*.72+Math.abs(i)*.25*s,1.5*s,1.4*s,HR);C.ell(cx-rx*.95,cy-ry*.2,1.3*s,1.6*s,HR);C.ell(cx+rx*.95,cy-ry*.2,1.3*s,1.6*s,HR)}
+ else C.poly([[cx-rx*1.03,cy-.1*s],[cx-rx*.95,cy-ry*.85],[cx-rx*.3,cy-ry*1.12],[cx+rx*.35,cy-ry*1.1],[cx+rx,cy-ry*.75],[cx+rx*1.03,cy-.1*s],[cx+rx*.7,cy-ry*.55],[cx,cy-ry*.62],[cx-rx*.6,cy-ry*.38]],HR);
+ if(f&&!r.braids&&!r.curly){C.poly([[cx-rx*1.08,cy-ry*.5],[cx-rx*.85,cy-ry*.5],[cx-rx*.8,cy+ry*1.5],[cx-rx*1.2,cy+ry*1.5]],HR);C.poly([[cx+rx*.85,cy-ry*.5],[cx+rx*1.08,cy-ry*.5],[cx+rx*1.2,cy+ry*1.5],[cx+rx*.8,cy+ry*1.5]],HR)}
+ if(f&&r.braids){C.rect(Math.round(cx-rx-1*s),Math.round(cy-1*s),Math.max(1,s),Math.round(ry*1.6),HR[1]);C.rect(Math.round(cx+rx),Math.round(cy-1*s),Math.max(1,s),Math.round(ry*1.6),HR[1])}
+ if(r.ear=='elf'){const el=s>1?2.9*s:4.2*s,eh=s>1?.85:1.05;C.poly([[cx-rx+.3*s,cy-ry*.4],[cx-rx-el,cy-ry*eh],[cx-rx+.3*s,cy+ry*.35]],SK);C.poly([[cx+rx-.3*s,cy-ry*.4],[cx+rx+el,cy-ry*eh],[cx+rx-.3*s,cy+ry*.35]],SK);if(s>1){C.poly([[cx-rx-.6,cy-ry*.2],[cx-rx-el*.65,cy-ry*.7],[cx-rx-.6,cy+ry*.1]],SK[0]);C.poly([[cx+rx+.6,cy-ry*.2],[cx+rx+el*.65,cy-ry*.7],[cx+rx+.6,cy+ry*.1]],SK[0])}}
+ if(r.ear=='small'){C.poly([[cx-rx+.2*s,cy-ry*.2],[cx-rx-1.8*s,cy-ry*.6],[cx-rx+.2*s,cy+ry*.3]],SK);C.poly([[cx+rx-.2*s,cy-ry*.2],[cx+rx+1.8*s,cy-ry*.6],[cx+rx-.2*s,cy+ry*.3]],SK)}
+ const br=r.old?'#b9bcc0':shade(hr,-.3);
+ if(s>1){const E=x=>{C.set(x,cy,'#f4ece0');C.set(x+1,cy,f?'#4a6b8a':'#3d5a2a');C.set(x+2,cy,'#f4ece0');C.set(x+1,cy+1,'#1e140c');C.rect(x,cy-2,3,1,br);if(f){C.set(x-1,cy-1,'#1e140c');C.set(x+3,cy-1,'#1e140c')}};E(cx-6);E(cx+3);
+  C.set(cx,cy+2,SK[0]);C.set(cx,cy+3,SK[0]);C.set(cx+1,cy+4,SK[0]);C.rect(cx-2,cy+6,5,1,shade(sk,-.35));C.rect(cx-1,cy+7,3,1,shade(sk,-.15));C.set(cx-7,cy+3,shade(sk,-.12));C.set(cx+7,cy+3,shade(sk,-.12));
+  if(f){C.set(cx-6,cy+4,'#e8a08e');C.set(cx+6,cy+4,'#e8a08e');C.rect(cx-1,cy+6,3,1,'#b8554a')}
+  if(r.freck)[[-5,3],[-4,4],[4,3],[5,4]].forEach(([a,b])=>C.set(cx+a,cy+b,shade(sk,-.25)));
+  if(r.old){C.set(cx-7,cy+1,shade(sk,-.18));C.set(cx+7,cy+1,shade(sk,-.18))}}
+ else{C.set(cx-2,cy,'#2a1a10');C.set(cx+2,cy,'#2a1a10');C.set(cx-3,cy,'#f4ece0');C.set(cx+1,cy,'#f4ece0');C.rect(cx-3,cy-1,2,1,br);C.rect(cx+2,cy-1,2,1,br);C.set(cx,cy+2,SK[0]);C.rect(cx-1,cy+4,3,1,shade(sk,-.35))}
+ if(!f&&r.beard){const B=P3(hr,.3);if(r.beard=='short')C.poly([[cx-rx*.85,cy+ry*.25],[cx+rx*.85,cy+ry*.25],[cx+rx*.7,cy+ry*.8],[cx,cy+ry*1.12],[cx-rx*.7,cy+ry*.8]],B);
+  else if(r.beard=='big')C.poly([[cx-rx*1.05,cy+ry*.15],[cx+rx*1.05,cy+ry*.15],[cx+rx*.9,cy+ry*1.3],[cx,cy+ry*1.8],[cx-rx*.9,cy+ry*1.3]],B);
+  else C.poly([[cx-rx*.85,cy+ry*.3],[cx+rx*.85,cy+ry*.3],[cx+rx*.5,cy+ry*1.6],[cx,cy+ry*2.3],[cx-rx*.5,cy+ry*1.6]],B);
+  if(s>1)C.rect(cx-2,cy+6,5,1,shade(hr,-.45));else C.rect(cx-1,cy+4,3,1,shade(hr,-.45))}
+ if(r.leaves&&!L.hat)for(let i=-2;i<=2;i++)C.ell(cx+i*rx*.45,cy-ry*.95+Math.abs(i)*.3*s,1.1*s,.8*s,P3('#6aa24c'))}
+function pxHat(C,L,cx,cy,s){const{o}=L,rx=(s>1?8.6:4.3),ry=(s>1?10.4:5.2),cls=L.cls;
+ if(cls=='arq'){const H=P3(o.a);C.poly([[cx-rx*1.25,cy+ry*1.2],[cx-rx*1.25,cy-ry*.2],[cx-rx*.8,cy-ry*1],[cx,cy-ry*1.35],[cx+rx*.8,cy-ry*1],[cx+rx*1.25,cy-ry*.2],[cx+rx*1.25,cy+ry*1.2],[cx+rx*.95,cy+ry*1.2],[cx+rx*1,cy-ry*.1],[cx+rx*.6,cy-ry*.75],[cx,cy-ry*.95],[cx-rx*.6,cy-ry*.75],[cx-rx*1,cy-ry*.1],[cx-rx*.95,cy+ry*1.2]],H)}
+ if(cls=='mag'){const H=P3(o.c);C.ell(cx,cy-ry*.72,rx*1.7,ry*.22,H);C.poly([[cx-rx*.95,cy-ry*.75],[cx+rx*.95,cy-ry*.75],[cx+rx*.35,cy-ry*1.9],[cx+rx*.9,cy-ry*2.4],[cx-rx*.1,cy-ry*2.1]],H);C.set(cx-1*s,cy-ry*1.3,'#f4cf5c');if(s>1)C.set(cx+2,cy-ry*1.55,'#f4cf5c')}
+ if(cls=='bar'){const H=P3(o.c);C.ell(cx-rx*.15,cy-ry*.8,rx*1.15,ry*.35,H);C.poly([[cx+rx*.6,cy-ry*.9],[cx+rx*1.6,cy-ry*1.9],[cx+rx*1.2,cy-ry*1.0]],P3('#f4f1e8'))}
+ if(cls=='dru'){for(let i=-3;i<=3;i++)C.ell(cx+i*rx*.32,cy-ry*.82+Math.abs(i)*.35*s,1*s,.75*s,P3(i%2?'#6aa24c':'#4f7d38'))}}
+function heroFull(ch){const L=look(ch),{r,f,o}=L;L.cls=ch.cls||'';L.hat=['arq','mag','bar'].includes(L.cls);const C=PxC(48,62),M=x=>mixH(x,'#8a8070',.15),A=P3(M(o.a)),B=P3(M(o.b)),Cc=P3(M(o.c)),SK=P3(r.sk,.15),boot=P3(M('#4a3022')),cx=24,sh2=r.short,w=r.wide?1.5:0;
+ const hy=sh2?22:11,tT=sh2?29:18,tB=sh2?42:34,lB=55;const robe=o.robe||(f&&!r.short)||(f&&r.short);
+ // espalda
+ if(L.cls=='arq'){C.poly([[cx+3,tT-3],[cx+6,tT-4],[cx+8,tB-2],[cx+5,tB-1]],P3(M('#6b4426')));[0,2].forEach(i=>C.line(cx+4+i,tT-5,cx+5+i,tT-8,'#e8e2d6'))}
+ if(L.cls=='cab'){C.poly([[cx-7-w,tT],[cx+7+w,tT],[cx+9,lB-4],[cx-9,lB-4]],P3(M(o.b)));C.ell(cx+8,tT+6,4.5,5.5,P3(M('#8a5a2c')));C.ell(cx+8,tT+6,1.5,1.8,P3(o.c))}
+ if(L.cls=='bar'){C.ell(cx-7,tT+8,4,5,P3(M('#b07a45')));C.line(cx-5,tT+3,cx+1,tT-6,M('#6b4426'))}
+ if(L.cls=='dru'||L.cls=='mag')C.poly([[cx-7-w,tT],[cx+7+w,tT],[cx+9,lB-1],[cx-9,lB-1]],P3(M(shade(o.a,-.2))));
+ if(f&&!r.braids&&!r.curly)C.poly([[cx-5,hy-3],[cx+5,hy-3],[cx+6,hy+11],[cx-6,hy+11]],P3(L.hr,.3));
+ // piernas
+ if(robe)C.poly([[cx-6-w,tB-3],[cx+6+w,tB-3],[cx+9+w,lB-2],[cx-9-w,lB-2]],L.cls?A:A);
+ else{const pc=L.cls=='cab'?P3(M('#7c858f')):Cc;C.poly([[cx-5-w,tB-1],[cx-.5,tB-1],[cx-1,lB-6],[cx-5-w,lB-6]],pc);C.poly([[cx+.5,tB-1],[cx+5+w,tB-1],[cx+5+w,lB-6],[cx+1,lB-6]],pc)}
+ if(r.bare){C.ell(cx-3.5,lB-2,3,1.8,SK);C.ell(cx+3.5,lB-2,3,1.8,SK)}
+ else{const bt=L.cls=='cab'?P3(M('#7c858f')):boot;C.poly([[cx-5.5-w,lB-7],[cx-.5,lB-7],[cx-.5,lB],[cx-7.5-w,lB],[cx-7.5-w,lB-2]],bt);C.poly([[cx+.5,lB-7],[cx+5.5+w,lB-7],[cx+7.5+w,lB-2],[cx+7.5+w,lB],[cx+.5,lB]],bt)}
+ // torso según clase
+ C.poly([[cx-6-w,tT],[cx+6+w,tT],[cx+7+w,tB],[cx-7-w,tB]],A);
+ if(L.cls=='cab'){C.poly([[cx-3,tT+1],[cx+3,tT+1],[cx+3.5,tB+5],[cx-3.5,tB+5]],P3(M(o.b)));C.ell(cx-6.5-w,tT+1,2.6,2,A);C.ell(cx+6.5+w,tT+1,2.6,2,A)}
+ else if(L.cls=='arq'){C.poly([[cx-5-w,tT+1],[cx+5+w,tT+1],[cx+5.5+w,tB-1],[cx-5.5-w,tB-1]],B);C.line(cx-4,tT+1,cx+4,tB-3,M('#4a3022'))}
+ else if(L.cls=='bar'){C.poly([[cx,tT],[cx+6+w,tT],[cx+7+w,tB],[cx,tB]],B);C.rect(cx-6,tT+3,13,1,'#f4f1e8')}
+ else if(L.cls=='mag'){C.rect(cx-1,tT,2,lB-tT-2,M(o.b));C.set(cx-4,tT+8,'#f4cf5c');C.set(cx+4,tT+14,'#f4cf5c')}
+ else if(L.cls=='dru'){for(let i=-2;i<=2;i++)C.ell(cx+i*2.6,tT+1.5,1.6,1.4,B)}
+ else if(!f)C.poly([[cx-3,tT],[cx,tT+5],[cx+3,tT]],B);
+ if(f&&!L.cls)C.poly([[cx-2.5,tT],[cx+2.5,tT],[cx,tT+3]],SK);
+ C.rect(cx-6-w,tB-4,13+w*2,2,L.cls=='dru'?M(o.c):M('#5a3a1e'));C.rect(cx-1,tB-4,2,2,L.cls=='cab'?'#e0e4e8':'#e2b84a');
+ // brazos y manos
+ const hx=7.5+w,arm=L.cls=='cab'?P3(M('#8a939d')):L.cls=='bar'?A:A;C.poly([[cx-hx-1.5,tT+1],[cx-hx+1.5,tT+1],[cx-hx+1,tB-3],[cx-hx-2,tB-3]],arm);C.poly([[cx+hx-1.5,tT+1],[cx+hx+1.5,tT+1],[cx+hx+2,tB-3],[cx+hx-1,tB-3]],L.cls=='bar'?B:arm);
+ const hY=tB-2;C.ell(cx-hx-.5,hY,1.8,1.8,SK);C.ell(cx+hx+.5,hY,1.8,1.8,SK);
+ // cabeza
+ C.rect(cx-1,hy+4,2,tT-hy-4,SK[0]);pxHead(C,L,cx,hy,1);pxHat(C,L,cx,hy,1);
+ // artículos
+ const put=(id,px,py,mir)=>{const it=ITEMS.find(x=>x[0]==id);if(!it)return;const rows=it[2];let ax=0,ay=0;rows.forEach((s,y)=>{const i=s.indexOf('H');if(i>=0){ax=i;ay=y}});rows.forEach((s,y)=>[...s].forEach((c,x)=>{if(c=='.'||c=='H')return;C.rect(mir?px-(x-ax)*2-1:px+(x-ax)*2-1,py+(y-ay)*2-1,2,2,it[3][c])}))};
+ const acc=(ch.acc||[]).slice(0,2);if(acc[0])put(acc[0],Math.round(cx+hx+1),Math.round(hY),0);if(acc[1])put(acc[1],Math.round(cx-hx),Math.round(hY),1);
+ C.ell(cx-hx-.5,hY,1.8,1.8,SK);C.ell(cx+hx+.5,hY,1.8,1.8,SK);
+ const pt=PETS.find(x=>x[0]==ch.pet&&x[2]);if(pt)pt[2].forEach((s,y)=>[...s].forEach((c,x)=>{if(c!='.')C.rect(x*2,lB-9+y*2,2,2,pt[3][c])}));
+ pxOut(C,'sel');return C}
+function heroBust(ch){const L=look(ch),{r,f,o}=L;L.cls=ch.cls||'';L.hat=['arq','mag','bar'].includes(L.cls);const C=PxC(44,44),A=P3(o.a),B=P3(o.b),SK=P3(r.sk,.14),cape=L.cls=='cab'?P3(o.b):L.cls=='bar'?P3(o.c):P3(shade(o.a,-.25));
+ if(f&&!r.braids&&!r.curly)C.poly([[13,14],[31,14],[34,40],[10,40]],P3(L.hr,.3));
+ C.poly([[2,44],[4,35],[12,30],[32,30],[40,35],[42,44]],cape);C.poly([[9,44],[11,32],[33,32],[35,44]],A);
+ if(L.cls=='cab'){C.ell(9,34,6,4,A);C.ell(35,34,6,4,A);C.poly([[17,32],[27,32],[26,44],[18,44]],B);C.rect(21,36,2,6,o.c)}
+ else if(L.cls=='arq'){C.poly([[13,33],[31,33],[31,44],[13,44]],B);C.line(14,33,28,44,'#4a3022')}
+ else if(L.cls=='bar'){C.poly([[22,32],[33,32],[35,44],[22,44]],B);C.rect(11,36,23,1,'#f4f1e8')}
+ else if(L.cls=='mag'){C.rect(21,32,2,12,o.b);C.set(15,38,'#f4cf5c');C.set(29,40,'#f4cf5c')}
+ else if(L.cls=='dru'){for(let i=-3;i<=3;i++)C.ell(22+i*3.4,32,2.2,1.8,B)}
+ else if(!f)C.poly([[16,32],[28,32],[22,40]],B);else C.poly([[17,32],[27,32],[22,37]],SK);
+ C.ell(22,33,3,1.2,P3('#d6a83a'));C.rect(19,25,6,6,SK[0]);
+ pxHead(C,L,22,17,2);pxHat(C,L,22,17,2);pxOut(C);return C}
+const _avc={};
+function avatar(ch,s=40,bg,mode){ch=ch||{};const head=mode=='head',k=[head?'h':'f',ch.race||'hum',sexOf(ch),ch.cls||'',(ch.acc||[]).slice(0,2).join(','),ch.pet||''].join('|');let A=_avc[k];if(!A){const C=head?heroBust(ch):heroFull(ch);A=_avc[k]={o:pxSvg(C),W:C.W,H:C.H}}
+const h=Math.round(s*A.H/A.W);return `<svg class="ava px${head?' head':''}" width="${s}" height="${h}" viewBox="0 0 ${A.W} ${A.H}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${A.W}" height="${A.H}" fill="${bg||'#f3e6c6'}"/>${head?'':`<rect x="${A.W/2-9}" y="${A.H-6}" width="18" height="2" fill="rgba(0,0,0,.14)"/>`}${A.o}</svg>`}
 const clsName=ch=>{const c=CLS.find(x=>x[0]==(ch||{}).cls);return c?c[1]:''};
 function heroSheet(ch){ch=ch||{...(myCh()||{id:me})};const R=ch.race||'hum',F=sexOf(ch),acc=ch.acc||[],L=lvl(xp(me)),T=autoTitle(me);
-openSheet(`<form onsubmit="return false" class="hsheet"><div class="sh-h"><h2>Tu héroe</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>
-<div class="hprev ${me}${ch.frame?' framed':''}">${avatar(ch,104,pbg(me))}<div class="hpi"><label class="flab" for="hname">Nombre</label><input id="hname" class="hname" maxlength="14" value="${esc(P[me])}" onchange="setName(this.value)" enterkeyhint="done" autocomplete="off"><small>${raceName(ch)}${clsName(ch)?' · '+clsName(ch):''}</small><span class="lvl">Nivel ${L.l}</span><div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div><small class="hxp">${L.cur} / ${L.need} de experiencia</small>${T?`<em>${esc(T.title)}</em><small>"${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small>Sin título este mes</small>'}</div></div>
-<p class="free">${ic('check',14,2.4)} Avatar, especie, escudo y marco son gratis</p>
+(heroSheet.put||openSheet)(`<form onsubmit="return false" class="hsheet"><div class="sh-h"><h2>Tu héroe</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>
+<div class="hprev ${me}${ch.frame?' framed':''}">${avatar(ch,96,pbg(me))}<div class="hpi"><label class="flab" for="hname">Nombre</label><input id="hname" class="hname" maxlength="14" value="${esc(P[me])}" onchange="setName(this.value)" enterkeyhint="done" autocomplete="off"><small>${raceName(ch)}${clsName(ch)?' · '+clsName(ch):''}</small><span class="lvl">Nivel ${L.l}</span><div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div><small class="hxp">${L.cur} / ${L.need} de experiencia</small>${T?`<em>${esc(T.title)}</em><small>"${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small>Sin título este mes</small>'}</div></div>
+<p class="free">${ic('check',14,2.4)} Avatar, clase, especie y marco son gratis</p>
 <span class="flab">Avatar</span><div class="seg sx">${[['m','Hombre'],['f','Mujer']].map(([k,l])=>`<button type="button" class="${F==k?'on':''}" onclick="setHero({sex:'${k}'})">${l}</button>`).join('')}</div>
-<span class="flab">Especie</span><div class="rgrid">${RACES.map(r=>`<button type="button" class="rb${R==r[0]?' on':''}" onclick="setHero({race:'${r[0]}'})">${avatar({...ch,race:r[0],acc:[],pet:''},54,'#efe3c6')}<span>${F=='f'?r[2]:r[1]}</span></button>`).join('')}</div>
+<span class="flab">Clase</span><div class="crow">${[['','Ninguna','x'],...CLS].map(c=>`<button type="button" class="crb${(ch.cls||'')==c[0]?' on':''}" onclick="setHero({cls:'${c[0]}'})" aria-pressed="${(ch.cls||'')==c[0]}"><span class="csh">${ic(c[2],16)}</span><small>${c[1]}</small></button>`).join('')}</div>
+<span class="flab">Especie</span><div class="rgrid">${RACES.map(r=>`<button type="button" class="rb${R==r[0]?' on':''}" onclick="setHero({race:'${r[0]}'})">${avatar({...ch,race:r[0],acc:[],pet:''},62,'#efe3c6')}<span>${F=='f'?r[2]:r[1]}</span></button>`).join('')}</div>
 ${hGrid(ch,0)}
 <label class="frm"><span>Marco dorado en tu tarjeta</span><span class="sw"><input type="checkbox" ${ch.frame?'checked':''} onchange="setHero({frame:this.checked})"><span class="tr"></span></span></label>
-<span class="flab">Escudo de clase</span><div class="clsg">${CLS.map(c=>`<button type="button" class="clsb${ch.cls==c[0]?' on':''}" onclick="setHero({cls:'${c[0]}'})"><span class="emb">${ic(c[2],24)}</span>${c[1]}</button>`).join('')}</div><small class="fhint">Es solo estética: todas las opciones ganan lo mismo.</small>${achBox(me)}<button type="button" class="go save" style="padding:12px" onclick="closeSheet();toast('Tu héroe está listo','gold')">Listo</button></form>`)}
+<small class="fhint">Es solo estética: todas las opciones ganan lo mismo.</small>${achBox(me)}<button type="button" class="go save" style="padding:12px" onclick="closeSheet();toast('Tu héroe está listo','gold')">Listo</button></form>`)}
 let _hd=null;function heroSet(p){const base=_hd&&_hd.id==me?_hd:(myCh()||{id:me});_hd={...base,...p,id:me};const o={..._hd};delete o.id;delete o.ts;setDoc('ch',me,o);return _hd}
-function rerSheet(ch){const f=$('#sh form'),st=f?f.scrollTop:0;heroSheet(ch||(_hd&&_hd.id==me?_hd:null));const f2=$('#sh form');if(f2)f2.scrollTop=st}
+function rerSheet(ch){const f=$('#sh.open form.hsheet'),st=f?f.scrollTop:0;if(f)heroSheet.put=h=>{const t=document.createElement('div');t.innerHTML=h;f.innerHTML=t.firstElementChild.innerHTML};try{heroSheet(ch||(_hd&&_hd.id==me?_hd:null))}finally{heroSheet.put=null}const f2=$('#sh form');if(f2)f2.scrollTop=st}
 function setHero(p){rerSheet(heroSet(p))}
 function togAcc(id,inShop){const cur=((_hd&&_hd.id==me?_hd:myCh())||{}).acc||[];let a=cur.includes(id)?cur.filter(x=>x!=id):[...cur,id];if(a.length>2){a=a.slice(-2);toast('Máximo 2 artículos: uno por mano')}if(inShop){_hd=null;heroSet({acc:a});_hd=null;view()}else setHero({acc:a})}
 function shopHero(k,v){_hd=null;heroSet({[k]:v});_hd=null;view()}
 function setName(v){v=(v||'').replace(/[^\p{L}\p{N} .-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);const i=$('#hname');if(!v||v==P[me]){if(i)i.value=P[me];return}P[me]=v;if(db)db.doc('cfg/app').set({names:{a:P.a,b:P.b}},{merge:true}).catch(werr);hdr();view();toast('Ahora te llamás '+v)}
-function switchUser(){openSheet(`<form onsubmit="return false"><div class="sh-h"><h2>¿Quién usa este celular?</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div><small class="fhint">Lo que cargues desde ahora queda con ese nombre y color.</small><div class="swu">${['a','b'].map(k=>`<button type="button" class="swb ${k}${me==k?' on':''}" onclick="pick('${k}');toast('Ahora estás como ${P[k]}')">${avatar(myCh(k)||{id:k},60,pbg(k))}<b>${P[k]}</b>${me==k?'<small>Actual</small>':''}</button>`).join('')}</div></form>`)}
+function switchUser(){openSheet(`<form onsubmit="return false"><div class="sh-h"><h2>¿Quién usa este celular?</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div><small class="fhint">Lo que cargues desde ahora queda con ese nombre y color.</small><div class="swu">${['a','b'].map(k=>`<button type="button" class="swb ${k}${me==k?' on':''}" onclick="pick('${k}');toast('Ahora estás como ${P[k]}')">${avatar(myCh(k)||{id:k},60,pbg(k),'head')}<b>${P[k]}</b>${me==k?'<small>Actual</small>':''}</button>`).join('')}</div></form>`)}
 function bindHold(){const b=$('#mebtn');if(!b)return;let t=null,lg=false;const stop=()=>{if(t){clearTimeout(t);t=null}b.classList.remove('holding')};
 b.onpointerdown=()=>{lg=false;b.classList.add('holding');t=setTimeout(()=>{t=null;lg=true;b.classList.remove('holding');vib(25);switchUser()},650)};
 b.onpointerup=stop;b.onpointerleave=stop;b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault();
@@ -1157,7 +1255,7 @@ function cuoUI(){const h=$('#cqh');if(!h||$('#cqw').hidden)return;const n=Math.m
 function fqUI(){const v=$('#f7')&&$('#f7').value;document.querySelectorAll('.chipb').forEach(b=>b.classList.toggle('on',b.dataset.n==v))}
 const sw=(id,on,lab,fn)=>`<label class="sw"><input type="checkbox" id="${id}"${on?' checked':''}${fn?` onchange="${fn}"`:''}><span class="tr" aria-hidden="true"></span><span>${lab}</span></label>`;
 function sheet(k,id){
-const e=id&&(k=='fx'?[...S.fx,...S.pfx]:[...S.ex,...S.pex]).find(x=>x.id==id),own=!!(e&&e.own);
+const e=id&&(k=='fx'?[...S.fx,...S.pfx]:k=='tk'?S.tk:[...S.ex,...S.pex]).find(x=>x.id==id),own=!!(e&&e.own);
 const head=t=>`<div class="sh-h"><h2>${t}</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>`;
 const fF=`<label>¿Qué fue?<input id="f1" required placeholder="Ej: Verdulería" value="${e?esc(e.t):''}"></label><label>Monto<input id="f2" type="number" min="1" step="any" required placeholder="0" inputmode="decimal" value="${e?e.m:''}" oninput="splitUI();cuoUI()"></label>`,
 fC=`<label>Categoría<select id="f8" onchange="catSel(this)">${catOpts()}</select></label><div id="ncw" class="ncw" hidden><input id="ncn" placeholder="Nombre de la nueva categoría" maxlength="24" aria-label="Nombre de la nueva categoría" onkeydown="if(event.key=='Enter'){event.preventDefault();addCat()}"><button type="button" class="go sm" onclick="addCat()">Agregar</button></div>`,
@@ -1165,7 +1263,7 @@ fP=`<label>${k=='fx'?'Paga':'Pagó'}<select id="f3"><option value="a">${P.a}</op
 fD=(h)=>`<label id="fdw"${h?' hidden':''}>Día del mes en que vuelve a aparecer<select id="f9">${Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select><small class="fhint">Si el mes tiene menos días, aparece el último día.</small></label>`;
 const f={ex:`${head(e?(own?'Editar gasto propio':'Editar gasto'):'Nuevo gasto')}${fF}<label id="fdl">Fecha<input id="f5" type="date" value="${e?e.d:today()}" required></label>${fC}${e?'':sw('f10',0,'Gasto propio','ownUI()')}<div id="fpw"${own?' hidden':''}>${fP}</div>${e?'':sw('f6',0,'Repetir cada mes','repUI(6)')+sw('f11',0,'En cuotas','repUI(11)')+`<div id="cqw" class="cqw" hidden><label>Cantidad de cuotas<input id="f12" type="number" min="2" max="60" step="1" value="3" inputmode="numeric" oninput="cuoUI()"></label><label>Primera cuota<select id="f13" onchange="cuoUI()"><option value="0">Este mes</option><option value="1">El mes que viene</option></select></label><small class="fhint" id="cqh"></small></div>`+fD(1)}`,
 fx:`${head(e&&e.q?'Editar gasto en cuotas':'Editar gasto fijo')}${fF}${e&&e.q?`<p class="fhint">Cuotas pagadas: ${cuoPaid(e)} de ${e.q}. El monto es el de cada cuota.</p>`:''}${fD(0)}${fC}${own?'':fP}<button type="button" class="sec danger" id="fxdel" onclick="delFx('${id}')">${ic('trash',17)}Quitar de gastos fijos</button>`,
-tk:`${head(L('Nueva tarea','Nueva misión'))}<label>¿Qué hay que hacer?<input id="f1" required placeholder="Ej: Comprar tierra para macetas"></label>${realm?`<div class="difw" role="radiogroup" aria-label="Dificultad">Dificultad<div class="difs">${[1,2,3].map(n=>`<label><input type="radio" name="dif" value="${n}"${n==2?' checked':''}><span>${DIF[n]}<em><span class="cm2">${COIN(12)}${MANA(12)}</span>${GOLD[n]}</em></span></label>`).join('')}</div></div>`:''}${sw('f6',0,'Repetir tarea',"document.getElementById('fqw').hidden=!this.checked")}<div id="fqw" class="fqw" hidden><label class="fqn">Cada<input id="f7" type="number" min="1" max="365" step="1" value="7" inputmode="numeric" oninput="fqUI()" aria-label="Cantidad de días">días</label><div class="fqc">${[[1,'Diaria'],[7,'Semanal'],[14,'Quincenal'],[30,'Mensual']].map(([n,l])=>`<button type="button" class="chipb" data-n="${n}" onclick="document.getElementById('f7').value=${n};fqUI()">${l}</button>`).join('')}</div><small class="fhint">Se cuenta desde el día en que se marca como hecha.</small></div>`,
+tk:`${head(e?L('Editar tarea','Editar misión'):L('Nueva tarea','Nueva misión'))}<label>¿Qué hay que hacer?<input id="f1" required placeholder="Ej: Comprar tierra para macetas" value="${e?esc(e.t):''}"></label>${realm?`<div class="difw" role="radiogroup" aria-label="Dificultad">Dificultad<div class="difs">${[1,2,3].map(n=>`<label><input type="radio" name="dif" value="${n}"${n==((e&&e.dif)||2)?' checked':''}><span>${DIF[n]}<em><span class="cm2">${COIN(12)}${MANA(12)}</span>${GOLD[n]}</em></span></label>`).join('')}</div></div>`:''}${sw('f6',e&&e.fq?1:0,'Repetir tarea',"document.getElementById('fqw').hidden=!this.checked")}<div id="fqw" class="fqw"${e&&e.fq?'':' hidden'}><label class="fqn">Cada<input id="f7" type="number" min="1" max="365" step="1" value="${e&&e.fq||7}" inputmode="numeric" oninput="fqUI()" aria-label="Cantidad de días">días</label><div class="fqc">${[[1,'Diaria'],[7,'Semanal'],[14,'Quincenal'],[30,'Mensual']].map(([n,l])=>`<button type="button" class="chipb" data-n="${n}" onclick="document.getElementById('f7').value=${n};fqUI()">${l}</button>`).join('')}</div><label>Próxima vez<input id="f14" type="date" value="${e&&e.due?e.due:today()}"></label><small class="fhint">Después se cuenta desde el día en que se marca como hecha.</small></div>`,
 nt:`${head('Nueva nota')}${sw('fL',0,'Lista con casillas (para compartir)','ntKind()')}<label>Título<input id="f1" required></label><label>Nota<textarea id="f2" rows="3" required></textarea></label><div id="ntph"><div class="att"><span>Fotos</span><div class="atb"><button type="button" class="ic bt" onclick="$('#cam').click()">${ic('camera',18)}Cámara</button><button type="button" class="ic bt" onclick="$('#gal').click()">${ic('image',18)}Galería</button></div></div><div id="thumbs" class="thumbs"></div><input id="cam" type="file" accept="image/*" capture="environment" hidden onchange="addPh(this)"><input id="gal" type="file" accept="image/*" multiple hidden onchange="addPh(this)"></div>`}[k];
 openSheet(`<form onsubmit="return save(event,'${k}')">${f}<button class="go save" style="padding:12px">${e?'Guardar cambios':'Guardar'}</button></form>`);
 ed=id||null;ph=[];
@@ -1179,7 +1277,9 @@ if(k=='fx'){o.day=+v('f9');patch(fxK(ed),ed,o);msg='Gasto fijo actualizado'}
 else if(!ed&&$('#f11')&&$('#f11').checked){const n=Math.max(2,Math.min(60,Math.round(+v('f12'))||2)),c0=today().slice(0,7),q0=v('f13')=='1'?addMonths(c0,1):c0;o.tot=Math.round(o.m*n*100)/100;o.q=n;o.q0=q0;o.since=q0;o.day=+v('f9');put(isOwn?'pfx':'fx',o);fxOpen=true;msg=`Agregado en ${n} cuotas de ${money(o.m)}`}
 else if(!ed&&$('#f6').checked){o.day=+v('f9');o.since=today().slice(0,7);put(isOwn?'pfx':'fx',o);msg='Agregado a gastos fijos, sin pagar'}
 else{o.d=v('f5');if(ed)patch(exK(ed),ed,o);else put(isOwn?'pex':'ex',o);if(isOwn&&!ed)msg='Gasto propio guardado'}}
-if(k=='tk'){const id=rid(),o={t:v('f1'),by:me,c:today(),done:null,dd:null,dif:realm?+(document.querySelector('input[name=dif]:checked')||{value:2}).value:2};if($('#f6').checked){o.fq=Math.max(1,Math.min(365,Math.round(+$('#f7').value)||7));o.due=today();o.ser=id}put('tk',o,id);seg.tk='todo'}
+if(k=='tk'){const dif=realm?+(document.querySelector('input[name=dif]:checked')||{value:2}).value:null,rep=$('#f6').checked,fq=Math.max(1,Math.min(365,Math.round(+$('#f7').value)||7)),due=v('f14')||today();
+if(ed){const t0=S.tk.find(x=>x.id==ed),f={t:v('f1')};if(dif)f.dif=dif;if(rep){f.fq=fq;f.due=due;f.ser=t0.ser||ed}else{f.fq=null;f.due=null}patch('tk',ed,f);msg=L('Tarea actualizada','Misión actualizada')}
+else{const id=rid(),o={t:v('f1'),by:me,c:today(),done:null,dd:null,dif:dif||2};if(rep){o.fq=fq;o.due=due;o.ser=id}put('tk',o,id)}seg.tk='todo'}
 if(k=='nt'){if($('#fL')&&$('#fL').checked){put('nt',{kind:'list',by:me,d:today(),t:v('f1'),x:'',items:v('f2').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({id:rid(),t:s.slice(0,60),ok:null})),c:[],arc:false});msg='Lista creada'}else put('nt',{by:me,d:today(),t:v('f1'),x:v('f2'),c:[],arc:false,ph:ph.slice()});seg.nt='on'}
 tab=k=='fx'?'ex':k;q={ex:'',todo:'',ok:'',nt:''};const was=ed;closeSheet();toast(msg||(was?'Cambios guardados':'Guardado'));view();return false}
 applyMode();
