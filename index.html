@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="0723bc26f9"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="57331d38e6"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -584,6 +584,8 @@ html.realm .woodwall .empty.e2 em{color:#f3e2bf}
 ul.li{list-style:none;margin:0 0 8px;padding:0 16px 0 0;display:grid;gap:2px;max-height:196px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 ul.li li{min-height:36px}
 .liw{position:relative;margin-bottom:8px}.liw ul.li{margin:0}
+ul.li li.lsec{display:flex;align-items:center;gap:6px;justify-content:space-between;font:800 11px var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--mut);padding:10px 2px 3px;border:0;min-height:0;background:none}ul.li li.lsec:first-child{padding-top:2px}ul.li li.lsec em{font-style:normal;font-weight:700;background:var(--glass2);border-radius:8px;padding:0 6px;letter-spacing:0}ul.li li.lsec.ok{color:#3d8b4f}html.dk ul.li li.lsec.ok{color:#6cc480}
+ul.li li>span{cursor:pointer}
 ul.li.more:not(.end){-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .lmore{display:block;text-align:center;font-size:12px;color:var(--mut);margin:-4px 0 8px}
 ul.li li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 2px;border-bottom:1px dashed rgba(120,90,50,.22);animation:fi .2s ease-out}
@@ -794,9 +796,10 @@ const go2=()=>{if($('#sh').classList.contains('open')||document.activeElement&&/
 function banner(t){const b=$('#bn');b.textContent=t||'';b.style.display=t?'block':'none'}
 function werr(e){toast(e&&e.code=='permission-denied'?'No tenés permiso para guardar':'No se pudo guardar')}
 const PRIV={pex:1,pfx:1},cpath=k=>PRIV[k]?'priv/'+uid+'/'+k:k;
-function put(k,o,id){o.id=id||rid();o.ts=Date.now();if(!db){if(!S[k].some(x=>x.id==o.id))S[k].unshift(o);return view()}db.doc(cpath(k)+'/'+o.id).set(o).catch(werr)}
-function patch(k,id,f){if(!db){const x=S[k].find(x=>x.id==id);if(x)Object.assign(x,f);return view()}db.doc(cpath(k)+'/'+id).update(f).catch(werr)}
-function rm(k,id){if(!db){S[k]=S[k].filter(x=>x.id!=id);return view()}db.doc(cpath(k)+'/'+id).delete().catch(werr)}
+let _rec=null;
+function put(k,o,id){o.id=id||rid();o.ts=Date.now();if(_rec)_rec.push(['put',k,o.id]);if(!db){if(!S[k].some(x=>x.id==o.id))S[k].unshift(o);return view()}db.doc(cpath(k)+'/'+o.id).set(o).catch(werr)}
+function patch(k,id,f){if(_rec){const x=S[k].find(x=>x.id==id);if(x){const pv={};Object.keys(f).forEach(q=>pv[q]=x[q]===undefined?null:JSON.parse(JSON.stringify(x[q])));_rec.push(['patch',k,id,pv])}}if(!db){const x=S[k].find(x=>x.id==id);if(x)Object.assign(x,f);return view()}db.doc(cpath(k)+'/'+id).update(f).catch(werr)}
+function rm(k,id){if(_rec){const x=S[k].find(x=>x.id==id);if(x)_rec.push(['rm',k,id,JSON.parse(JSON.stringify(x))])}if(!db){S[k]=S[k].filter(x=>x.id!=id);return view()}db.doc(cpath(k)+'/'+id).delete().catch(werr)}
 function setCfg(f){Object.assign(T,f);if(db)db.doc('cfg/app').set({title:T.title,sub:T.sub},{merge:true}).catch(werr)}
 function setMe(k){me=k;if(db&&uid)db.doc('profiles/'+uid).set({me:k}).catch(()=>{});view()}
 const pctB=e=>e.pb!=null?e.pb:(e.sp=='half'?50:e.sp=='a'?0:100);
@@ -811,7 +814,7 @@ function usdBox(btn){if(!S.ex.some(isUSD))return'';const cur=today().slice(0,7),
 return `<div class="usdb"><div class="uh"><span class="ubadge">US$</span><b>En dólares</b><small>${P.a} ${U(mo.a)} · ${P.b} ${U(mo.b)}</small></div><div class="ud">${n<.01?'Están a mano en dólares':`${chip(dd)} le debe a ${chip(cc)} <b>${U(n)}</b>`}${btn&&n>=.01?`<button class="usdc${armed=='closeu'?' warn':''}" onclick="closeAcc('usd')">${armed=='closeu'?`Confirmar: ${P[dd]} le paga ${U(n)}`:'Cerrar en dólares'}</button>`:''}</div></div>`}
 function closeAcc(cu){const c=calc(S.ex,cu),n=Math.abs(c.net),ak=cu?'closeu':'close';if(n<(cu?.01:1))return;
 if(armed!=ak){armed=ak;$('.sum').innerHTML=sum(1);sumScroll();return}
-armed=null;grown=Date.now();vib(25);const o={k:'pay',t:'Cierre de cuentas',m:Math.round(n*100)/100,by:c.net>0?'b':'a',d:today(),po:1};if(cu)o.cur=cu;put('ex',o);const ot=o.by=='a'?'b':'a';pushNote(`${P[me]} cerró la cuenta${cu?' en dólares':''}`,`${P[o.by]} le pagó ${money(o.m,o.cur)} a ${P[ot]}`,'pay');toast(`${cu?'Cuentas en dólares cerradas':'Cuentas cerradas'}. Suma a ${o.by==me?'tus gastos propios':'los gastos propios de '+P[o.by]}`);
+armed=null;grown=Date.now();vib(25);recStart();const o={k:'pay',t:'Cierre de cuentas',m:Math.round(n*100)/100,by:c.net>0?'b':'a',d:today(),po:1};if(cu)o.cur=cu;put('ex',o);const ot=o.by=='a'?'b':'a';pushNote(`${P[me]} cerró la cuenta${cu?' en dólares':''}`,`${P[o.by]} le pagó ${money(o.m,o.cur)} a ${P[ot]}`,'pay');recEnd(`${cu?'Cuentas en dólares cerradas':'Cuentas cerradas'}. Suma a ${o.by==me?'tus gastos propios':'los gastos propios de '+P[o.by]}`);
 setTimeout(()=>document.querySelectorAll('.grow').forEach(g=>g.remove()),4100)}
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function exQuery(s){const F={own:false,usd:false,soft:'',mo:'',yr:'',r:''},rest=[];norm(s).split(/\s+/).filter(Boolean).forEach(t=>{const i=t.length>=3?MESES.findIndex(m=>m.startsWith(t)||(t.startsWith('set')&&m=='septiembre')):-1;
@@ -829,15 +832,15 @@ function gChips(sel){const L=S.grp.filter(g=>!g.arc||g.id==sel).sort((a,b)=>(b.a
  return `<button type="button" class="gc${!sel?' on':''}" onclick="gPick('')">Ninguno</button>`+L.map(g=>`<button type="button" class="gc${sel==g.id?' on':''}" onclick="gPick('${g.id}')">${esc(g.n)}${g.act?' <small>activo</small>':''}</button>`).join('')+`<button type="button" class="gc new" onclick="$('#gnw').hidden=false;$('#gnn').focus()">${ic('plus',13,2.4)}Nuevo grupo</button>`}
 function gPick(id){$('#fg').value=id;$('#gch').innerHTML=gChips(id)}
 function addGrp(){const n=($('#gnn').value||'').trim().slice(0,28);if(!n)return;const id=rid();put('grp',{n,act:0,arc:0},id);$('#gnn').value='';$('#gnw').hidden=true;setTimeout(()=>gPick(id),0)}
-function grpAct(id){const g=grpOf(id);if(!g)return;const on=!g.act;S.grp.filter(x=>x.act&&x.id!=id).forEach(x=>patch('grp',x.id,{act:0}));patch('grp',id,{act:on?1:0});toast(on?`Los gastos nuevos se suman a "${g.n}"`:'Grupo activo desactivado')}
-function grpArc(id){const g=grpOf(id);if(!g)return;patch('grp',id,{arc:g.arc?0:1,act:0});closeSheet();toast(g.arc?'Grupo restaurado':'Grupo archivado')}
+function grpAct(id){const g=grpOf(id);if(!g)return;const on=!g.act;recStart();S.grp.filter(x=>x.act&&x.id!=id).forEach(x=>patch('grp',x.id,{act:0}));patch('grp',id,{act:on?1:0});recEnd(on?`Los gastos nuevos se suman a "${g.n}"`:'Grupo activo desactivado')}
+function grpArc(id){const g=grpOf(id);if(!g)return;const was=g.arc;recStart();patch('grp',id,{arc:was?0:1,act:0});closeSheet();recEnd(was?'Grupo restaurado':'Grupo archivado')}
 function grpSheet(id){const g=grpOf(id);if(!g)return;openSheet(`<form onsubmit="return grpSave(event,'${id}')"><div class="sh-h"><h2>Editar grupo</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>
  <label>Nombre<input id="gname" maxlength="28" required value="${esc(g.n)}"></label><button class="go save" type="submit">Guardar</button>
  <button type="button" class="sec" onclick="grpArc('${id}')">${ic('arc',17)}${g.arc?'Sacar de archivados':'Archivar grupo'}</button>
  <button type="button" class="sec danger" id="gdel" onclick="grpDel('${id}')">${ic('trash',17)}Borrar grupo</button><small class="fhint">Borrar el grupo no borra sus gastos: solo les quita la etiqueta.</small></form>`)}
 function grpSave(ev,id){ev.preventDefault();const n=$('#gname').value.trim().slice(0,28);if(n)patch('grp',id,{n});closeSheet();return false}
-function grpDel(id){const b=$('#gdel');if(armed!='g'+id){armed='g'+id;b.classList.add('warn');b.textContent='¿Borrar? Tocá de nuevo';return}armed=null;closeSheet();
- [...S.ex.filter(e=>e.g==id).map(e=>['ex',e]),...S.pex.filter(e=>e.g==id).map(e=>['pex',e]),...S.fx.filter(e=>e.g==id).map(e=>['fx',e]),...S.pfx.filter(e=>e.g==id).map(e=>['pfx',e])].forEach(([k,e])=>patch(k,e.id,{g:null}));if(gF==id)gF=null;rm('grp',id);toast('Grupo borrado')}
+function grpDel(id){const b=$('#gdel');if(armed!='g'+id){armed='g'+id;b.classList.add('warn');b.textContent='¿Borrar? Tocá de nuevo';return}armed=null;closeSheet();recStart();
+ [...S.ex.filter(e=>e.g==id).map(e=>['ex',e]),...S.pex.filter(e=>e.g==id).map(e=>['pex',e]),...S.fx.filter(e=>e.g==id).map(e=>['fx',e]),...S.pfx.filter(e=>e.g==id).map(e=>['pfx',e])].forEach(([k,e])=>patch(k,e.id,{g:null}));if(gF==id)gF=null;rm('grp',id);recEnd('Grupo borrado')}
 function grpStats(g){const sh=S.ex.filter(e=>e.g==g.id&&!isPay(e)),own=S.pex.filter(e=>e.g==g.id&&mine(e)),all=[...sh,...own],ds=all.map(e=>e.d).sort();
  const c=calc(sh),cu=calc(sh,'usd'),po=own.filter(ars).reduce((x,e)=>x+(+e.m),0),pu=own.filter(isUSD).reduce((x,e)=>x+(+e.m),0),by={a:0,b:0},ct={};
  sh.filter(ars).forEach(e=>{by[e.by]+=+e.m;const k=cat(e)[1];ct[k]=(ct[k]||0)+(+e.m)});return{n:all.length,d0:ds[0],d1:ds[ds.length-1],c,cu,po,pu,by,ct}}
@@ -902,9 +905,9 @@ function pendQ(){const cur=today().slice(0,7),out=[];[...S.fx.map(f=>[f,0]),...o
 function pendRow(e){return `<div class="row ex pend ${e.by}${e.own?' own':''}">${exIcon(e)}<div class="t"><b>${esc(e.t)}<span class="pendt">Sin pagar</span></b><small>${e.own?'Propio':'Paga '+P[e.by]} · vence ${fd(e.d)}</small></div><div class="amt${isUSD(e)?' usd':''}">${money(e.m,e.cur)}</div><button class="ic" onclick="sheet('fx','${e.fxid}')" aria-label="Ver gasto en cuotas">${ic('pencil',17)}</button></div>`}
 function fixedCard(){const L=[...S.fx,...ownFx()].filter(f=>fxState(f)[0]!='done').sort((a,b)=>(a.day||1)-(b.day||1)||a.t.localeCompare(b.t));if(!L.length)return'';const st=L.map(fxState),nd=st.filter(x=>x[0]=='due').length,np=st.filter(x=>x[0]=='paid').length,open=fxOpen===true,tot=L.filter(ars).reduce((a,f)=>a+(+f.m),0),tu=L.filter(isUSD).reduce((a,f)=>a+(+f.m),0);
 return `<div class="card fixed${open?' op':''}"><button class="fx-h" onclick="fxOpen=${!open};list()" aria-expanded="${open}"><span><b>Gastos fijos (${L.length})</b><small>${nd?`<span class="due">${nd} por pagar</span> · `:''}${np} ${np==1?'pagado':'pagados'} · ${money(tot)}${tu?' + '+money(tu,'usd'):''} por mes</small></span>${ic(open?'chevU':'chevD',18)}</button>${open?`${nd>1?`<button class="sec sm fx-all" onclick="payFixed()">Pagar todos (${nd})</button>`:''}${L.map((f,i)=>{const [x,due]=st[i];return `<div class="fx-r${f.own?' own':''}">${exIcon(f)}<div class="t"><b>${esc(f.t)}${f.q?`<span class="cq">Cuotas ${cuoPaid(f)}/${f.q}</span>`:''}${f.own?'<span class="ownt">Propio</span>':''}</b><small>${f.q?`${f.q-cuoPaid(f)==1?'Queda 1':'Quedan '+(f.q-cuoPaid(f))} · `:''}Día ${f.day}${f.own?'':' · Paga '+P[f.by]}</small></div><div class="amt${isUSD(f)?' usd':''}">${money(f.m,f.cur)}</div><button class="ic" onclick="sheet('fx','${f.id}')" aria-label="Editar gasto fijo">${ic('pencil',17)}</button>${x=='paid'?`<span class="fx-ok" title="Pagado este mes" aria-label="Pagado este mes">${ic('check',16,2.6)}</span>`:x=='due'?`<button class="go sm" onclick="payFixed('${f.id}')">Pagar</button>`:`<span class="fx-soon" title="Vuelve el ${fd(due)}">${fd(due)}</span>`}</div>`}).join('')}`:''}</div>`}
-function payFixed(id){const cur=today().slice(0,7),L=[...S.fx,...ownFx()].filter(f=>(!id||f.id==id)&&fxState(f)[0]=='due');
+function payFixed(id){recStart();const cur=today().slice(0,7),L=[...S.fx,...ownFx()].filter(f=>(!id||f.id==id)&&fxState(f)[0]=='due');
 L.forEach(f=>{const st=fxState(f),o={t:f.q?`${f.t} (cuota ${cuoPaid(f)+1}/${f.q})`:f.t,m:f.m,by:f.by,pb:pctB(f),cat:f.cat||'otros',d:today(),ser:f.id};if(f.own)o.own=1;if(f.cur)o.cur=f.cur;if(f.g)o.g=f.g;put(f.own?'pex':'ex',o,f.id+'_'+cur);if(st[1]&&today()<=st[1])award(me,5,`pagó "${f.t}" a tiempo`,'fxg_'+f.id+'_'+cur)});
-vib(12);toast(L.length>1?'Pagos registrados':'Pago registrado')}
+vib(12);recEnd(L.length>1?'Pagos registrados':'Pago registrado')}
 function delFx(id){const b=$('#fxdel');if(armed!='fx'+id){armed='fx'+id;b.classList.add('warn');b.textContent='¿Quitar? Tocá de nuevo';return}armed=null;closeSheet();const k=fxK(id),o=S[k].find(x=>x.id==id);rm(k,id);undoToast('Quitado de gastos fijos',()=>restore(k,o))}
 function openStats(){stM=stM||today().slice(0,7);stOpen=null;go('st')}
 const OWNK='__own',kName=k=>k==OWNK?'Tus gastos':catOf(k)[1];
@@ -954,7 +957,7 @@ const bossDmg=(wk,t)=>{const end=addDays(wk,6);return S.tk.filter(x=>x.done&&x.d
 const myCh=w=>S.ch.find(c=>c.id==(w||me))||null;
 const wallet=(w,s=13)=>`<span class="pc">${COIN(s)}${gold(w)}</span><span class="pc mn">${MANA(s)}${mana(w)}</span>`;
 const earn=(g,s=14)=>`<span class="g">+${g} ${COIN(s)}</span> <span class="g mn">+${g} ${MANA(s)}</span>`;
-function setDoc(k,id,o){o={...o,id,ts:Date.now()};if(!db){const i=S[k].findIndex(x=>x.id==id);if(i>=0)S[k][i]=o;else S[k].unshift(o);return view()}db.doc(cpath(k)+'/'+id).set(o).catch(werr)}
+function setDoc(k,id,o){if(_rec){const x=S[k].find(x=>x.id==id);_rec.push(['set',k,id,x?JSON.parse(JSON.stringify(x)):null])}o={...o,id,ts:Date.now()};if(!db){const i=S[k].findIndex(x=>x.id==id);if(i>=0)S[k][i]=o;else S[k].unshift(o);return view()}db.doc(cpath(k)+'/'+id).set(o).catch(werr)}
 function award(w,g,why,id,all,hide){if(S.gl.some(x=>x.id==id))return 0;if(_aw)_aw.push(id);const o={who:w,g,m:g,why,d:today()};if(all)o.all=1;if(hide)o.sh=1;put('gl',o,id);return g}
 function streak(w){const days=new Set(S.tk.filter(x=>x.done==w&&x.dd).map(x=>x.dd));days.add(today());let n=0,d=today();while(days.has(d)){n++;d=addDays(d,-1)}return n}
 const onTime=t=>!!(t.fq&&t.due&&today()<=t.due),taskGold=t=>GOLD[t.dif||2]+(onTime(t)?5:0);
@@ -982,7 +985,7 @@ const notif=()=>asks().length+rwForMe().length;
 function rwText(r,mine){const v=mine?'Propusiste':'propone';return r.st=='new'?`${v} el conjuro "${r.n}" por ${r.p} de oro`:r.st=='edit'?(r.pn==r.n?`${v} cambiar el precio de "${r.n}" de ${r.p} a ${r.pp}`:r.pp==r.p?`${v} renombrar "${r.n}" como "${r.pn}"`:`${v} cambiar "${r.n}" (${r.p}) por "${r.pn}" (${r.pp})`):`${v} quitar el conjuro "${r.n}"`}
 function accRw(id){const r=S.rw.find(x=>x.id==id);if(!r)return;if(r.st=='del'){rm('rw',id);toast('Conjuro quitado del mercado');return}
 if(r.st=='edit')patch('rw',id,{n:r.pn,p:r.pp,st:'ok',pn:null,pp:null,by:null,tu:Date.now()});else patch('rw',id,{st:'ok',by:null,tu:Date.now()});pushNote(`${P[me]} aceptó tu propuesta`,`"${r.st=='edit'?r.pn:r.n}" ya está en el mercado`,'rw');vib(12);toast('Acuerdo cerrado: ya está en el mercado','gold')}
-function rejRw(id){const r=S.rw.find(x=>x.id==id);if(!r)return;if(r.st=='new')rm('rw',id);else patch('rw',id,{st:'ok',pn:null,pp:null,by:null,tu:Date.now()});toast(r.by==me?'Propuesta cancelada':'Propuesta rechazada')}
+function rejRw(id){const r=S.rw.find(x=>x.id==id);if(!r)return;const mine0=r.by==me;recStart();if(r.st=='new')rm('rw',id);else patch('rw',id,{st:'ok',pn:null,pp:null,by:null,tu:Date.now()});recEnd(mine0?'Propuesta cancelada':'Propuesta rechazada')}
 function delRw(id){const r=S.rw.find(x=>x.id==id);if(!r)return;if(armed!='rd'+id){armed='rd'+id;return view()}armed=null;
 if(r.st=='new'&&r.by==me){rm('rw',id);toast('Propuesta cancelada');return}patch('rw',id,{st:'del',by:me,pn:null,pp:null,tu:Date.now()});pushNote('Nuevo pedido en la pizarra',`${P[me]} propone quitar el conjuro "${r.n}"`,'rw');toast('Le pedimos a '+P[oth(me)]+' que acepte quitarlo')}
 function rwSheet(id){const r=id&&S.rw.find(x=>x.id==id),counter=r&&r.st=='new'&&r.by!=me;
@@ -1064,8 +1067,8 @@ if(k=='rw')put('vl',{who:me,n:it.n,p:it.p,st:'nuevo'},xid);else put('inv',{who:m
 if(k=='hero')equip(id,1);
 const el=document.getElementById('it_'+id);if(el)el.classList.add('sparkle');undoToast(k=='rw'?'Conjuro guardado en Tus conjuros':'¡Comprado!',()=>{rm('gl',gid);rm(k=='rw'?'vl':'inv',xid)},'gold')}
 function equip(id,quiet){const h=HERO.find(x=>x[0]==id);if(!h)return;const ch={...(myCh()||{})};delete ch.id;delete ch.ts;if(h[3]=='pet')ch.pet=h[4];if(h[3]=='frame')ch.frame=true;setDoc('ch',me,ch);if(!quiet)toast('Equipado')}
-function useVale(id){const v0=S.vl.find(x=>x.id==id);patch('vl',id,{st:'pedido',tu:Date.now()});if(v0)pushNote(`${P[me]} lanzó un conjuro ✨`,`"${v0.n}" · te toca cumplirlo`,'vl');vib(12);toast('Le avisamos a '+P[oth(me)])}
-function doneVale(id){const v0=S.vl.find(x=>x.id==id);patch('vl',id,{st:'hecho',tu:Date.now()});if(v0)pushNote(`${P[me]} cumplió tu conjuro`,`"${v0.n}"`,'vl');vib(12);toast('¡Conjuro cumplido!','gold')}
+function useVale(id){const v0=S.vl.find(x=>x.id==id);recStart();patch('vl',id,{st:'pedido',tu:Date.now()});if(v0)pushNote(`${P[me]} lanzó un conjuro ✨`,`"${v0.n}" · te toca cumplirlo`,'vl');vib(12);recEnd('Le avisamos a '+P[oth(me)])}
+function doneVale(id){const v0=S.vl.find(x=>x.id==id);recStart();patch('vl',id,{st:'hecho',tu:Date.now()});if(v0)pushNote(`${P[me]} cumplió tu conjuro`,`"${v0.n}"`,'vl');vib(12);recEnd('¡Conjuro cumplido!','gold')}
 function vales(){const mine=S.vl.filter(v=>v.who==me&&v.st!='hecho'),ask=asks();
 return `<h2>Conjuros</h2><div class="card vales"><b class="vh">Conjuros lanzados</b>${ask.map(v=>`<div class="vr hot">${ic('scroll',18)}<span>${P[v.who]} lanzó <b>${esc(v.n)}</b></span><button class="go sm" onclick="doneVale('${v.id}')">Cumplido</button></div>`).join('')||'<p class="hint">Nada pendiente.</p>'}
 <b class="vh">Tus conjuros</b>${mine.map(v=>`<div class="vr">${ic('scroll',18)}<span>${esc(v.n)}</span>${v.st=='nuevo'?`<button class="sec sm" onclick="useVale('${v.id}')">Lanzar</button>`:`<small>Esperando a ${P[oth(me)]}</small>`}</div>`).join('')||'<p class="hint">Comprá conjuros en el mercado con tu oro.</p>'}</div>`}
@@ -1415,6 +1418,10 @@ const _bc={};function bossArt(wk,s=64){const i=bossIdx(wk),k=i+'_'+s;if(_bc[k])r
 /* --- deshacer --- */
 let _aw=null,_un=null;
 function undoToast(t,fn,c){const e=$('#ts');_un=fn;e.innerHTML=`<span>${esc(t)}</span><button type="button" onclick="doUndo()">Deshacer</button>`;e.className='undo '+(c||'');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('on');_un=null},5200)}
+/* Deshacer: graba lo que cambia una acción y ofrece volver atrás durante 5 segundos */
+function recStart(){_rec=[]}
+function recEnd(t,c){const R=_rec;_rec=null;if(R&&R.length)undoToast(t,()=>undoRec(R),c);else toast(t,c)}
+function undoRec(R){_rec=null;[...R].reverse().forEach(([op,k,id,v])=>{if(op=='put')rm(k,id);else if(op=='patch')patch(k,id,v);else if(op=='rm')restore(k,v);else if(op=='set'){if(v)restore(k,v);else rm(k,id)}})}
 function doUndo(){const f=_un;_un=null;const e=$('#ts');e.classList.remove('on');clearTimeout(toast.t);if(f){vib(10);f();setTimeout(()=>toast('Listo, se deshizo'),60)}}
 function restore(k,o){if(!o)return;if(!db){if(!S[k].some(x=>x.id==o.id))S[k].unshift({...o});return view()}const c={...o};db.doc(cpath(k)+'/'+o.id).set(c).catch(werr)}
 /* --- festejo al completar --- */
@@ -1498,7 +1505,7 @@ function bkPreview(d){bkPend=bkMissing(d);const by={};bkPend.forEach(([k])=>by[k
  :`<div class="cok">${cdot('ok')}<span>No falta nada: todo lo de esta copia ya está en la app.</span></div>`}
  <button type="button" class="sec" onclick="bkSheet()">${ic('chevL',16)}Volver</button></form>`)}
 function bkRestore(){const b=$('#bkgo');if(!bkPend||!bkPend.length)return;if(armed!='bkr'){armed='bkr';b.classList.add('warn');b.textContent='¿Recuperar? Tocá de nuevo';return}armed=null;
- const n=bkPend.length;bkPend.forEach(([k,x])=>{if(db)db.doc(cpath(k)+'/'+x.id).set(x).catch(werr);else S[k].push(x)});bkPend=null;if(!db)view();closeSheet();vib(20);toast(n==1?'Se recuperó 1 elemento':`Se recuperaron ${n} elementos`,'gold')}
+ const n=bkPend.length,R=bkPend.map(([k,x])=>['put',k,x.id]);bkPend.forEach(([k,x])=>{if(db)db.doc(cpath(k)+'/'+x.id).set(x).catch(werr);else S[k].push(x)});bkPend=null;if(!db)view();closeSheet();vib(20);undoToast(n==1?'Se recuperó 1 elemento':`Se recuperaron ${n} elementos`,()=>undoRec(R),'gold')}
 const NOTI=()=>{try{return localStorage.getItem('nido-notif')=='1'}catch(e){return false}};
 function dotMenu(){const m=$('#dm');if(m){m.remove();return}const d=document.createElement('div');d.id='dm';d.className='dmenu';const ok='Notification' in window;
 d.innerHTML=`<button type="button" onclick="$('#dm').remove();bkSheet()">${ic('cloud',16)}<span>Copia de seguridad</span></button><button type="button" onclick="togNotif()">${ic('bell',16)}<span>Avisos ${ok?(NOTI()&&Notification.permission=='granted'?'activados':'desactivados'):'no disponibles'}</span></button>${ok&&NOTI()&&pushOn()?`<button type="button" onclick="pushTest()">${ic('send',16)}<span>Mandarme un aviso de prueba</span></button>`:''}<button type="button" class="dout" onclick="${db?'logout()':"toast('En la maqueta no hay sesión');$('#dm').remove()"}">${ic('x',16)}<span>Salir</span></button>`;
@@ -1596,8 +1603,8 @@ function coPick(d,s){const T=`${SLOT[s]} · ${DNL[dowOf(d)]} ${dnum(d)}`;
 const coUses=id=>S.pl.filter(p=>p.r==id).length,CORD={ok:0,wait:1,no:2};
 function coPickRows(d,s,qq){const n=norm(qq||'').trim(),L=S.rc.filter(r=>!n||norm(r.n).includes(n)).map(r=>[r,rcState(r)]).sort((a,b)=>CORD[a[1].c]-CORD[b[1].c]||coUses(b[0].id)-coUses(a[0].id)||a[0].n.localeCompare(b[0].n));
  return L.map(([r,st])=>`<button type="button" class="cprow" onclick="coSet('${d}','${s}','${r.id}')">${cdot(st.c)}<span><b>${esc(r.n)}</b><small>${tpName(r.tp)} · ${rcTag(st)}</small></span></button>`).join('')||`<p class="fhint">No hay recetas con ese nombre.</p>`}
-function coSet(d,s,rid){const r=rcOf(rid);setDoc('pl',d+'_'+s,{d,s,r:rid,by:me});closeSheet();const st=rcState(r);toast(st.c=='no'?`${r.n}: ${nF(st.miss.length-st.lst.length).toLowerCase()}. Tocala para sumarlo a la lista`:`${r.n} para el ${SLOT[s].toLowerCase()}`)}
-function coSetT(d,s,t){t=(t||'').trim().slice(0,40);if(!t)return;setDoc('pl',d+'_'+s,{d,s,t,by:me});closeSheet()}
+function coSet(d,s,rid){const r=rcOf(rid);recStart();setDoc('pl',d+'_'+s,{d,s,r:rid,by:me});closeSheet();const st=rcState(r);recEnd(st.c=='no'?`${r.n}: ${nF(st.miss.length-st.lst.length).toLowerCase()}. Tocala para sumarlo a la lista`:`${r.n} para el ${SLOT[s].toLowerCase()}`)}
+function coSetT(d,s,t){t=(t||'').trim().slice(0,40);if(!t)return;recStart();setDoc('pl',d+'_'+s,{d,s,t,by:me});closeSheet();recEnd(`${t} para el ${SLOT[s].toLowerCase()}`)}
 
 /* ingredientes con ✓ / ✗ (tocar cambia si hay) */
 const ingRows=L=>`<ul class="ingl">${L.map(i=>{const h=hasIng(i),ol=!h&&onList(i);return `<li><button type="button" class="ingb ${h?'y':ol?'w':'n'}" onclick="coHay('${i.id}')"${i.bas?' disabled':''} aria-pressed="${h}">${cdot(h?'ok':ol?'wait':'no')}<span>${esc(i.n)}</span><em>${i.bas?'Básico':h?'Hay':ol?'En la lista':'No hay'}</em></button></li>`}).join('')}</ul>`;
@@ -1613,10 +1620,10 @@ function coSlot(d,s){const p=plOf(d,s);if(!p)return coPick(d,s);const r=p.r&&rcO
  <div class="cacts"><button type="button" class="sec sm" onclick="coPick('${d}','${s}')">${ic('swap',16)}Cambiar</button><button type="button" class="sec sm" onclick="coRc('${r.id}')">${ic('book',16)}Ver receta</button><button type="button" class="sec sm danger" onclick="coDel('${p.id}')">${ic('trash',16)}Quitar</button></div>`,()=>coSlot(d,s))}
 function coDel(id){const p=S.pl.find(x=>x.id==id);closeSheet();rm('pl',id);if(p)undoToast('Comida quitada del plan',()=>setDoc('pl',id,{...p}))}
 function coDone(id,el){const p=S.pl.find(x=>x.id==id);if(!p||p.done)return;const r=rcOf(p.r),n=plName(p);vib(20);if(el&&realm)burst(el,COOK_G);
- patch('pl',id,{done:me,dd:today()});award(me,COOK_G,`cocinó "${n}" (+${COOK_G} para los dos)`,'ck_'+id,1);award(oth(me),COOK_G,`Comida cocinada: "${n}"`,'ck_'+id+'_'+oth(me),0,1);toast(realm?`¡Buen provecho! +${COOK_G} de oro y maná para los dos`:'¡Buen provecho!','gold');
+ recStart();patch('pl',id,{done:me,dd:today()});award(me,COOK_G,`cocinó "${n}" (+${COOK_G} para los dos)`,'ck_'+id,1);award(oth(me),COOK_G,`Comida cocinada: "${n}"`,'ck_'+id+'_'+oth(me),0,1);recEnd(realm?`¡Buen provecho! +${COOK_G} de oro y maná para los dos`:'¡Buen provecho!','gold');
  const L=r?(r.ing||[]).map(ingOf).filter(i=>i&&!i.bas&&i.hay):[];if(!L.length){closeSheet();return}
  setTimeout(()=>coRer(`${coHead('¿Se terminó algo?')}<p class="fhint">Marcá lo que se usó todo y tocá Listo. Si no marcás nada, la despensa queda igual.</p><div class="gch" id="spc">${L.map(i=>`<button type="button" class="gc" data-i="${i.id}" onclick="this.classList.toggle('on')">${esc(i.n)}</button>`).join('')}</div><button type="button" class="go save" onclick="coSpent()">Listo</button>`),RM?0:250)}
-function coSpent(){const B=[...document.querySelectorAll('#spc .gc.on')];B.forEach(b=>patch('ing',b.dataset.i,{hay:0}));closeSheet();if(B.length)toast(B.length==1?'Lo marqué como que no hay':`Marqué ${B.length} como que no hay`)}
+function coSpent(){const B=[...document.querySelectorAll('#spc .gc.on')];recStart();B.forEach(b=>patch('ing',b.dataset.i,{hay:0}));closeSheet();if(B.length)recEnd(B.length==1?'Lo marqué como que no hay':`Marqué ${B.length} como que no hay`);else _rec=null}
 
 /* --- recetas --- */
 function coRecs(){const n=norm(q.co||'').trim(),L=S.rc.filter(r=>(!coF||(r.tp||'otras')==coF)&&(!n||norm(r.n).includes(n)||(r.ing||[]).some(id=>{const i=ingOf(id);return i&&norm(i.n).includes(n)}))).map(r=>[r,rcState(r)]).sort((a,b)=>CORD[a[1].c]-CORD[b[1].c]||a[0].n.localeCompare(b[0].n));
@@ -1663,7 +1670,7 @@ function coIngEd(id){const i=id?ingOf(id):null,u=id?S.rc.filter(r=>(r.ing||[]).i
  if(!i)setTimeout(()=>{const c=$('#inn');if(c)c.oninput=()=>{$('#inc').value=guessCat(c.value)}},0)}
 function coIngSave(id){const n=($('#inn').value||'').trim().slice(0,30);if(!n){$('#inn').focus();return}const o={n,cat:$('#inc').value,bas:$('#inb').checked?1:0};
  if(id)patch('ing',id,o);else{const k=ingKey(n);if(S.ing.some(i=>ingKey(i.n)==k)){toast('Ese ingrediente ya existe');return}put('ing',{...o,hay:$('#inh').checked?1:0})}closeSheet()}
-function coIngDel(id){const b=$('#indel');if(armed!='in'+id){armed='in'+id;b.classList.add('warn');b.textContent='¿Borrar? Tocá de nuevo';return}armed=null;closeSheet();S.rc.filter(r=>(r.ing||[]).includes(id)).forEach(r=>patch('rc',r.id,{ing:r.ing.filter(x=>x!=id)}));rm('ing',id);toast('Ingrediente borrado')}
+function coIngDel(id){const b=$('#indel');if(armed!='in'+id){armed='in'+id;b.classList.add('warn');b.textContent='¿Borrar? Tocá de nuevo';return}armed=null;closeSheet();recStart();S.rc.filter(r=>(r.ing||[]).includes(id)).forEach(r=>patch('rc',r.id,{ing:r.ing.filter(x=>x!=id)}));rm('ing',id);recEnd('Ingrediente borrado')}
 
 /* botón + según la sección */
 function coFab(){const s=seg.co||'sem';if(s=='rec')return coRcForm();if(s=='des')return coIngEd();const T0=today();for(let i=0;i<14;i++){const d=addDays(T0,i);for(const s2 of ['al','ce'])if(!plOf(d,s2))return coPick(d,s2)}coPick(T0,'ce')}
@@ -1693,14 +1700,34 @@ function seedCo(){if(db){if(coInit!==false||!live)return;seedCo.ok=1;const t=Dat
 
 /* --- listas compartidas --- */
 const isList=n=>n&&n.kind=='list';
+/* --- secciones del súper para las listas --- */
+const SECS=[['verd','Verdulería'],['carn','Carnicería, Pollajería y Pescadería'],['fiam','Fiambrería'],['alm','Almacén'],['beb','Bebidas'],['limp','Limpieza y perfumería'],['otro','Otros']];
+const secName=k=>(SECS.find(x=>x[0]==k)||SECS[6])[1];
+function secGuess(t){const n=norm(t||'');try{const m=JSON.parse(localStorage.getItem('nido-secs')||'{}')[ingKey(t)];if(m)return m}catch(e){}if(/detergente|lavandina|jabon|shampoo|champu|acondicionador|papel higienico|rollo de cocina|servilleta|esponja|lavavajilla|suavizante|desodorante|pasta dental|dentifrico|cepillo de dientes|bolsa.* (de )?(residuo|basura)|limpiador|desinfectante|toallita|algodon|panal|trapo|escoba|insecticida|repelente|quitamanchas|virulana|perfume|crema de enjuague|afeitar|toalla femenina|preservativo/.test(n))return 'limp';
+ if(/^agua|agua mineral|gaseosa|coca|pepsi|sprite|fanta|cerveza|vino|jugo|soda|fernet|aperitivo|energizante|tonica/.test(n))return 'beb';
+ const k=ingKey(t),i=S.ing.find(i=>ingKey(i.n)==k);if(i)return icat(i);
+ if(/jamon|salame|mortadela|fiambre|leberwurst|panceta|lomito|queso de maquina|salchichon/.test(n))return 'fiam';
+ if(/pollo|carne|bife|milanes|picada|suprema|cerdo|pescad|nalga|vacio|asado|chorizo|bondiola|osobuco|merluza|pechuga|muslo|salmon|langostin|marisco|filet|hamburguesa|salchicha/.test(n))return 'carn';
+ if(/tomate|cebolla|papa|zanahoria|lechuga|acelga|espinaca|zapall|morron|ajo|limon|calabaza|batata|verdeo|hongo|champi|palta|banana|manzana|pera|naranja|mandarina|frutilla|uva|perejil|albahaca|pepino|choclo|berenjena|brocoli|puerro|apio|rucula|fruta|verdura/.test(n)&&!/triturad|pure de tom|salsa|fritas/.test(n))return 'verd';
+ if(/fideo|arroz|harina|aceite|^sal$|azucar|yerba|cafe|^te$|te en saquito|galletit|pan|leche|queso|manteca|crema|huevo|yogur|ricota|dulce de leche|mermelada|atun|lenteja|garbanzo|polenta|salsa|triturad|pure|caldo|condiment|oregano|pimienta|vinagre|mayonesa|ketchup|mostaza|cereal|avena|tapa|noqui|tallarin|ravioles|cacao|chocolate|snack|papas fritas|maicena|levadura|edulcorante|alfajor|conserva|lata/.test(n))return 'alm';
+ return 'otro'}
+const secOf=x=>x.sec||(x.ing&&ingOf(x.ing)?icat(ingOf(x.ing)):secGuess(x.t));
+function liSecSheet(id,iid){const x=liGet(id).find(x=>x.id==iid);if(!x)return;const cur=secOf(x);
+ openSheet(`<form onsubmit="return false"><div class="sh-h"><h2>${esc(x.t)}</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div><span class="flab">Sección del súper</span><div class="gch">${SECS.map(([k,l])=>`<button type="button" class="gc${k==cur?' on':''}" onclick="liSecSet('${id}','${iid}','${k}')">${l}</button>`).join('')}</div><p class="fhint">La próxima vez que agreguen "${esc(x.t)}" va a ir a la sección que elijas.</p></form>`)}
+function liSecSet(id,iid,k){const x=liGet(id).find(x=>x.id==iid);closeSheet();if(!x)return;recStart();liSet(id,liGet(id).map(y=>y.id==iid?{...y,sec:k}:y));const i=S.ing.find(i=>ingKey(i.n)==ingKey(x.t));if(i&&['verd','carn','fiam','alm'].includes(k)&&icat(i)!=k)patch('ing',i.id,{cat:k});else if(!i)try{const m=JSON.parse(localStorage.getItem('nido-secs')||'{}');m[ingKey(x.t)]=k;localStorage.setItem('nido-secs',JSON.stringify(m))}catch(e){}recEnd(`${x.t} → ${secName(k)}`)}
+const liRow=(n,x)=>`<li class="${x.ok?'ok '+x.ok:''}"><button type="button" class="lck ${x.ok||''}" onclick="liTog('${n.id}','${x.id}')" aria-pressed="${!!x.ok}" aria-label="${x.ok?'Destildar':'Tildar'} ${esc(x.t)}">${x.ok?ic('check',14,3):''}</button><span onclick="liSecSheet('${n.id}','${x.id}')">${esc(x.t)}</span><button type="button" class="lx" onclick="liDel('${n.id}','${x.id}')" aria-label="Quitar ${esc(x.t)}">${ic('x',13,2)}</button></li>`;
+function liBody(n){const it=n.items||[],pend=it.filter(x=>!x.ok),done=it.filter(x=>x.ok);if(!it.length)return E2('canasta','Sumá el primer ítem abajo.');
+ const by={};pend.forEach(x=>{const k=secOf(x);(by[k]=by[k]||[]).push(x)});const ks=SECS.map(s=>s[0]).filter(k=>by[k]);
+ if(ks.length<2&&!(ks.length==1&&done.length))return [...pend,...done].map(x=>liRow(n,x)).join('');
+ return ks.map(k=>`<li class="lsec">${secName(k)}<em>${by[k].length}</em></li>`+by[k].map(x=>liRow(n,x)).join('')).join('')+(done.length?`<li class="lsec ok">En el carrito<em>${done.length}</em></li>`+done.map(x=>liRow(n,x)).join(''):'')}
 function listCard(n,i=0){const it=n.items||[],L=[...it.filter(x=>!x.ok),...it.filter(x=>x.ok)],ok=it.filter(x=>x.ok).length;return `<div class="card note list ${n.by} ${i%2?'tr':'tl'}"><small>${chip(n.by)} ${fd(n.d)} · Lista</small><h3>${esc(n.t)}</h3><div class="lprog"><i style="width:${it.length?Math.round(ok/it.length*100):0}%"></i></div><small class="lcount">${ok} de ${it.length} listos</small>
-<div class="liw"><ul class="li${it.length>5?' more':''}" onscroll="this.classList.toggle('end',this.scrollTop+this.clientHeight>=this.scrollHeight-4)">${L.map(x=>`<li class="${x.ok?'ok '+x.ok:''}"><button type="button" class="lck ${x.ok||''}" onclick="liTog('${n.id}','${x.id}')" aria-pressed="${!!x.ok}" aria-label="${x.ok?'Destildar':'Tildar'} ${esc(x.t)}">${x.ok?ic('check',14,3):''}</button><span>${esc(x.t)}</span><button type="button" class="lx" onclick="liDel('${n.id}','${x.id}')" aria-label="Quitar ${esc(x.t)}">${ic('x',13,2)}</button></li>`).join('')||E2('canasta','Sumá el primer ítem abajo.')}</ul></div>
+<div class="liw"><ul class="li${it.length>5?' more':''}" onscroll="this.classList.toggle('end',this.scrollTop+this.clientHeight>=this.scrollHeight-4)">${liBody(n)}</ul></div>
 ${it.length>5?`<small class="lmore">${it.length-5} más · deslizá la lista</small>`:''}<div class="cin"><input id="li${n.id}" placeholder="Agregar a la lista" aria-label="Agregar ítem" onkeydown="if(event.key=='Enter'){event.preventDefault();liAdd('${n.id}')}"><button class="go" onclick="liAdd('${n.id}')" aria-label="Agregar">${ic('plus',18)}</button></div>
 <div class="acts"><button class="ic" onclick="liExp('${n.id}')">${ic('receipt',16)}Cargar gasto</button>${ok?`<button class="ic" onclick="liClear('${n.id}')">${ic('check',16)}Quitar tildados</button>`:''}<button class="ic" onclick="arch('${n.id}')">${ic(n.arc?'unarc':'arc',16)}${n.arc?'Desarchivar':'Archivar'}</button>${trash('nt',n.id)}</div></div>`}
 const liGet=id=>(S.nt.find(x=>x.id==id)||{}).items||[];
 function liSet(id,items){patch('nt',id,{items})}
 function liTog(id,iid){vib(8);const x0=liGet(id).find(x=>x.id==iid);liSet(id,liGet(id).map(x=>x.id==iid?{...x,ok:x.ok?null:me}:x));if(x0&&!x0.ok)coBought(x0)}
-function liDel(id,iid){liSet(id,liGet(id).filter(x=>x.id!=iid))}
+function liDel(id,iid){const x=liGet(id).find(x=>x.id==iid);recStart();liSet(id,liGet(id).filter(x=>x.id!=iid));recEnd(x?`Quitado: ${x.t}`:'Quitado')}
 function liAdd(id){const i=$('#li'+id),t=(i.value||'').trim();if(!t)return;liSet(id,[...liGet(id),...t.split(/[,\n]/).map(s=>s.trim()).filter(Boolean).map(s=>({id:rid(),t:s.slice(0,60),ok:null}))]);setTimeout(()=>{const j=$('#li'+id);if(j)j.focus()},60)}
 function liClear(id){const old=liGet(id);liSet(id,old.filter(x=>!x.ok));undoToast('Tildados quitados',()=>liSet(id,old))}
 function liExp(id){const n=S.nt.find(x=>x.id==id);sheet('ex');$('#f1').value=n.t;const c=cats().find(c=>/super|mercad|compra/.test(norm(c[1])));if(c)$('#f8').value=c[0]}
@@ -1791,7 +1818,7 @@ function doFin(id){const t=S.tk.find(x=>x.id==id);if(!t||t.done)return;const f={
 let made=null;if(t.fq){const due=addDays(today(),t.fq),ser=t.ser||t.id,nid=ser+'_'+due;f.nx=nid;msg+=' · vuelve el '+fd(due);if(!S.tk.some(x=>x.id==nid)){put('tk',{t:t.t,by:t.by,c:today(),done:null,dd:null,fq:t.fq,ser,due},nid);made=nid}}
 _aw=[];rewardTask(t,me);const ids=_aw;_aw=null;patch('tk',id,f);pushNote(`${P[me]} completó ${L('una tarea','una misión')}`,`${t.t}${realm?` · +${taskGold(t)} de oro y maná`:''}`,'fin');undoToast(msg,()=>{ids.forEach(g=>rm('gl',g));if(made)rm('tk',made);patch('tk',id,{done:null,dd:null,nx:null})})}
 function undo(id){const t=S.tk.find(x=>x.id==id);if(!t)return;if(S.gl.some(x=>x.id=='tk_'+id))rm('gl','tk_'+id);if(t.nx){const n=S.tk.find(x=>x.id==t.nx);if(n&&!n.done)rm('tk',t.nx)}patch('tk',id,{done:null,dd:null,nx:null});toast('Volvió a pendientes')}
-function arch(id){const n=S.nt.find(x=>x.id==id);patch('nt',id,{arc:!n.arc});toast(n.arc?'Nota archivada':'Nota recuperada')}
+function arch(id){const n=S.nt.find(x=>x.id==id);const was=n.arc;recStart();patch('nt',id,{arc:!was});recEnd(was?'Nota recuperada':'Nota archivada')}
 function cmt(id){const v=$('#ci'+id).value.trim();if(!v)return;put('cm',{nid:id,by:me,x:v})}
 let ed=null,ph=[];
 const okImg=s=>typeof s=='string'&&s.startsWith('data:image/jpeg;base64,');
@@ -1829,8 +1856,8 @@ ed=id||null;ph=[];
 if(k=='ex'||k=='fx'){$('#f3').value=e?e.by:me;$('#f8').value=e&&e.cat&&e.cat!='otros'?e.cat:catsSorted()[0][0];if($('#f9'))$('#f9').value=e&&e.day?e.day:+today().slice(8);splitUI()}
 if(k=='tk')fqUI()}
 function save(ev,k){ev.preventDefault();const v=id=>$('#'+id).value.trim();
-let msg='';
-if(k=='ex'||k=='fx'){if(!(+v('f2')>0))return false;let cv=v('f8');if(cv=='__new')cv=addCat()||catsSorted()[0][0];const o={t:v('f1'),m:+v('f2'),by:v('f3'),pb:+$('#f4').value,cat:cv};if(fCur())o.cur=fCur();else if(ed)o.cur=null;{const gv=$('#fg')?$('#fg').value:'';if(gv)o.g=gv;else if(ed)o.g=null}
+let msg='';recStart();
+if(k=='ex'||k=='fx'){if(!(+v('f2')>0)){_rec=null;return false}let cv=v('f8');if(cv=='__new')cv=addCat()||catsSorted()[0][0];const o={t:v('f1'),m:+v('f2'),by:v('f3'),pb:+$('#f4').value,cat:cv};if(fCur())o.cur=fCur();else if(ed)o.cur=null;{const gv=$('#fg')?$('#fg').value:'';if(gv)o.g=gv;else if(ed)o.g=null}
 const isOwn=ed?(k=='fx'?fxK(ed)=='pfx':exK(ed)=='pex'):!!($('#f10')&&$('#f10').checked);if(isOwn){o.by=me;o.pb=me=='a'?0:100;o.own=1}
 if(k=='fx'){o.day=+v('f9');patch(fxK(ed),ed,o);msg='Gasto fijo actualizado'}
 else if(!ed&&$('#f11')&&$('#f11').checked){const n=Math.max(1,Math.min(60,Math.round(+v('f12'))||1)),c0=today().slice(0,7),q0=v('f13')=='1'?addMonths(c0,1):c0;o.tot=Math.round(o.m*n*100)/100;o.q=n;o.q0=q0;o.since=q0;o.day=+v('f9');put(isOwn?'pfx':'fx',o);fxOpen=true;msg=n==1?`Agregado en 1 cuota de ${money(o.m,o.cur)}`:`Agregado en ${n} cuotas de ${money(o.m,o.cur)}`}
@@ -1840,7 +1867,7 @@ if(k=='tk'){const dif=realm?+(document.querySelector('input[name=dif]:checked')|
 if(ed){const t0=S.tk.find(x=>x.id==ed),f={t:v('f1')};if(dif)f.dif=dif;if(rep){f.fq=fq;f.due=due;f.ser=t0.ser||ed}else{f.fq=null;f.due=null}patch('tk',ed,f);msg=L('Tarea actualizada','Misión actualizada')}
 else{const id=rid(),o={t:v('f1'),by:me,c:today(),done:null,dd:null,dif:dif||2};if(rep){o.fq=fq;o.due=due;o.ser=id}put('tk',o,id);pushNote(`${P[me]} creó ${L('una tarea','una misión')}`,o.t+(realm?` · ${DIF[o.dif]}`:''),'tk')}seg.tk='todo'}
 if(k=='nt'){if($('#fL')&&$('#fL').checked){put('nt',{kind:'list',by:me,d:today(),t:v('f1'),x:'',items:v('f2').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({id:rid(),t:s.slice(0,60),ok:null})),c:[],arc:false});msg='Lista creada';pushNote(`${P[me]} creó una lista`,v('f1'),'nt')}else{put('nt',{by:me,d:today(),t:v('f1'),x:v('f2'),c:[],arc:false,ph:ph.slice()});pushNote(`${P[me]} dejó una nota`,v('f1'),'nt')}seg.nt='on'}
-tab=k=='fx'?'ex':k;q={ex:'',todo:'',ok:'',nt:''};const was=ed;closeSheet();toast(msg||(was?'Cambios guardados':'Guardado'));view();return false}
+tab=k=='fx'?'ex':k;q={...q,ex:'',todo:'',ok:'',nt:''};const was=ed;closeSheet();recEnd(msg||(was?'Cambios guardados':'Guardado'));view();return false}
 applyMode();
 $('#sh').onclick=e=>{if(e.target.id=='sh'&&Date.now()-(openSheet.t0||0)>450)closeSheet()};
 $('#fab').onclick=()=>sheet(tab);
