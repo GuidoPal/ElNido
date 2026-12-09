@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="7112ec65e4"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="a5ccce40dc"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -462,6 +462,51 @@ html.realm .item small,html.realm .tt{font-size:12px!important}
 @keyframes spray2{0%{opacity:1;transform:translate(-50%,0) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.1)}}
 .achs{display:flex;align-items:center;gap:2px;margin-top:4px;flex-wrap:wrap;justify-content:center}.achs svg{image-rendering:pixelated}.achs small{font-size:12px;color:var(--mut);margin-left:4px}
 .agrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+/* jefe: golpe y "está por caer" */
+.bart-w{position:relative}
+.dmgf{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font:800 17px var(--sans);color:#b3341f;text-shadow:0 1px 0 #fff,0 0 6px rgba(255,255,255,.8);pointer-events:none;animation:dmgf 1.3s ease-out forwards}
+@keyframes dmgf{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}15%{opacity:1;transform:translate(-50%,-4px) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+.hp i{transition:width .9s cubic-bezier(.3,.9,.3,1)}
+.hp.flash::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;animation:hpf .6s ease-out}
+@keyframes hpf{0%{opacity:.75}100%{opacity:0}}
+.boss.near{border-color:#d0603a;animation:nearp 2.4s ease-in-out infinite}
+@keyframes nearp{0%,100%{box-shadow:0 0 0 0 rgba(208,96,58,0),0 6px 14px -10px var(--sh)}50%{box-shadow:0 0 0 4px rgba(208,96,58,.22),0 6px 14px -10px var(--sh)}}
+.boss.near .bart-w{animation:wob 1.8s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.nearb{display:inline-flex;align-items:center;gap:4px;color:#b3341f;font-weight:800}
+.dk .nearb,.dk .dmgf{color:#ff8a66}.dk .dmgf{text-shadow:0 1px 0 #000}
+/* adornos por nivel */
+.lvl.ban{display:inline-flex;align-items:center;gap:4px;color:#fff;background:var(--a);padding:2px 14px;margin:2px 0;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%);font-weight:800}
+.hero.b .lvl.ban{background:#b8860b}
+.hero.lv10 .avw{isolation:isolate}
+.hero.lv10 .avw::before{content:"";position:absolute;inset:-12px -16px;border-radius:30px;z-index:-1;background:radial-gradient(ellipse at center,rgba(120,190,90,.75) 40%,rgba(120,190,90,0) 72%);animation:aura 3.2s ease-in-out infinite}
+.hero.b.lv10 .avw::before{background:radial-gradient(ellipse at center,rgba(244,207,92,.8) 40%,rgba(244,207,92,0) 72%)}
+@keyframes aura{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+.laurel{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);z-index:-1;pointer-events:none}
+.hero.lv15 .avw{isolation:isolate;margin-bottom:16px}
+.nxa{display:inline-flex;align-items:center;gap:3px;color:var(--mut);font-size:11px;margin-top:2px}
+/* crónica */
+.cron{background:linear-gradient(160deg,#fbf3dc,var(--card));border-color:#d9b96a}
+.dk .cron{background:linear-gradient(160deg,#3a2e1c,var(--card));border-color:#7a5d2a}
+.crh{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:#8a5a2c}.crh>div{flex:1}.crh b{display:block;font:700 16px 'Cinzel',Georgia,serif;color:var(--ink)}.crh small{color:var(--mut);font-size:12px}
+.crh .x{width:32px;height:32px}
+.crp{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}.crp>div{flex:1;min-width:0}.crp b{display:block;font-size:14.5px}.crp small{color:var(--mut);font-size:12.5px}
+.crp .ava{border-radius:50%;box-shadow:0 0 0 2px var(--a)}.crp.b .ava{box-shadow:0 0 0 2px var(--b)}
+.crg{display:inline-flex;align-items:center;gap:3px;font:700 13px var(--sans);white-space:nowrap}
+.crl{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);display:grid;gap:5px;font-size:13.5px}
+.crl li{display:flex;gap:7px;align-items:flex-start}.crl li svg{flex:none;margin-top:2px;color:#8a5a2c}
+/* bestiario */
+.bestia summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:700 15px 'Cinzel',Georgia,serif}
+.bestia summary::-webkit-details-marker{display:none}.bestia summary small{margin-left:auto;font:600 12.5px var(--sans);color:var(--mut)}
+.bestia summary::after{content:"▸";color:var(--mut);transition:transform .2s}.bestia[open] summary::after{transform:rotate(90deg)}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.bst{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:1px solid var(--line);border-radius:12px;padding:8px 6px}
+.bst.won{border-color:#c9921a;background:linear-gradient(180deg,rgba(244,207,92,.14),transparent)}
+.bst b{font-size:13px;line-height:1.2}.bst small{font-size:11.5px;color:var(--mut);line-height:1.3}
+.bsa{position:relative;display:grid;place-items:center;height:44px}.bsa i{position:absolute;right:-16px;top:-2px;font:800 11px var(--sans);font-style:normal;background:#c9921a;color:#fff;border-radius:8px;padding:0 5px}
+.bst.unk .bart{filter:brightness(0);opacity:.28}.bst:not(.won):not(.unk) .bart{opacity:.7}
+.bgrid .bst:last-child:nth-child(odd){grid-column:span 2}
+@media (prefers-reduced-motion:reduce){.boss.near,.boss.near .bart-w,.hero.lv10 .avw::before,.dmgf{animation:none}}
 .ach{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:7px 8px;opacity:.8}
 .ach.on{opacity:1;background:#f7e3a3;border-color:#c9921a}.dk .ach.on{background:#4d3a14}
 .ach svg{flex:none;image-rendering:pixelated}.ach b{display:block;font:700 13px/1.2 var(--sans)}.ach small{display:block;font-size:11.5px;line-height:1.3;color:var(--mut)}.ach em{font:800 11.5px var(--sans);font-style:normal;color:#8a5d0a}.dk .ach em{color:#f4cf5c}
@@ -933,7 +978,7 @@ return `<div class="sth"><button class="ic back" onclick="go('ex')">${ic('chevL'
 /* ===== Modo Reino ===== */
 /*RM*/let realm=false;try{realm=localStorage.getItem('nido-realm')=='1'}catch(e){}/*RM-END*/
 let shopT='hero',rwInit=null;
-const GOLD={1:5,2:15,3:30},DIF={1:'Fácil',2:'Media',3:'Difícil'},BOSS_HP=150;
+const GOLD={1:5,2:15,3:30},DIF={1:'Fácil',2:'Media',3:'Difícil'},BOSS_HP=150,NEAR_HP=30;
 const oth=w=>w=='a'?'b':'a';
 const COIN=(s=14)=>`<svg class="coin" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e9b52b" stroke="#9c6b0c" stroke-width="1.6"/><circle cx="12" cy="12" r="6.3" fill="none" stroke="#fbe08a" stroke-width="1.3"/><path d="M12 8.6v6.8" stroke="#9c6b0c" stroke-width="1.7" stroke-linecap="round"/></svg>`;
 const MANA=(s=14)=>`<svg class="coin" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2C15.2 6.8 18.6 10 18.6 14.4a6.6 6.6 0 0 1-13.2 0C5.4 10 8.8 6.8 12 2.2z" fill="#69b4ea" stroke="#245f8f" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.9 2.9" stroke="#e9f7ff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>`;
@@ -966,7 +1011,7 @@ const onTime=t=>!!(t.fq&&t.due&&today()<=t.due),taskGold=t=>GOLD[t.dif||2]+(onTi
 function rewardTask(t,w){const T0=today(),before=lvl(xp(w)).l,ot=t.fq&&t.due&&T0<=t.due;let g=award(w,taskGold(t),`completó "${t.t}"${ot?' a tiempo':''}`,'tk_'+t.id);
 if(!S.tk.some(x=>x.done==w&&x.dd==T0&&x.id!=t.id)){const s=streak(w);if(s>=2)g+=award(w,Math.min(s,7)*2,`lleva ${s} días seguidos de racha`,'st_'+T0+'_'+w)}
 if(S.tk.some(x=>x.done==oth(w)&&x.dd==T0&&x.id!=t.id)){g+=award(w,10,'¡Combo de pareja! Los dos completaron misiones hoy (+10 cada uno)','cb_'+T0+'_'+w,1);award(oth(w),10,'Combo de pareja','cb_'+T0+'_'+oth(w),0,1)}
-const wk=weekKey();if(bossDmg(wk,t)>=BOSS_HP){if(!S.gl.some(x=>x.id=='bs_'+wk+'_a'||x.id=='bs_'+wk+'_b'))pushNote(`¡Derrotaron a ${bossName(wk)}! ⚔️`,`${P[w]} dio el golpe final · +40 de oro y maná para cada uno`,'jefe');if(award('a',40,`¡Derrotaron a ${bossName(wk)}! (+40 cada uno)`,'bs_'+wk+'_a',1)&&w=='a')g+=40;if(award('b',40,'Jefe derrotado','bs_'+wk+'_b',0,1)&&w=='b')g+=40}
+const wk=weekKey();if(bossDmg(wk,t)>=BOSS_HP){if(!S.gl.some(x=>x.id=='bs_'+wk+'_a'||x.id=='bs_'+wk+'_b'))pushNote(`¡Derrotaron a ${bossName(wk)}! ⚔️`,`${P[w]} dio el golpe final · +40 de oro y maná para cada uno`,'jefe');if(award('a',40,`¡Derrotaron a ${bossName(wk)}! (+40 cada uno)`,'bs_'+wk+'_a',1)&&w=='a')g+=40;if(award('b',40,'Jefe derrotado','bs_'+wk+'_b',0,1)&&w=='b')g+=40}else{const aft=BOSS_HP-bossDmg(wk,t),bef=aft+hitOf(t,wk);if(aft>0&&aft<=NEAR_HP&&bef>NEAR_HP)pushNote(`¡${bossName(wk)} está por caer! ⚔️`,`${P[w]} le dejó ${aft} de vida. Una misión más y lo derrotan.`,'jefe')}
 const after=lvl(xp(w)+(db?g:0)).l;if(after>before)setTimeout(()=>toast(`¡${P[w]} subió a nivel ${after}!`,'gold'),1300)}
 function burst(el,g){try{const a=$('.app').getBoundingClientRect(),r=el.getBoundingClientRect(),d=document.createElement('div');d.className='burst';d.style.left=(r.left-a.left+r.width/2+20)+'px';d.style.top=(r.top-a.top-6)+'px';
 d.innerHTML=`<span class="bn2">${COIN(18)}+${g}<span class="bm">${MANA(18)}+${g}</span></span>`+[-34,-18,0,18,34].map((x,i)=>`<i style="--dx:${x}px;--dy:${-30-Math.abs(x)/2-i*3}px;animation-delay:${i*40}ms">${i%2?MANA(12):COIN(12)}</i>`).join('');$('.app').appendChild(d);setTimeout(()=>d.remove(),1400)}catch(e){}}
@@ -1048,8 +1093,14 @@ ${G('hongo')?mush(104,214,'#d4583f')+mush(256,214,'#5aa6d6')+mush(270,216,'#d458
 ${G('luci')?[[90,120],[120,70],[250,82],[285,132],[206,40],[150,150],[232,152],[62,92],[300,170],[40,150]].map(([x,y],i)=>`<circle class="ff" style="animation-delay:${(i*.37).toFixed(2)}s" cx="${x}" cy="${y}" r="2" fill="#fff6a6"/>`).join(''):''}</svg>`;
 return _tc[key]=svg}
 /* --- héroes, jefe, mercado --- */
-function heroCard(w){const ch=myCh(w)||{id:w},c=CLS.find(x=>x[0]==ch.cls),L=lvl(xp(w)),T=autoTitle(w);
-return `<div class="hero ${w}${ch.frame?' framed':''}"><div class="avw"${w==me?' onclick="pickClass()" role="button" aria-label="Editar héroe"':''}>${avatar(ch,64,pbg(w))}<span class="shd" title="${c?c[1]:'Sin clase'}">${ic(c?c[2]:'crown',14)}</span></div><b>${P[w]}</b><small>${raceName(ch)}${c?' · '+c[1]:''}</small><span class="lvl">Nivel ${L.l}</span>${T?`<em>${esc(T.title)}</em><small class="tt">"${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small class="tt">Sin título este mes</small>'}<div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div><span class="purse">${wallet(w,16)}</span>${achRow(w)}${w==me?`<button class="ic sm2" onclick="pickClass()">Editar héroe</button>`:''}</div>`}
+/* adornos por nivel: gratis, solo visuales (no tocan el mercado) */
+const ADORN=[[5,'Estandarte'],[10,'Aura'],[15,'Laureles']];
+const _lau={};function laurel(c){if(_lau[c])return _lau[c];let o='',st='';const P=(th,m)=>{const r=th*Math.PI/180,x=40+m*36*Math.cos(r),y=36*Math.sin(r);return[x,y]};
+for(const m of[1,-1]){const A=[];for(let th=98;th<=190;th+=13){const t=m>0?th:180-th,[x,y]=[40+36*Math.cos(t*Math.PI/180),36*Math.sin(t*Math.PI/180)];A.push([x,y]);o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.2" ry="7" transform="rotate(${(t+(m>0?-28:28)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}st+=`<polyline points="${A.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`}
+return _lau[c]=`<svg class="laurel" width="132" height="132" viewBox="-6 -46 92 92" aria-hidden="true"><g fill="none" stroke="${shade(c,-.35)}" stroke-width="1.6">${st}</g><g fill="${c}" stroke="${shade(c,-.35)}" stroke-width=".8">${o}</g></svg>`}
+function adornHint(l){const n=ADORN.find(a=>l<a[0]);return n?`<small class="nxa">${ic('spark',12)}${n[1]} en nivel ${n[0]}</small>`:`<small class="nxa">${ic('crown',12)}Todos los adornos</small>`}
+function heroCard(w){const ch=myCh(w)||{id:w},c=CLS.find(x=>x[0]==ch.cls),L=lvl(xp(w)),T=autoTitle(w),lv=L.l>=15?' lv5 lv10 lv15':L.l>=10?' lv5 lv10':L.l>=5?' lv5':'';
+return `<div class="hero ${w}${ch.frame?' framed':''}${lv}"><div class="avw"${w==me?' onclick="pickClass()" role="button" aria-label="Editar héroe"':''}>${L.l>=15?laurel(w=='a'?'#6f9a4a':'#d6a62a'):''}${avatar(ch,64,pbg(w))}<span class="shd" title="${c?c[1]:'Sin clase'}">${ic(c?c[2]:'crown',14)}</span></div><b>${P[w]}</b><small>${raceName(ch)}${c?' · '+c[1]:''}</small><span class="lvl${L.l>=5?' ban':''}">${L.l>=5?ic('crown',12,2.2):''}Nivel ${L.l}</span>${T?`<em>${esc(T.title)}</em><small class="tt">"${esc(T.task)}" · ${T.n} ${T.n==1?'vez':'veces'} este mes</small>`:'<small class="tt">Sin título este mes</small>'}<div class="xpbar xs" title="${L.cur} de ${L.need} para nivel ${L.l+1}"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div>${adornHint(L.l)}<span class="purse">${wallet(w,16)}</span>${achRow(w)}${w==me?`<button class="ic sm2" onclick="pickClass()">Editar héroe</button>`:''}</div>`}
 function catItem(k,id){if(k=='tree'){const t=TREE.find(x=>x[0]==id);return t&&{n:t[1],p:t[2],i:t[3],cur:'m'}}if(k=='hero'){const h=HERO.find(x=>x[0]==id);return h&&{n:h[1],p:h[2],type:h[3],v:h[4],i:h[5],cur:'m'}}const r=S.rw.find(x=>x.id==id&&x.st!='new');return r&&{n:r.n,p:r.p,i:'scroll',cur:'g'}}
 const owns=(k,id,w)=>S.inv.some(x=>x.k==k&&x.item==id&&(k=='tree'||x.who==(w||me)));
 function equipped(it){const ch=myCh()||{};return it.type=='pet'?ch.pet==it.v:!!ch.frame}
@@ -1075,9 +1126,23 @@ function vales(){const mine=S.vl.filter(v=>v.who==me&&v.st!='hecho'),ask=asks();
 return `<h2>Conjuros</h2><div class="card vales"><b class="vh">Conjuros lanzados</b>${ask.map(v=>`<div class="vr hot">${ic('scroll',18)}<span>${P[v.who]} lanzó <b>${esc(v.n)}</b></span><button class="go sm" onclick="doneVale('${v.id}')">Cumplido</button></div>`).join('')||'<p class="hint">Nada pendiente.</p>'}
 <b class="vh">Tus conjuros</b>${mine.map(v=>`<div class="vr">${ic('scroll',18)}<span>${esc(v.n)}</span>${v.st=='nuevo'?`<button class="sec sm" onclick="useVale('${v.id}')">Lanzar</button>`:`<small>Esperando a ${P[oth(me)]}</small>`}</div>`).join('')||'<p class="hint">Comprá conjuros en el mercado con tu oro.</p>'}</div>`}
 function realmView(){seedRw();if(shopT!='rw')shopT='hero';
-return `<h2>Héroes</h2><div class="heroes">${heroCard('a')}${heroCard('b')}</div>
-${bossCard()}<h2>Mercado</h2>${shop()}${vales()}
-<details class="card howto"><summary>Cómo ganar oro y maná</summary><ul><li>Cada misión da la misma cantidad de oro y de maná: fácil ${GOLD[1]}, media ${GOLD[2]}, difícil ${GOLD[3]}.</li><li>+5 extra si una misión que se repite se hace a tiempo: se ve como un «+5» verde al lado del valor.</li><li>Racha: +2 por cada día seguido (hasta +14) en tu primera misión del día.</li><li>Combo de pareja: +10 cada uno el día que los dos completan una misión.</li><li>Jefe de la semana: +40 cada uno al derrotarlo.</li><li>+5 por pagar un gasto fijo a tiempo.</li><li>+${COOK_G} cada uno al marcar como cocinada una comida planificada.</li><li>El oro se usa solo para conjuros. El maná, para artículos y mascotas de tu héroe.</li><li>Tu título del mes pone a mitad de precio un artículo relacionado.</li><li>La experiencia es todo lo que ganaste: sube tu nivel aunque gastes.</li></ul></details>`}
+return `${cronica()}${bossCard()}${bestiary()}<h2>Héroes</h2><div class="heroes">${heroCard('a')}${heroCard('b')}</div>
+<h2>Mercado</h2>${shop()}${vales()}
+<details class="card howto"><summary>Cómo ganar oro y maná</summary><ul><li>Cada misión da la misma cantidad de oro y de maná: fácil ${GOLD[1]}, media ${GOLD[2]}, difícil ${GOLD[3]}.</li><li>+5 extra si una misión que se repite se hace a tiempo: se ve como un «+5» verde al lado del valor.</li><li>Racha: +2 por cada día seguido (hasta +14) en tu primera misión del día.</li><li>Combo de pareja: +10 cada uno el día que los dos completan una misión.</li><li>Jefe de la semana: +40 cada uno al derrotarlo.</li><li>+5 por pagar un gasto fijo a tiempo.</li><li>+${COOK_G} cada uno al marcar como cocinada una comida planificada.</li><li>El oro se usa solo para conjuros. El maná, para artículos y mascotas de tu héroe.</li><li>Tu título del mes pone a mitad de precio un artículo relacionado.</li><li>La experiencia es todo lo que ganaste: sube tu nivel aunque gastes.</li><li>Adornos por nivel, gratis: estandarte en el nivel 5, aura en el 10 y laureles en el 15. No reemplazan nada del mercado.</li></ul></details>`}
+/* --- crónica del domingo y bestiario --- */
+function cronica(){const T0=today();if(!(new Date(T0+'T12:00').getDay()==0||window._cronTest))return '';const wk=weekKey();try{if(localStorage.getItem('nido-cron')==wk)return ''}catch(e){}
+const inW=d=>d&&d>=wk&&d<=T0,mis={a:0,b:0},cnt={};S.tk.forEach(x=>{if(x.done&&inW(x.dd)){mis[x.done]=(mis[x.done]||0)+1;const k=(x.t||'').trim();cnt[k]=(cnt[k]||0)+1}});
+const won=w=>S.gl.filter(x=>x.who==w&&x.g>0&&inW(x.d)).reduce((s,x)=>s+(+x.g||0),0),cb=S.gl.filter(x=>x.who=='a'&&String(x.id).startsWith('cb_')&&inW(x.d)).length;
+const left=Math.max(0,BOSS_HP-bossDmg(wk)),top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],tot=mis.a+mis.b;
+const row=w=>`<div class="crp ${w}">${avatar(myCh(w)||{id:w},34,pbg(w),'head')}<div><b>${P[w]}</b><small>${mis[w]} ${mis[w]==1?'misión':'misiones'}</small></div><span class="crg">${COIN(13)}+${won(w)} ${MANA(13)}+${won(w)}</span></div>`;
+return `<div class="card cron"><div class="crh">${ic('scroll',20)}<div><b>Crónica de la semana</b><small>${fd(wk)} al ${fd(addDays(wk,6))}</small></div><button class="x" onclick="cronClose()" aria-label="Cerrar crónica">${ic('x',18,2.2)}</button></div>
+${row('a')}${row('b')}
+<ul class="crl"><li>${ic('sword',15)}<span>${left?`${bossName(wk)} sigue en pie con <b>${left}</b> de vida. ${left<=NEAR_HP?'¡Una misión más y cae!':'Hoy es el último día.'}`:`Derrotaron a <b>${bossName(wk)}</b>.`}</span></li>
+${cb?`<li>${ic('heart',15)}<span>${cb} ${cb==1?'combo':'combos'} de pareja.</span></li>`:''}${top&&top[1]>1?`<li>${ic('repeat',15)}<span>La misión más repetida: <b>${esc(top[0])}</b> (${top[1]} veces).</span></li>`:''}${tot?'':`<li>${ic('leaf',15)}<span>Semana tranquila: todavía no hay misiones completadas.</span></li>`}</ul></div>`}
+function cronClose(){try{localStorage.setItem('nido-cron',weekKey())}catch(e){}view()}
+function bestiary(){const D={};S.gl.forEach(x=>{const m=/^bs_(\d{4}-\d\d-\d\d)_a$/.exec(x.id||'');if(m){const i=bossIdx(m[1]);(D[i]||(D[i]=[])).push(m[1])}});const n=Object.values(D).reduce((s,a)=>s+a.length,0),cur=bossIdx(weekKey());
+const wkOf=i=>{let w=weekKey();for(let k=0;k<BOSSES.length;k++){if(bossIdx(w)==i)return w;w=addDays(w,-7)}return w};
+return `<details class="card bestia"${bestiary.open?' open':''} ontoggle="bestiary.open=this.open"><summary>${ic('book',18)}<span>Bestiario</span><small>${n} ${n==1?'jefe derrotado':'jefes derrotados'}</small></summary><div class="bgrid">${BOSSES.map((nm,i)=>{const L=(D[i]||[]).sort(),known=L.length||i==cur;return `<div class="bst${L.length?' won':''}${known?'':' unk'}"><span class="bsa">${bossArt(wkOf(i),44)}${L.length>1?`<i>×${L.length}</i>`:''}</span><b>${known?nm:'???'}</b><small>${L.length?`Vencido ${L.length} ${L.length==1?'vez':'veces'} · semana del ${fd(L[L.length-1])}`:i==cur?'Es el jefe de esta semana':'Todavía no apareció'}</small></div>`}).join('')}</div></details>`}
 function pickClass(){_hd=null;armed=null;heroSheet()}
 /* --- avatares, cambio de usuario --- */
 const RACES=[['hum','Humano','Humana'],['elf','Elfo','Elfa'],['ena','Enano','Enana'],['med','Mediano','Mediana'],['dru','Druida','Druida'],['mag','Mago','Maga']];
@@ -1152,7 +1217,7 @@ if(!rt||!dn)G[y][x]=D2(c);else if(!lf||!up)G[y][x]=L2(c);if(c==sk&&up==hr)G[y][x
 for(let x=24;x<28;x++)G[(oy+10)*2][x]=sk;if(f){[20,30].forEach(x=>{G[(oy+9)*2][x]=sk;G[(oy+9)*2][x+1]=sk})}
 if(!robe){G[(oy+15)*2][25]='#e2b84a';G[(oy+15)*2][26]='#e2b84a';G[(oy+15)*2+1][25]='#c9921a';G[(oy+15)*2+1][26]='#c9921a'}
 const O='#2b1d12',src=G.map(r=>r.slice());for(let y=0;y<H2;y++)for(let x=0;x<W2;x++)if(!src[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>src[y+b]&&src[y+b][x+a]))G[y][x]=O;
-let out='';G.forEach((row,y)=>{let x=0;while(x<W2){const c=row[x];if(!c){x++;continue}let n=1;while(x+n<W2&&row[x+n]==c)n++;out+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;x+=n}});
+const out=pxPaths(G,W2);
 return _spc[key]={out,oy}}
 /* --- personajes v4: formas redondeadas con sombreado, contorno y costuras --- */
 const PX4=(()=>{
@@ -1373,12 +1438,12 @@ function draw(ch){
   if(acc[0])put2(acc[0],Math.round(R(haX)),Math.round(haY),0);if(acc[1])put2(acc[1],Math.round(L(haX)),Math.round(haY),1);if(acc.length)both(hand)}
  if(typeof PETS!=='undefined'){const pt=PETS.find(x=>x[0]==ch.pet&&x[2]);if(pt)pt[2].forEach((r,y)=>[...r].forEach((c,x)=>{if(c!='.')C.rect(7+x*3,sole-14+y*3,3,3,pt[3][c],Z.PROP)}))}
  const g=finish(C);g.meta={hc,rx,ry,top,t0,chin};return g}
-function svg(g,s=3){let o='';g.forEach((r,y)=>{let x=0;while(x<W){const c=r[x];if(!c){x++;continue}let n=1;while(x+n<W&&r[x+n]==c)n++;o+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;x+=n}});return `<svg width="${W*s}" height="${H*s}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">${o}</svg>`}
+function svg(g,s=3){const o=pxPaths(g,W);return `<svg width="${W*s}" height="${H*s}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">${o}</svg>`}
 return {draw,svg,SP,W,H}})();
 
 const _avc={};
 function avatar(ch,s=40,bg,mode){ch=ch||{};const head=mode=='head',k=[head?'h':'f',ch.race||'hum',sexOf(ch),ch.cls||'',(ch.acc||[]).slice(0,2).join(','),ch.pet||''].join('|');let A=_avc[k];
-if(!A){const g=PX4.draw({...ch,sex:sexOf(ch)}),m=g.meta;let o='';g.forEach((r,y)=>{let x=0;while(x<PX4.W){const c=r[x];if(!c){x++;continue}let n=1;while(x+n<PX4.W&&r[x+n]==c)n++;o+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;x+=n}});
+if(!A){const g=PX4.draw({...ch,sex:sexOf(ch)}),m=g.meta;const o=pxPaths(g,PX4.W);
  let y0=g.findIndex(r=>r.some(Boolean));if(head){const sz=Math.round(m.ry*2+14);A={o,x:Math.round(PX4.W/2-sz/2),y:Math.round(m.top-6),w:sz,h:sz}}else{y0=Math.max(0,y0-2);A={o,x:2,y:y0,w:PX4.W-4,h:PX4.H-y0}}_avc[k]=A}
 const h=Math.round(s*A.h/A.w);return `<svg class="ava px${head?' head':''}" width="${s}" height="${h}" viewBox="${A.x} ${A.y} ${A.w} ${A.h}" shape-rendering="crispEdges" aria-hidden="true"><rect x="${A.x}" y="${A.y}" width="${A.w}" height="${A.h}" fill="${bg||'#f3e6c6'}"/>${head?'':`<rect x="${A.x+A.w/2-12}" y="${A.y+A.h-4}" width="24" height="2" fill="rgba(0,0,0,.14)"/>`}${A.o}</svg>`}
 const clsName=ch=>{const c=CLS.find(x=>x[0]==(ch||{}).cls);return c?c[1]:''};
@@ -1408,7 +1473,9 @@ function pxArt(rows,pal,opt={}){const pad=1,w=Math.max(...rows.map(r=>r.length))
 const A=Array.from({length:H2},(_,y)=>Array.from({length:W2},(_,x)=>{const c=(rows[(y>>1)-pad]||'')[(x>>1)-pad];return c&&c!='.'&&c!='H'?pal[c]||null:null})),G=A.map(r=>r.slice());
 for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){const c=A[y][x];if(!c||eye[c])continue;const rt=A[y][x+1],dn=y<H2-1?A[y+1][x]:null,lf=A[y][x-1],up=y?A[y-1][x]:null;if(!rt||!dn)G[y][x]=shade(c,-.17);else if(!lf||!up)G[y][x]=shade(c,.14)}
 const src=G.map(r=>r.slice());for(let y=0;y<H2;y++)for(let x=0;x<W2;x++)if(!src[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>src[y+b]&&src[y+b][x+a]))G[y][x]=opt.o||'#2b1d12';
-let out='';G.forEach((row,y)=>{let x=0;while(x<W2){const c=row[x];if(!c){x++;continue}let n=1;while(x+n<W2&&row[x+n]==c)n++;out+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;x+=n}});return{out,W:W2,H:H2}}
+return{out:pxPaths(G,W2),W:W2,H:H2}}
+/* pixel art: una sola <path> por color en lugar de un <rect> por tramo (muchos menos nodos) */
+function pxPaths(G,W){const by={};G.forEach((r,y)=>{let x=0;while(x<W){const c=r[x];if(!c){x++;continue}let n=1;while(x+n<W&&r[x+n]==c)n++;(by[c]||(by[c]=[])).push(`M${x} ${y}h${n}v1h-${n}z`);x+=n}});let o='';for(const c in by)o+=`<path fill="${c}" d="${by[c].join('')}"/>`;return o}
 const _ic={};function itemIcon(rows,pal,s=30){const k=rows.join('|')+s;if(_ic[k])return _ic[k];const a=pxArt(rows,pal),m=Math.max(a.W,a.H);return _ic[k]=`<svg width="${s}" height="${s}" viewBox="${(a.W-m)/2} ${(a.H-m)/2} ${m} ${m}" shape-rendering="crispEdges" aria-hidden="true">${a.out}</svg>`}
 /* --- jefes en pixel art --- */
 const BOSSART=[[['.....gggggg.....','...gggggggggg...','..ggekggggekgg..','..gggggnngggggg.','..ggmtmmmmtmgg..','...gggggggggg..c','.dddgggggggddd.c','dd.dgggggggd.dcc','d..dbbbbbbbd..cc','...dgggggggd...c','....gg...gg.....','...ddd...ddd....'],{g:'#6f9a4a',d:'#4f7535',e:'#fff6d8',k:'#1d140c',n:'#557a38',m:'#3a2216',t:'#f1ead0',c:'#8a5a2c',b:'#6b4426'}],
@@ -1438,7 +1505,10 @@ const ACH=[['m1','Primer paso','Completar tu primera misión',w=>doneBy(w).lengt
 ['r7','Racha de hierro','7 días seguidos con misiones',bestStreak,7,'#5b3f8f'],['cb10','Pareja dorada','10 combos de pareja',w=>glc(w,'cb_'),10,'#d96a8a'],
 ['reg30','Mano verde','Regar las plantas 30 veces',w=>tcount(w,/planta|regar|jardin|maceta/),30,'#4f7d38'],['pl50','Brillo de los platos','Lavar los platos 50 veces',w=>tcount(w,/plato|vajilla|lavaplato/),50,'#3d82b8'],
 ['v1','Palabra cumplida','Cumplir un conjuro del otro',w=>S.vl.filter(v=>v.st=='hecho'&&v.who!=w).length,1,'#8a5a2c'],['col5','Coleccionista','Conseguir 5 artículos',w=>S.inv.filter(x=>x.who==w&&x.k=='hero'&&String(x.item).startsWith('i_')).length,5,'#6b4426'],
-['fx10','Puntual','Pagar 10 gastos fijos a tiempo',w=>glc(w,'fxg_'),10,'#4f6fa8']];
+['fx10','Puntual','Pagar 10 gastos fijos a tiempo',w=>glc(w,'fxg_'),10,'#4f6fa8'],
+['co10','Chef del castillo','Cocinar 10 comidas planificadas',w=>glc(w,'ck_'),10,'#c0643a'],['bs4','Imparables','Derrotar al jefe 4 semanas seguidas',bossRun,4,'#8a2a1a'],
+['r30','Voluntad de acero','30 días seguidos con misiones',bestStreak,30,'#3b2c55'],['lv10','Veterano del reino','Llegar al nivel 10',w=>lvl(xp(w)).l,10,'#d6a62a']];
+function bossRun(w){const W=[...new Set(S.gl.filter(x=>x.who==w).map(x=>(/^bs_(\d{4}-\d\d-\d\d)_/.exec(x.id||'')||[])[1]).filter(Boolean))].sort();let b=0,n=0,p=null;W.forEach(x=>{n=p&&addDays(p,7)==x?n+1:1;b=Math.max(b,n);p=x});return b}
 const medal=(c,on,s=26)=>itemIcon(['rr.bb','.rbb.','..y..','.yyy.','yGyyy','yyyyy','.yyy.'],on?{r:c,b:shade(c,-.25),y:'#e2b84a',G:'#fff2b0'}:{r:'#a8a29a',b:'#8f8980',y:'#c9c3b8',G:'#e6e1d8'},s);
 const achList=w=>ACH.map(a=>{const v=a[3](w);return{id:a[0],n:a[1],d:a[2],v:Math.min(v,a[4]),max:a[4],on:v>=a[4],c:a[5]}});
 function achRow(w){const L=achList(w),on=L.filter(x=>x.on);return `<div class="achs" title="Logros">${on.slice(-5).map(x=>`<span title="${x.n}">${medal(x.c,1,20)}</span>`).join('')}<small>${on.length}/${L.length} logros</small></div>`}
@@ -1756,10 +1826,11 @@ ${alt?`<p class="hint">Si hacés "${esc(alt.t)}" ${C[0].n-alt.n+1} ${C[0].n-alt.
 <span class="flab">Qué misiones dan cada título</span><div class="tl-tab">${TITLES.map(t=>`<div class="tl-x${T&&T.title==t[1]?' on':''}"><b>${t[1]}</b><small>${t[2]}</small><small class="tof">Oferta: ${itemName(TITEM[t[1]])}</small></div>`).join('')}<div class="tl-x${T&&T.title=='Guardia del Hogar'?' on':''}"><b>Guardia del Hogar</b><small>cualquier otra misión</small><small class="tof">Oferta: Farol</small></div></div></details></div>`}
 /* --- jefe explicado --- */
 function bossCard(){const wk=weekKey(),end=addDays(wk,6),by={a:0,b:0};S.tk.forEach(x=>{if(x.done&&x.dd>=wk&&x.dd<=end)by[x.done]=(by[x.done]||0)+hitOf(x,wk)});const tot=by.a+by.b,dead=tot>=BOSS_HP,left=Math.max(0,BOSS_HP-tot),days=Math.round((new Date(end+'T12:00')-new Date(today()+'T12:00'))/864e5)+1;
-const hit=bossCard.last!=null&&bossCard.wk==wk&&left<bossCard.last;bossCard.last=left;bossCard.wk=wk;
-return `<div class="card boss${dead?' dead':''}"><div class="bt4"><span class="bart-w${hit?' hit':''}">${bossArt(wk,58)}</span><div><small>Jefe de la semana · ${fd(wk)} al ${fd(end)}</small><b>${bossName(wk)}</b></div></div><div class="hp" role="img" aria-label="Vida ${left} de ${BOSS_HP}"><i style="width:${left/BOSS_HP*100}%"></i><span>${left} / ${BOSS_HP}</span></div>
+const prev=bossCard.wk==wk?bossCard.last:null,hit=prev!=null&&left<prev,anim=hit&&!RM,near=!dead&&left<=NEAR_HP;bossCard.last=left;bossCard.wk=wk;
+if(anim)setTimeout(()=>{const i=document.querySelector('.boss .hp i');if(i)i.style.width=(left/BOSS_HP*100)+'%'},80);
+return `<div class="card boss${dead?' dead':''}${near?' near':''}"><div class="bt4"><span class="bart-w${hit?' hit':''}">${bossArt(wk,58)}${hit?`<b class="dmgf">-${prev-left}</b>`:''}</span><div><small>Jefe de la semana · ${fd(wk)} al ${fd(end)}</small><b>${bossName(wk)}</b></div></div><div class="hp${hit?' flash':''}" role="img" aria-label="Vida ${left} de ${BOSS_HP}"><i style="width:${(anim?prev:left)/BOSS_HP*100}%"></i><span>${left} / ${BOSS_HP}</span></div>
 <p class="weak">${ic('flame',14)}<span>Punto débil: <b>${BWEAK[bossIdx(wk)][1]}</b> le hace el doble de daño.</span></p><div class="dmg"><span class="chip a">${P.a} le quitó ${by.a}</span><span class="chip b">${P.b} le quitó ${by.b}</span></div>
-<small class="bs">${dead?'¡Derrotado! Ya cobraron +40 de oro y +40 de maná cada uno. El lunes llega otro jefe.':days<=1?'Hoy es el último día.':`Quedan ${days} días.`}</small>
+<small class="bs">${dead?'¡Derrotado! Ya cobraron +40 de oro y +40 de maná cada uno. El lunes llega otro jefe.':near?`<b class="nearb">${ic('flame',14)}¡Está por caer! Una misión más puede derrotarlo.</b> ${days<=1?'Hoy es el último día.':`Quedan ${days} días.`}`:days<=1?'Hoy es el último día.':`Quedan ${days} días.`}</small>
 <details class="bhow"><summary>¿Cómo funciona?</summary><ul><li>Cada lunes aparece un jefe nuevo con ${BOSS_HP} de vida.</li><li>Cada misión que completa cualquiera de los dos le quita vida: fácil ${GOLD[1]}, media ${GOLD[2]}, difícil ${GOLD[3]}.</li><li>Cada jefe tiene un punto débil: las misiones relacionadas le quitan el doble. Por ejemplo, al Troll de la Basura le duele más sacar la basura que regar las plantas.</li><li>Si lo derrotan antes de que termine el domingo, cada uno gana +40 de oro y +40 de maná.</li><li>Si no llegan, se va sin premio y el lunes llega otro. No se pierde nada.</li></ul></details></div>`}
 const L=(a,b)=>realm?b:a;
 function view(){try{notifyCheck()}catch(e){}try{const fk=(festHoy()||{}).k||'';if(view._fk!==fk){view._fk=fk;festApply();hdr()}}catch(e){}try{vine()}catch(e){}if(tab=='rn'&&!realm)tab='home';if(tab=='st'&&!stM)stM=today().slice(0,7);saveNav();
