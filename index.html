@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="a5ccce40dc"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="1fa2247cb6"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -447,7 +447,10 @@ html.realm .item small,html.realm .tt{font-size:12px!important}
 .dmenu{position:absolute;top:calc(44px + env(safe-area-inset-top,0px));right:12px;z-index:20;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-top:4px solid var(--wood);border-radius:14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);padding:6px;display:grid;min-width:190px;animation:pop .18s ease-out;text-shadow:none}
 .dmenu button{display:flex;align-items:center;gap:9px;border:0;background:none;color:var(--ink);font:700 14px var(--sans);padding:10px;border-radius:10px;cursor:pointer;text-align:left}
 .dmenu button:hover{background:var(--glass2)}.dmenu .dout{color:var(--warn)}
-#ts.undo{display:flex;align-items:center;gap:12px;pointer-events:auto;padding:6px 6px 6px 16px;white-space:nowrap}
+#ts.undo{display:flex;align-items:center;gap:12px;pointer-events:auto;padding:6px 6px 6px 16px;white-space:nowrap;touch-action:pan-y}
+#ts:not(.on){pointer-events:none!important}
+#sh.open:not(.closing)~#ts{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
+#ts.drag{transition:none}#ts.gone{transition:transform .2s ease-in,opacity .2s ease-in}
 #ts.undo button{border:0;border-radius:14px;background:rgba(255,247,224,.18);color:#fff7e0;font:800 13px var(--sans);padding:6px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .bart-w{flex:none;display:grid;place-items:center;width:62px;min-height:52px;border-radius:12px;background:radial-gradient(circle at 50% 70%,rgba(179,52,31,.18),transparent 70%)}
 .bart{image-rendering:pixelated}.bart-w.hit{animation:bshake .5s ease-in-out}
@@ -844,9 +847,11 @@ function werr(e){toast(e&&e.code=='permission-denied'?'No tenés permiso para gu
 const PRIV={pex:1,pfx:1},cpath=k=>PRIV[k]?'priv/'+uid+'/'+k:k;
 let _rec=null,snapMode=false;
 const snapWait=()=>{if(!snapMode)return false;toast('Un segundo, la app está terminando de cargar');return true};
-function put(k,o,id){if(snapWait())return;o.id=id||rid();o.ts=Date.now();if(_rec)_rec.push(['put',k,o.id]);if(!db){if(!S[k].some(x=>x.id==o.id))S[k].unshift(o);return view()}db.doc(cpath(k)+'/'+o.id).set(o).catch(werr)}
-function patch(k,id,f){if(snapWait())return;if(_rec){const x=S[k].find(x=>x.id==id);if(x){const pv={};Object.keys(f).forEach(q=>pv[q]=x[q]===undefined?null:JSON.parse(JSON.stringify(x[q])));_rec.push(['patch',k,id,pv])}}if(!db){const x=S[k].find(x=>x.id==id);if(x)Object.assign(x,f);return view()}db.doc(cpath(k)+'/'+id).update(f).catch(werr)}
-function rm(k,id){if(snapWait())return;if(_rec){const x=S[k].find(x=>x.id==id);if(x)_rec.push(['rm',k,id,JSON.parse(JSON.stringify(x))])}if(!db){S[k]=S[k].filter(x=>x.id!=id);return view()}db.doc(cpath(k)+'/'+id).delete().catch(werr)}
+function put(k,o,id){if(snapWait())return;o.id=id||rid();o.ts=Date.now();if(_rec)_rec.push(['put',k,o.id]);if(!db){if(!S[k].some(x=>x.id==o.id))S[k].unshift(o);return view()}locW(k,L=>{if(!L.some(x=>x.id==o.id))L.unshift({...o})});db.doc(cpath(k)+'/'+o.id).set(o).catch(werr)}
+function patch(k,id,f){if(snapWait())return;if(_rec){const x=S[k].find(x=>x.id==id);if(x){const pv={};Object.keys(f).forEach(q=>pv[q]=x[q]===undefined?null:JSON.parse(JSON.stringify(x[q])));_rec.push(['patch',k,id,pv])}}if(!db){const x=S[k].find(x=>x.id==id);if(x)Object.assign(x,f);return view()}locW(k,L=>{const x=L.find(x=>x.id==id);if(x)Object.assign(x,JSON.parse(JSON.stringify(f)))});db.doc(cpath(k)+'/'+id).update(f).catch(werr)}
+/* con Firebase: reflejar el cambio en pantalla al instante, sin esperar la respuesta de la base (la base lo confirma o lo corrige después) */
+function locW(k,fn){try{if(Array.isArray(S[k])){fn(S[k]);viewSoon()}}catch(e){}}
+function rm(k,id){if(snapWait())return;if(_rec){const x=S[k].find(x=>x.id==id);if(x)_rec.push(['rm',k,id,JSON.parse(JSON.stringify(x))])}if(!db){S[k]=S[k].filter(x=>x.id!=id);return view()}locW(k,L=>{const i=L.findIndex(x=>x.id==id);if(i>=0)L.splice(i,1)});db.doc(cpath(k)+'/'+id).delete().catch(werr)}
 function setCfg(f){Object.assign(T,f);if(db)db.doc('cfg/app').set({title:T.title,sub:T.sub},{merge:true}).catch(werr)}
 function setMe(k){me=k;if(db&&uid)db.doc('profiles/'+uid).set({me:k}).catch(()=>{});view()}
 const pctB=e=>e.pb!=null?e.pb:(e.sp=='half'?50:e.sp=='a'?0:100);
@@ -937,7 +942,7 @@ function festApply(){const f=festHoy(),h=document.documentElement;h.classList.to
 function confetti(t){const box=document.createElement('div');box.className='confe';const C=t=='an'?['#d9485a','#f4b6c8','#fff2b0']:['#e2584a','#f4cf5c','#8fb8e8','#6aa24c','#f4b6c8'];box.innerHTML=Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;background:${C[i%C.length]};animation-delay:${(i%9)*90}ms;--r:${(i*47)%360}deg;--x:${((i*13)%40)-20}px"${t=='an'?' class="h"':''}></i>`).join('');($('.app')||document.body).appendChild(box);setTimeout(()=>box.remove(),3600)}
 function hdr(){const dk=isDark(),_h=`${festDeco()}<div id="vine" class="vinew">${branchSVG()}</div><h1 id="ti" tabindex="0" role="button" onclick="edit('title')" onkeydown="if(event.key=='Enter')edit('title')">${esc(T.title)}<span class="pe">${ic('pencil',13)}</span></h1><p id="su" tabindex="0" role="button" onclick="edit('sub')" onkeydown="if(event.key=='Enter')edit('sub')">${esc(T.sub)}<span class="pe">${ic('pencil',12)}</span></p><div class="who"><button class="me ${me}" id="mebtn" aria-label="${P[me]}. Tocá para editar tu héroe; mantené apretado para cambiar de usuario" title="Tocá: editar héroe · Mantené: cambiar de usuario">${realm?avatar(myCh()||{id:me},26,pbg(me),'head'):''}<span class="mnm">${P[me]}</span>${realm?`<span class="wl">${wallet(me)}</span>`:''}</button><button class="rlm${realm?' on':''}" onclick="setRealm(!realm)" aria-pressed="${realm}" aria-label="${realm?'Salir del Modo Reino':'Entrar al Modo Reino'}" title="Modo Reino">${ic('crown',17)}</button><button class="thm" onclick="thm()" aria-label="${dk?'Cambiar a modo día':'Cambiar a modo noche'}">${ic(dk?'sun':'moon',17)}</button></div><button type="button" class="netdot" onclick="netInfo()" aria-label="Sin señal" title="Sin señal"></button><button type="button" class="dotm" onclick="dotMenu()" aria-label="Más opciones" title="Más opciones"></button>`;if(hdr._h===_h&&$('#ti')&&$('#su')){return}hdr._h=_h;$('#hd').innerHTML=_h;bindHold()}
 function edit(k){const el=$(k=='title'?'#ti':'#su'),i=document.createElement('input');i.value=T[k];i.className='ed '+(k=='title'?'t':'s');i.maxLength=40;i.setAttribute('aria-label','Editar');el.replaceWith(i);i.focus();i.select();let end=false;const f=s=>{if(end)return;end=true;if(s&&i.value.trim()){setCfg({[k]:i.value.trim()});toast('Guardado')}hdr()};i.onblur=()=>f(true);i.onkeydown=e=>{if(e.key=='Enter')f(true);if(e.key=='Escape')f(false)}}
-function toast(t,c){const e=$('#ts');e.textContent=t;e.className=c||'';e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function toast(t,c){const e=$('#ts');e.style.transform='';e.style.opacity='';e.textContent=t;e.className=c||'';e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 const srch=(ph,v,k)=>`<div class="srch">${ic('search',17)}<input id="q" type="search" placeholder="${ph}" value="${esc(v)}" oninput="q[${k}]=this.value;paint()" aria-label="${ph}"></div>`;
 const dim=k=>new Date(+k.slice(0,4),+k.slice(5,7),0).getDate();
 const mine=e=>e.by==me;
@@ -988,10 +993,14 @@ const HERO=[['p_gato','Mascota: Gato',100,'pet','cat','cat'],['p_zorro','Mascota
 const TITLES=[[/plato|vajilla|lavaplato/,'Azote de los Platos','lavar platos, vajilla, lavaplatos'],[/basura|residuo|reciclaj/,'Guardia de la Basura','sacar la basura, residuos, reciclaje'],[/planta|regar|jardin|balcon|maceta/,'Voz del Bosque','regar, plantas, macetas, jardín, balcón'],[/barr|aspir|polvo|limpi|bano|trapo|piso/,'Terror del Polvo','limpiar, barrer, aspirar, baño, trapo, piso'],[/ropa|sabana|tender|planch|lavarropa/,'Guardia de las Sábanas','ropa, sábanas, tender, planchar, lavarropas'],[/compra|super|mercado|verduler/,'Mano del Mercado','compras, súper, mercado, verdulería'],[/cocin|comida|cena|almuerzo|desayuno/,'Magia de la Cocina','cocinar, comida, cena, almuerzo, desayuno'],[/pag|expensa|factura|cuenta|impuesto/,'Guardia del Tesoro','pagar, expensas, facturas, cuentas, impuestos'],[/orden|placard|guardar/,'Señorío del Orden','ordenar, placard, guardar cosas']];
 const RW0=[['Elegís la peli',40],['Me salteo lavar los platos',60],['Cena elegida por vos',80],['Masaje de 15 minutos',100],['Desayuno en la cama',120]];
 const STAGES=[[0,'Semilla'],[100,'Brote'],[300,'Arbolito'],[700,'Árbol joven'],[1500,'Árbol mágico'],[3000,'Árbol ancestral']];
-const BOSSES=['El Troll de la Basura','La Hidra de los Platos','El Dragón del Polvo','El Espectro de la Ropa Sucia','La Bruja de las Migas'];
-const BWEAK=[[/basura|residuo|reciclaj/,'sacar la basura o reciclar'],[/plato|vajilla|lavaplato/,'lavar los platos o la vajilla'],[/barr|aspir|polvo|limpi|bano|trapo|piso/,'limpiar, barrer, aspirar o pasar el trapo'],[/ropa|sabana|tender|planch|lavarropa/,'lavar, tender o planchar la ropa'],[/cocin|comida|cena|almuerzo|desayuno|mesa|miga/,'cocinar, poner la mesa o limpiar las migas']];
-const bossIdx=wk=>Math.floor(new Date(wk+'T12:00').getTime()/6048e5)%BOSSES.length;
-const weak=(t,wk)=>BWEAK[bossIdx(wk||weekKey())][0].test(norm(t.t||''));
+const BOSSES=['El Troll de la Basura','La Hidra de los Platos','El Dragón del Polvo','El Espectro de la Ropa Sucia','La Bruja de las Migas','El Monstruo de la Procrastinación','El Monstruo de las Redes'];
+const BWEAK=[[/basura|residuo|reciclaj/,'sacar la basura o reciclar'],[/plato|vajilla|lavaplato/,'lavar los platos o la vajilla'],[/barr|aspir|polvo|limpi|bano|trapo|piso/,'limpiar, barrer, aspirar o pasar el trapo'],[/ropa|sabana|tender|planch|lavarropa/,'lavar, tender o planchar la ropa'],[/cocin|comida|cena|almuerzo|desayuno|mesa|miga/,'cocinar, poner la mesa o limpiar las migas'],
+[t=>{const a=t.due&&t.due>(t.c||'')?t.due:t.c;return !!a&&dDiff(a,t.dd||today())>=3},'las misiones que estaban pendientes hace 3 días o más'],
+[/leer|libro|ejercici|gimnas|gym|entren|correr|camin|pase|jug|juego|yoga|bici|plant|regar|jardin/,'actividades sin pantalla: leer, hacer ejercicio, caminar, pasear o jugar juntos']];
+const dDiff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+/* hasta el 7/12/2026 rotaban 5 jefes; desde el 14/12 rotan los 7 (empieza Procrastinación, después Redes) */
+const bossIdx=wk=>{const n=Math.floor(new Date(wk+'T12:00').getTime()/6048e5);return wk<'2026-12-14'?n%5:(n+2)%BOSSES.length};
+const weak=(t,wk)=>{const w=BWEAK[bossIdx(wk||weekKey())][0];return typeof w=='function'?w(t):w.test(norm(t.t||''))};
 const hitOf=(t,wk)=>GOLD[t.dif||2]*(weak(t,wk)?2:1);
 const gold=w=>S.gl.filter(x=>x.who==w).reduce((s,x)=>s+(+x.g||0),0);
 const mana=w=>S.gl.filter(x=>x.who==w).reduce((s,x)=>s+(x.m!=null?+x.m:(x.g>0?+x.g:0)),0);
@@ -1004,7 +1013,7 @@ const bossDmg=(wk,t)=>{const end=addDays(wk,6);return S.tk.filter(x=>x.done&&x.d
 const myCh=w=>S.ch.find(c=>c.id==(w||me))||null;
 const wallet=(w,s=13)=>`<span class="pc">${COIN(s)}${gold(w)}</span><span class="pc mn">${MANA(s)}${mana(w)}</span>`;
 const earn=(g,s=14)=>`<span class="g">+${g} ${COIN(s)}</span> <span class="g mn">+${g} ${MANA(s)}</span>`;
-function setDoc(k,id,o){if(snapWait())return;if(_rec){const x=S[k].find(x=>x.id==id);_rec.push(['set',k,id,x?JSON.parse(JSON.stringify(x)):null])}o={...o,id,ts:Date.now()};if(!db){const i=S[k].findIndex(x=>x.id==id);if(i>=0)S[k][i]=o;else S[k].unshift(o);return view()}db.doc(cpath(k)+'/'+id).set(o).catch(werr)}
+function setDoc(k,id,o){if(snapWait())return;if(_rec){const x=S[k].find(x=>x.id==id);_rec.push(['set',k,id,x?JSON.parse(JSON.stringify(x)):null])}o={...o,id,ts:Date.now()};if(!db){const i=S[k].findIndex(x=>x.id==id);if(i>=0)S[k][i]=o;else S[k].unshift(o);return view()}locW(k,L=>{const i=L.findIndex(x=>x.id==id);if(i>=0)L[i]={...o};else L.unshift({...o})});db.doc(cpath(k)+'/'+id).set(o).catch(werr)}
 function award(w,g,why,id,all,hide){if(S.gl.some(x=>x.id==id))return 0;if(_aw)_aw.push(id);const o={who:w,g,m:g,why,d:today()};if(all)o.all=1;if(hide)o.sh=1;put('gl',o,id);return g}
 function streak(w){const days=new Set(S.tk.filter(x=>x.done==w&&x.dd).map(x=>x.dd));days.add(today());let n=0,d=today();while(days.has(d)){n++;d=addDays(d,-1)}return n}
 const onTime=t=>!!(t.fq&&t.due&&today()<=t.due),taskGold=t=>GOLD[t.dif||2]+(onTime(t)?5:0);
@@ -1141,8 +1150,7 @@ ${row('a')}${row('b')}
 ${cb?`<li>${ic('heart',15)}<span>${cb} ${cb==1?'combo':'combos'} de pareja.</span></li>`:''}${top&&top[1]>1?`<li>${ic('repeat',15)}<span>La misión más repetida: <b>${esc(top[0])}</b> (${top[1]} veces).</span></li>`:''}${tot?'':`<li>${ic('leaf',15)}<span>Semana tranquila: todavía no hay misiones completadas.</span></li>`}</ul></div>`}
 function cronClose(){try{localStorage.setItem('nido-cron',weekKey())}catch(e){}view()}
 function bestiary(){const D={};S.gl.forEach(x=>{const m=/^bs_(\d{4}-\d\d-\d\d)_a$/.exec(x.id||'');if(m){const i=bossIdx(m[1]);(D[i]||(D[i]=[])).push(m[1])}});const n=Object.values(D).reduce((s,a)=>s+a.length,0),cur=bossIdx(weekKey());
-const wkOf=i=>{let w=weekKey();for(let k=0;k<BOSSES.length;k++){if(bossIdx(w)==i)return w;w=addDays(w,-7)}return w};
-return `<details class="card bestia"${bestiary.open?' open':''} ontoggle="bestiary.open=this.open"><summary>${ic('book',18)}<span>Bestiario</span><small>${n} ${n==1?'jefe derrotado':'jefes derrotados'}</small></summary><div class="bgrid">${BOSSES.map((nm,i)=>{const L=(D[i]||[]).sort(),known=L.length||i==cur;return `<div class="bst${L.length?' won':''}${known?'':' unk'}"><span class="bsa">${bossArt(wkOf(i),44)}${L.length>1?`<i>×${L.length}</i>`:''}</span><b>${known?nm:'???'}</b><small>${L.length?`Vencido ${L.length} ${L.length==1?'vez':'veces'} · semana del ${fd(L[L.length-1])}`:i==cur?'Es el jefe de esta semana':'Todavía no apareció'}</small></div>`}).join('')}</div></details>`}
+return `<details class="card bestia"${bestiary.open?' open':''} ontoggle="bestiary.open=this.open"><summary>${ic('book',18)}<span>Bestiario</span><small>${n} ${n==1?'jefe derrotado':'jefes derrotados'}</small></summary><div class="bgrid">${BOSSES.map((nm,i)=>{const L=(D[i]||[]).sort(),known=L.length||i==cur;return `<div class="bst${L.length?' won':''}${known?'':' unk'}"><span class="bsa">${bossArtI(i,44)}${L.length>1?`<i>×${L.length}</i>`:''}</span><b>${known?nm:'???'}</b><small>${L.length?`Vencido ${L.length} ${L.length==1?'vez':'veces'} · semana del ${fd(L[L.length-1])}`:i==cur?'Es el jefe de esta semana':'Todavía no apareció'}</small></div>`}).join('')}</div></details>`}
 function pickClass(){_hd=null;armed=null;heroSheet()}
 /* --- avatares, cambio de usuario --- */
 const RACES=[['hum','Humano','Humana'],['elf','Elfo','Elfa'],['ena','Enano','Enana'],['med','Mediano','Mediana'],['dru','Druida','Druida'],['mag','Mago','Maga']];
@@ -1482,13 +1490,22 @@ const BOSSART=[[['.....gggggg.....','...gggggggggg...','..ggekggggekgg..','..ggg
 [['.hh.....hh.....hh.','hekh...hekh...hekh','.hhh...hhh....hhh.','..hh...hh....hh...','...hh..hh...hh....','....hhhhhhhhhh....','...hhhhhhhhhhhh...','..hhsshhhhhhsshh..','..hhhhhhhhhhhhhh..','...hh.......hh....','.pppp.....pppp....','rrrrrr...rrrrrr...'],{h:'#4d7fa8',s:'#9cc3e0',e:'#fff6d8',k:'#1d140c',p:'#f4f1e8',r:'#6f93ad'}],
 [['.......dd.........','......ddekd.......','....wwddddd...cc..','...wwwwdddddmccc..','..wwwwwddd...cc...','..wwww.dddd.......','......dddddd......','.....ddddddddd....','....ddd.ddd.ddd...','...dd...dd...dddd.','..cc..cc..cc....dd','.cccccccccccc.....'],{d:'#a08a6a',w:'#7a6650',e:'#fff6d8',k:'#b3341f',m:'#3a2216',c:'#d9d2c3'}],
 [['.....wwwwww.......','....wwwwwwww......','...wwkwwwwkww.....','...wwkwwwwkww.....','...wwwwmmwwww.....','..wwwwwmmwwwww....','..wwwwwwwwwwwwrr..','.wwwwwwwwwwwwwrr..','.wwwwwwwwwwww.rrr.','.wwwwwwwwwwww.....','.ww.www.www.ww....','.w...w...w...w....'],{w:'#dfe3e6',k:'#1d140c',m:'#5a5f66',r:'#b3341f'}],
-[['.......hh........','......hhhh.......','.....hhhhh.......','....hhbbbhh......','..hhhhhhhhhhh....','....sssssss......','....seksekss.....','....sssnssss.....','.....smmmss......','....rrrrrrrr..y..','...rrrrrrrrrr.y..','..rrrrrrrrrrrry..','..rrrrrrrrrrr.y..','...r.r.r.r.r..y..','c..c...c.c..c....'],{h:'#3b2c55',b:'#c9921a',s:'#8fbf6a',e:'#fff6d8',k:'#1d140c',n:'#6f9a4a',m:'#3a2216',r:'#5b3f8f',y:'#8a5a2c',c:'#e2b84a'}]];
-const _bc={};function bossArt(wk,s=64){const i=bossIdx(wk),k=i+'_'+s;if(_bc[k])return _bc[k];const [r,p]=BOSSART[i],a=pxArt(r,p,{eye:{'#fff6d8':1,'#1d140c':1}});return _bc[k]=`<svg class="bart" width="${s}" height="${Math.round(s*a.H/a.W)}" viewBox="0 0 ${a.W} ${a.H}" shape-rendering="crispEdges" aria-hidden="true">${a.out}</svg>`}
+[['.......hh........','......hhhh.......','.....hhhhh.......','....hhbbbhh......','..hhhhhhhhhhh....','....sssssss......','....seksekss.....','....sssnssss.....','.....smmmss......','....rrrrrrrr..y..','...rrrrrrrrrr.y..','..rrrrrrrrrrrry..','..rrrrrrrrrrr.y..','...r.r.r.r.r..y..','c..c...c.c..c....'],{h:'#3b2c55',b:'#c9921a',s:'#8fbf6a',e:'#fff6d8',k:'#1d140c',n:'#6f9a4a',m:'#3a2216',r:'#5b3f8f',y:'#8a5a2c',c:'#e2b84a'}],
+[['..............zzzz','.................z','................z.','.....bbbbbb....z..','...bbbbbbbbbb.zzzz','..bddddbbddddb....','..bbekbbbbekbb....','.bbbbbbbbbbbbbb...','.bbbbbbmmbbbbb.ccc','bbbbbbbbbbbbbbbcfc','bbbbbbbbbbbbbbbchc','.dbbbbbbbbbbbbd.c.','..dd..dd..dd..dd..'],{b:'#8a7fa6',d:'#625880',e:'#fff6d8',k:'#1d140c',m:'#3a2216',z:'#b9b0d4',c:'#c9921a',f:'#fff6d8',h:'#1d140c'}],
+[['h.h..........h.h','hhh..........hhh','.h..pppppppp..h.','....pssssssp....','....pseksekp....','....pssssssp....','a...psmmmmsp...a','aa..pssssssp..aa','.aaapoooooopaaa.','....pppwwppp....','....a.a..a.a....','...a..a..a..a...'],{h:'#e0245e',p:'#2b2b3a',s:'#c13584',e:'#fff6d8',k:'#1d140c',m:'#3a2216',o:'#f58529',w:'#9a9aae',a:'#5a3d7a'}]];
+function bossArt(wk,s=64){return bossArtI(bossIdx(wk),s)}
+const _bc={};function bossArtI(i,s=64){const k=i+'_'+s;if(_bc[k])return _bc[k];const [r,p]=BOSSART[i],a=pxArt(r,p,{eye:{'#fff6d8':1,'#1d140c':1}});return _bc[k]=`<svg class="bart" width="${s}" height="${Math.round(s*a.H/a.W)}" viewBox="0 0 ${a.W} ${a.H}" shape-rendering="crispEdges" aria-hidden="true">${a.out}</svg>`}
 /* --- deshacer --- */
 let _aw=null,_un=null;
-function undoToast(t,fn,c){const e=$('#ts');_un=fn;e.innerHTML=`<span>${esc(t)}</span><button type="button" onclick="doUndo()">Deshacer</button>`;e.className='undo '+(c||'');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('on');_un=null},5200)}
+function undoToast(t,fn,c){const e=$('#ts');tsSwipe(e);e.style.transform='';_un=fn;e.innerHTML=`<span>${esc(t)}</span><button type="button" onclick="doUndo()">Deshacer</button>`;e.className='undo '+(c||'');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('on');_un=null},5200)}
 /* Deshacer: graba lo que cambia una acción y ofrece volver atrás durante 5 segundos */
 function recStart(){_rec=[]}
+/* deslizar el aviso hacia un costado para ocultarlo */
+function tsSwipe(e){if(e._sw)return;e._sw=1;let x0=null,dx=0;
+e.addEventListener('pointerdown',v=>{if(v.target.closest('button'))return;x0=v.clientX;dx=0;e.classList.add('drag');try{e.setPointerCapture(v.pointerId)}catch(_){}});
+e.addEventListener('pointermove',v=>{if(x0==null)return;dx=v.clientX-x0;e.style.transform=`translateX(calc(-50% + ${dx}px))`;e.style.opacity=Math.max(.2,1-Math.abs(dx)/220)});
+const end=()=>{if(x0==null)return;x0=null;e.classList.remove('drag');if(Math.abs(dx)>50){e.classList.add('gone');e.style.transform=`translateX(calc(-50% + ${dx>0?400:-400}px))`;e.style.opacity=0;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.classList.remove('on','gone');e.style.transform='';e.style.opacity='';_un=null},200)}else{e.style.transform='';e.style.opacity=''}};
+e.addEventListener('pointerup',end);e.addEventListener('pointercancel',end)}
 function recEnd(t,c){const R=_rec;_rec=null;if(R&&R.length)undoToast(t,()=>undoRec(R),c);else toast(t,c)}
 function undoRec(R){_rec=null;[...R].reverse().forEach(([op,k,id,v])=>{if(op=='put')rm(k,id);else if(op=='patch')patch(k,id,v);else if(op=='rm')restore(k,v);else if(op=='set'){if(v)restore(k,v);else rm(k,id)}})}
 function doUndo(){const f=_un;_un=null;const e=$('#ts');e.classList.remove('on');clearTimeout(toast.t);if(f){vib(10);f();setTimeout(()=>toast('Listo, se deshizo'),60)}}
