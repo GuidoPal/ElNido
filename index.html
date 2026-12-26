@@ -2,7 +2,7 @@
 <html lang="es" class="realm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="c94e2a7f13"><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="5e8b30d9a1"><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -732,6 +732,21 @@ html.dk .cdot.ok{background:#4fa463}html.dk .cdot.wait{background:#d99a20}html.d
 nav button{min-width:0;font-size:11.5px}
 .cof .go.save,.cof .go.cook,.bkf .go.save{display:flex;gap:8px;align-items:center;justify-content:center;min-height:48px;font-size:15px}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
+/* Cargar por voz */
+.who .vzb{margin-left:auto;background:#e9b52b;color:#3a2915;border-color:#fff3c4;opacity:1;padding:5px 9px;display:grid;place-items:center}.who .vzb+.thm{margin-left:0}
+.vmic{justify-self:center;width:84px;height:84px;margin:6px 0 0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff2dc;background:radial-gradient(circle at 38% 32%,#d0563a,#9c2e1c 70%);box-shadow:0 0 0 4px rgba(122,32,18,.3),0 4px 0 #5e1a0e}
+.vmic.on{animation:vzp 1.5s ease-out infinite}@keyframes vzp{0%{box-shadow:0 0 0 4px rgba(208,86,58,.55),0 4px 0 #5e1a0e}70%{box-shadow:0 0 0 24px rgba(208,86,58,0),0 4px 0 #5e1a0e}100%{box-shadow:0 0 0 4px rgba(208,86,58,0),0 4px 0 #5e1a0e}}
+.vst{margin:6px 0 0;text-align:center;color:var(--mut);font-weight:700;font-size:14px}.vst.er{color:var(--ink)}.vtx{margin:0;min-height:1.4em;text-align:center;font:700 18px/1.35 var(--serif);color:var(--ink)}
+.vej{display:grid;gap:6px}.vej small{color:var(--mut);font-size:12.5px}.vej button{border:0;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:600 14px/1.3 var(--sans);text-align:left;cursor:pointer}
+#voz .ncw{margin-top:2px}#voz .ncw input{flex:1;min-width:0}
+.vq{margin:-2px 0 2px;color:var(--mut);font-style:italic;font-size:14px;line-height:1.35}
+.vnt{margin:0;background:rgba(233,181,43,.2);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:700}.vnt.er{background:rgba(217,72,43,.16)}.vnt[hidden]{display:none}
+.vam{display:flex;gap:10px;align-items:flex-end}.vam>label{flex:1;min-width:0}.vam label span{min-width:0}.vam>label>span{display:flex;align-items:center;gap:6px;color:var(--ink)}.vam i{font:700 24px var(--serif)}.vam input#vzm{flex:1;min-width:0;font:700 24px var(--serif);padding:6px 10px}.vam .vseg{flex:none;width:112px}
+.vrow{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px}.vrow>span{flex:0 0 96px;color:var(--mut);font-weight:700;font-size:13px}.vrow>div{flex:1;min-width:0}.vrow b{color:var(--ink)}.vrow small{display:block;color:var(--mut);font-size:12.5px}.vrow select{width:100%}
+.vseg{display:flex;gap:3px;background:var(--bg);border-radius:13px;padding:3px}.vseg label{flex:1;min-width:0;display:block;cursor:pointer}.vseg input{position:absolute;opacity:0;width:1px;height:1px}.vseg label>span{display:grid;place-items:center;text-align:center;min-height:36px;border-radius:10px;padding:3px 6px;font:700 13.5px/1.15 var(--sans);color:var(--mut)}
+.vseg input:checked+span{background:var(--a);color:var(--on-a)}.vseg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:1px}.vseg em{display:flex;align-items:center;gap:2px;font-style:normal;font-size:12px}
+.vcu{background:var(--bg);border-radius:16px;padding:6px 12px 12px}.vcu .vseg{background:var(--card)}.vcu .vrow+.vrow{margin-top:6px}.vcu p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.vbt{display:flex;gap:8px;margin-top:4px}.vbt button{flex:1;padding:12px}.vre{border:0;background:none;color:var(--mut);font:700 13.5px var(--sans);display:flex;gap:6px;justify-content:center;align-items:center;padding:8px;cursor:pointer}
 </style></head>
 <body><div class="app">
 <header id="hd"></header>
@@ -748,6 +763,7 @@ nav button{min-width:0;font-size:11.5px}
 <script>
 const I={
 home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/>',
 receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
 tasks:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
 note:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
@@ -937,7 +953,7 @@ const C=['#e2584a','#f4cf5c','#8fb8e8',f.w=='a'?'#6aa24c':'#e8b830','#f4b6c8'];l
 const bc=f.w=='a'?'#6aa24c':'#e8b830';return g+`</svg><svg class="balloons" width="54" height="78" viewBox="0 0 54 78" aria-hidden="true"><path d="M16 36q-3 14 3 24t-2 18M38 30q4 16-2 26t3 22" stroke="#f3e2bf" stroke-width="1" fill="none"/><ellipse cx="16" cy="22" rx="12" ry="15" fill="${bc}"/><path d="M14 37l2 3 2-3z" fill="${bc}"/><ellipse cx="38" cy="17" rx="11" ry="14" fill="#e2584a"/><path d="M36 31l2 3 2-3z" fill="#e2584a"/><ellipse cx="12" cy="15" rx="3" ry="5" fill="#fff" opacity=".35"/><ellipse cx="34" cy="10" rx="3" ry="4.5" fill="#fff" opacity=".35"/></svg>`}
 function festApply(){const f=festHoy(),h=document.documentElement;h.classList.toggle('fest-bd',!!f&&f.t=='bd');h.classList.toggle('fest-an',!!f&&f.t=='an');if(!f||RM)return;const k='nido-fest-'+fToday()+f.k;let seen=false;try{seen=!!localStorage.getItem(k);localStorage.setItem(k,'1')}catch(e){}if(seen&&!window.__fakeDay)return;confetti(f.t)}
 function confetti(t){const box=document.createElement('div');box.className='confe';const C=t=='an'?['#d9485a','#f4b6c8','#fff2b0']:['#e2584a','#f4cf5c','#8fb8e8','#6aa24c','#f4b6c8'];box.innerHTML=Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;background:${C[i%C.length]};animation-delay:${(i%9)*90}ms;--r:${(i*47)%360}deg;--x:${((i*13)%40)-20}px"${t=='an'?' class="h"':''}></i>`).join('');($('.app')||document.body).appendChild(box);setTimeout(()=>box.remove(),3600)}
-function hdr(){const dk=isDark(),_h=`${festDeco()}<div id="vine" class="vinew">${branchSVG()}</div><h1 id="ti" tabindex="0" role="button" onclick="edit('title')" onkeydown="if(event.key=='Enter')edit('title')">${esc(T.title)}<span class="pe">${ic('pencil',13)}</span></h1><p id="su" tabindex="0" role="button" onclick="edit('sub')" onkeydown="if(event.key=='Enter')edit('sub')">${esc(T.sub)}<span class="pe">${ic('pencil',12)}</span></p><div class="who"><button class="me ${me}" id="mebtn" aria-label="${P[me]}. Tocá para editar tu héroe; mantené apretado para cambiar de usuario" title="Tocá: editar héroe · Mantené: cambiar de usuario">${avatar(myCh()||{id:me},26,pbg(me),'head')}<span class="mnm">${P[me]}</span><span class="wl">${wallet(me)}</span></button><button class="thm" onclick="thm()" aria-label="${dk?'Cambiar a modo día':'Cambiar a modo noche'}">${ic(dk?'sun':'moon',17)}</button></div><button type="button" class="netdot" onclick="netInfo()" aria-label="Sin señal" title="Sin señal"></button><button type="button" class="dotm" onclick="dotMenu()" aria-label="Más opciones" title="Más opciones"></button>`;if(hdr._h===_h&&$('#ti')&&$('#su')){return}hdr._h=_h;$('#hd').innerHTML=_h;bindHold()}
+function hdr(){const dk=isDark(),_h=`${festDeco()}<div id="vine" class="vinew">${branchSVG()}</div><h1 id="ti" tabindex="0" role="button" onclick="edit('title')" onkeydown="if(event.key=='Enter')edit('title')">${esc(T.title)}<span class="pe">${ic('pencil',13)}</span></h1><p id="su" tabindex="0" role="button" onclick="edit('sub')" onkeydown="if(event.key=='Enter')edit('sub')">${esc(T.sub)}<span class="pe">${ic('pencil',12)}</span></p><div class="who"><button class="me ${me}" id="mebtn" aria-label="${P[me]}. Tocá para editar tu héroe; mantené apretado para cambiar de usuario" title="Tocá: editar héroe · Mantené: cambiar de usuario">${avatar(myCh()||{id:me},26,pbg(me),'head')}<span class="mnm">${P[me]}</span><span class="wl">${wallet(me)}</span></button><button type="button" class="vzb" onclick="vozOpen()" aria-label="Cargar por voz" title="Cargar por voz">${ic('mic',18,2)}</button><button class="thm" onclick="thm()" aria-label="${dk?'Cambiar a modo día':'Cambiar a modo noche'}">${ic(dk?'sun':'moon',17)}</button></div><button type="button" class="netdot" onclick="netInfo()" aria-label="Sin señal" title="Sin señal"></button><button type="button" class="dotm" onclick="dotMenu()" aria-label="Más opciones" title="Más opciones"></button>`;if(hdr._h===_h&&$('#ti')&&$('#su')){return}hdr._h=_h;$('#hd').innerHTML=_h;bindHold()}
 function edit(k){const el=$(k=='title'?'#ti':'#su'),i=document.createElement('input');i.value=T[k];i.className='ed '+(k=='title'?'t':'s');i.maxLength=40;i.setAttribute('aria-label','Editar');el.replaceWith(i);i.focus();i.select();let end=false;const f=s=>{if(end)return;end=true;if(s&&i.value.trim()){setCfg({[k]:i.value.trim()});toast('Guardado')}hdr()};i.onblur=()=>f(true);i.onkeydown=e=>{if(e.key=='Enter')f(true);if(e.key=='Escape')f(false)}}
 function toast(t,c){const e=$('#ts');e.style.transform='';e.style.opacity='';e.textContent=t;e.className=c||'';e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 const srch=(ph,v,k)=>`<div class="srch">${ic('search',17)}<input id="q" type="search" placeholder="${ph}" value="${esc(v)}" oninput="q[${k}]=this.value;paint()" aria-label="${ph}"></div>`;
@@ -1888,6 +1904,149 @@ function backStep(){const sh=$('#sh');if(sh&&sh.classList.contains('open')){clos
  while(navS.length&&navS[navS.length-1]==tab)navS.pop();
  const k=navS.length?navS.pop():(tab!='home'?'home':null);if(!k)return false;go.bk=1;go(k);go.bk=0;return true}
 function guard(){try{history.pushState({nido:1},'',location.href)}catch(e){}}
+/* ===== Cargar por voz ===== */
+/* 1. Números: "quince mil quinientos", "15 lucas" y "15.000" pasan a cifras; se guarda la palabra original para los títulos */
+const vzFold=s=>[...s].map(c=>(c.normalize('NFD')[0]||c).toLowerCase()).join('');
+const VZ_U={cero:0,un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiun:21,veintiuno:21,veintiuna:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200,trescientos:300,cuatrocientos:400,quinientos:500,seiscientos:600,setecientos:700,ochocientos:800,novecientos:900,doscientas:200,trescientas:300,cuatrocientas:400,quinientas:500,seiscientas:600,setecientas:700,ochocientas:800,novecientas:900};
+const VZ_M={mil:1e3,luca:1e3,lucas:1e3,millon:1e6,millones:1e6,palo:1e6,palos:1e6};
+const vzNum=w=>{const m=/^(us\$|u\$s|\$)?(\d{1,3}(?:\.\d{3})+|\d+)(?:[.,](\d{1,2}))?(k)?$/.exec(w);return m?{s:m[1]||'',n:(+(m[2].replace(/\./g,'')+(m[3]?'.'+m[3]:'')))*(m[4]?1e3:1)}:null};
+function vzTok(t){const W=t.trim().split(/\s+/).map(o=>{const c=o.replace(/^[¡¿"“(]+|[,.;:!?"”)]+$/g,'');return{o,w:vzFold(c),e:/[,;:]$/.test(o)?',':''}}),T=[];
+for(let i=0;i<W.length;){let j=i,tot=0,cur=0,on=false,y=false,sg='',lm=Infinity;
+ for(;j<W.length;j++){const w=W[j].w,nx=(W[j+1]||{}).w,x=vzNum(w);
+  if(j>i&&W[j-1].e)break;
+  if(x&&cur==0&&!y&&(!on||(tot&&x.n<lm))){cur=x.n;on=true;sg=sg||x.s}
+  else if(w in VZ_U){const v=VZ_U[w];if(v==1&&w!='uno'&&!y&&!on&&!(nx in VZ_M)&&!/^(cuotas?|pagos?|dolar|peso|moneda)$/.test(nx||''))break;
+   if(!(cur==0||(cur>=100&&cur%100==0&&v<100)||(y&&cur%10==0&&v<10)))break;cur+=v;on=true;y=false}
+  else if(w in VZ_M&&(on||w=='mil')){const k=VZ_M[w];if(k>=lm)break;tot+=(cur||1)*k;cur=0;on=true;lm=k}
+  else if(w=='medio'&&!on&&/^(millon|palo)$/.test(nx||'')){tot=5e5;on=true;j+=2;break}
+  else if(w=='y'&&on&&!y&&nx=='medio'&&lm==1e6){tot+=5e5;j+=2;break}
+  else if(w=='y'&&on&&!y&&nx in VZ_U&&VZ_U[nx]<10&&cur>=30&&cur%10==0)y=true;
+  else break}
+ if(on){const n=Math.round((tot+cur)*100)/100;T.push({o:W.slice(i,j).map(x=>x.o).join(' '),t:(sg?sg+' ':'')+n+W[j-1].e});i=j}
+ else{T.push({o:W[i].o,t:W[i].w+W[i].e});i++}}
+let p=0;T.forEach(x=>{x.i=p;p+=x.t.length;x.j=p;p++});return T}
+/* 2. Qué quiso decir */
+const VZ_D=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'],VZ_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const VZ_CAT={super:'super supermercado mercado chino carrefour coto dia jumbo disco vea makro verduleria verdura carniceria carne almacen panaderia pan fiambreria dietetica',alq:'alquiler expensas',serv:'luz gas agua internet wifi celular telefono edenor edesur metrogas aysa cable netflix spotify',sal:'restaurante restaurant resto cena cenar almuerzo cafe cafeteria merienda delivery pedidosya rappi bar cine helado pizza pizzas empanadas hamburguesas birra cerveza sushi'};
+/* Categoría: 1) el nombre de una propia, 2) cómo cargaron antes ese mismo gasto, 3) palabras conocidas, 4) una palabra en común con gastos anteriores */
+const vzW=t=>vzFold(t).replace(/\(cuota.*$/,'').split(/[^a-z0-9]+/).filter(Boolean),vzS=w=>w.length>4?w.replace(/(es|s)$/,''):w,vzNo=/^(para|compra|compras|gasto|gastos|pago|cuota|cuotas|otro|otros|otra|otras|varios|cosa|cosas|casa|nuevo|nueva|mes|del|los|las|con|por)$/;
+function vzCat(t){const W=vzW(t),R=W.map(vzS),all=c=>vzW(c).filter(w=>w.length>2).map(vzS);if(!W.length)return'otros';
+ const full=CX.find(c=>{const n=all(c.n);return n.length&&n.every(w=>R.includes(w))});if(full)return full.id;
+ const H=[...S.ex,...S.pex,...S.fx,...S.pfx].filter(e=>e.cat&&e.cat!='otros'&&!isPay(e)&&cats().some(c=>c[0]==e.cat)),top=L=>{const n={};L.forEach(e=>n[e.cat]=(n[e.cat]||0)+1);return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]},key=R.join(' ');
+ const same=top(H.filter(e=>vzW(e.t).map(vzS).join(' ')==key));if(same)return same;
+ const own=CX.find(c=>all(c.n).some(w=>w.length>3&&!vzNo.test(w)&&R.includes(w)));if(own)return own.id;
+ const b=CAT0.find(c=>all(c[1]).every(w=>R.includes(w))||VZ_CAT[c[0]].split(' ').some(w=>R.includes(vzS(w))));if(b)return b[0];
+ return top(H.filter(e=>vzW(e.t).some(w=>w.length>3&&!vzNo.test(w)&&R.includes(vzS(w)))))||'otros'}
+function vozParse(raw,kind){const T=vzTok(raw),r={raw:raw.trim(),nt:[]};let n=T.map(x=>x.t).join(' ');
+ const N='(\\d+(?:\\.\\d+)?)',take=re=>{const m=n.match(re);if(!m||!m[0].trim())return null;n=n.slice(0,m.index)+m[0].replace(/[^ ]/g,'\u0001')+n.slice(m.index+m[0].length);return m};
+ const G='[\\s\\u0001]*',rest=(lead,tail)=>{let s=T.filter(x=>!n.slice(x.i,x.j).replace(/\u0001$/,z=>/[,;:]$/.test(x.t)?'':z).includes('\u0001')).map(x=>x.o).join(' '),a;do{a=s;s=s.replace(/^[\s,.;:\-]+|[\s,;:\-]+$/g,'').replace(lead,'').replace(tail,'')}while(s!=a);s=s.replace(/\.$/,'');return s?s[0].toUpperCase()+s.slice(1):''};
+ const iT=n.search(/\b(mision(es)?|tareas?)\b/),iE=n.search(/\b(gast(o|os|e|amos|aron)|compre|compramos|pag(ue|amos|o))\b/),mon=/\$|\b(pesos|dolares|usd|cuotas?)\b/.test(n);
+ take(/[,\s]*\bpor favor\b/);take(/\b(?:sin (?:repetir|repeticion|que se repita)|por unica vez|una sola vez)\b/);take(/\b(?:y\s+)?(?:que\s+)?se repit[ae]n?\b/);
+ const k=r.k=kind||(iT>=0&&(iE<0||iT<iE)?'tk':iE>=0||mon?'ex':null);if(!k)return r;
+ const week=()=>{let m;if(m=take(/\b(?:que se repita\s+|repetir\s+)?(?:todas las semanas|cada semana|semanal(?:mente)?|una vez (?:por|a la) semana|1 vez (?:por|a la) semana)\b/))return{fq:7};
+  if(m=take(new RegExp('\\btodos los ('+VZ_D.map(d=>/s$/.test(d)?d:d+'s').join('|')+')\\b'))){const w=VZ_D.findIndex(d=>m[1].startsWith(d)),t=new Date(today()+'T12:00').getDay();return{fq:7,due:addDays(today(),(w-t+7)%7)}}return null};
+ if(k=='tk'){take(/^.*?\b(?:mision|tarea)(?:es|s)?(?: nueva)?\b/);
+  let m;r.dif=2;const D={facil:1,baja:1,media:2,normal:2,intermedia:2,dificil:3,alta:3};
+  const w=week();if(w){r.fq=w.fq;r.due=w.due}
+  else if(take(/\b(?:que se repita\s+)?(?:todos los dias|cada dia|diaria(?:mente)?)\b/))r.fq=1;
+  else if(take(/\b(?:que se repita\s+)?(?:cada 15 dias|cada 2 semanas|quincenal(?:mente)?)\b/))r.fq=14;
+  else if(take(/\b(?:que se repita\s+)?(?:todos los meses|cada mes|mensual(?:mente)?|una vez (?:por|al) mes)\b/))r.fq=30;
+  else if(m=take(new RegExp('\\b(?:que se repita\\s+)?cada '+N+' (dias?|semanas?)\\b')))r.fq=Math.max(1,Math.min(365,Math.round(m[1]*(m[2][0]=='s'?7:1))));
+  if(r.fq){if(!r.due)r.due=today();if(m=take(new RegExp('(?:\\b(?:a partir del?|desde(?: el)?|empezando(?: el)?|arrancando(?: el)?)\\s+)(hoy|manana|pasado manana|'+VZ_D.join('|')+')\\b'))){const i=VZ_D.indexOf(m[1]),t=new Date(today()+'T12:00').getDay();r.due=addDays(today(),m[1]=='hoy'?0:m[1]=='manana'?1:i<0?2:(i-t+7)%7)}}
+  if(m=take(new RegExp('(?:\\b(?:y\\s+)?(?:que\\s+)?(?:(?:cueste|valga|vale|cuesta|pague|de|por|con|a)\\s+)*)?\\b'+N+' (?:monedas?|puntos|oros?|de oro)(?: de oro)?\\b'))){const d=[1,2,3].find(x=>GOLD[x]==+m[1]);if(d)r.dif=d;else r.nt.push(`No hay misiones de ${m[1]} monedas. Elegí la dificultad.`)}
+  m=take(/(?:\b(?:y\s+)?(?:que\s+)?(?:(?:sea|es|tenga|con|de|en)\s+)*(?:una?\s+)?)?\b(?:dificultad|nivel)\s+(?:de\s+)?(facil|baja|media|normal|intermedia|dificil|alta)\b/)||take(/\b(?:y\s+)?(?:que\s+)(?:sea|es)\s+(facil|media|normal|dificil)\b/)||take(/^[\s\u0001,]*(facil|media|dificil)\b/)||take(/(?:,|\u0001|\by\b)\s*(facil|media|dificil)\b/)||take(/\b(?:de\s+)?(facil|media|dificil)(?=[\s\u0001,.]*$)/);
+  if(m){r.dif=D[m[1]];r.nt=[]}
+  r.t=rest(/^(?:de|que|para|con|y|sea|a hacer)\s+/i,/\s+(?:de|en|por|para|con|y|que|a|sea|cueste|es)$/i);return r}
+ /* gasto */
+ let m;r.cur='';r.by=me;r.pb=50;r.d=today();
+ const yo=take(/\b(?:(?:lo|la)\s+)?pague yo\b/);take(/^\W*(?:anad|agreg|anot|carg|sum|pon|registr)[a-z]*\b(?! gasto)/);
+ take(/^[^\d$]*?\b(?:gastos?(?: nuevo)?|gaste|gastamos|compre|compramos|pague|pagamos)\b/)||take(/\bgastos?\b/);
+ if(take(/\b(?:que es\s+|es\s+)?(?:propio|personal|individual|solo mio|solo para mi|para mi solo)\b/))r.own=1;
+ const C='(us\\$|u\\$s|\\$)?\\s*';
+ if(m=take(new RegExp('\\b(?:en\\s+)?(\\d+) (?:cuotas?|pagos)(?: (?:fijas|iguales|sin interes|con interes))*\\s+(?:de|a)\\s+'+C+N+'(?: (pesos|dolares|dolar|usd))?(?: cada una)?'))){r.q=+m[1];r.m=+m[3];r.per=1;if(/^u/.test(m[2]||'')||/^(d|u)/.test(m[4]||''))r.cur='usd'}
+ else if(m=take(/\b(?:en\s+)?(\d+) (?:cuotas?|pagos)(?: (?:fijas|iguales|sin interes|con interes))*/)){r.q=+m[1];if(take(/\b(?:cada una|cada cuota|por cuota)\b/))r.per=1}
+ if(r.q){r.q=Math.max(1,Math.min(60,r.q));r.nx=0}
+ const st='(?:,?\\s*(?:y\\s+)?(?:que\\s+)?(?:empezando|empezas|empieza|empiece|arrancando|arranca|arranque|comenzando|comienza|a partir|desde|pagando|(?:con )?la primera(?: cuota)?)\\s*)';
+ if(m=take(new RegExp(st+'?(?:\\b(?:del|el|en el|en)\\s+)?(?:\\bel\\s+)?\\b(?:mes que viene|proximo mes|mes proximo|mes siguiente)\\b'))){if(r.q)r.nx=1}
+ else take(new RegExp(st+'(?:en\\s+)?este mes\\b'));
+ if(take(/\b(?:que se repita\s+|y se repite\s+)?(?:todos los meses|cada mes|mensual(?:mente)?|por mes)\b/)||take(/^[\s\u0001]*fijo\b/)){if(!r.q)r.fix=1}
+ else if(week())r.nt.push('Los gastos se repiten por mes, no por semana. Este se carga una sola vez.');
+ const A=vzFold(P.a),B=vzFold(P.b),wh=x=>x==A?'a':x==B?'b':x=='yo'||x=='mi'?me:x=='ella'||x=='el'?oth(me):null;
+ if(m=take(new RegExp('\\b(?:(?:que|y)\\s+)?(?:(?:lo|la|los|las)\\s+)?(?:pago|puso|pagado por|pagada por)\\s+('+A+'|'+B+'|ella|el(?! \\w))\\b')))r.by=wh(m[1]);
+ else if(m=take(new RegExp('\\b('+A+'|'+B+')\\s+(?:lo\\s+|la\\s+)?(?:pago|puso)\\b')))r.by=wh(m[1]);
+ else if(yo||take(/\b(?:lo|la)\s+pague\b/))r.by=me;
+ else if((m=n.match(/\b(?:lo|la)\s+pago\s+([a-z]+)\b/))&&[A,B].some(x=>x.slice(0,2)==m[1].slice(0,2))){r.by=A.slice(0,2)==m[1].slice(0,2)?'a':'b';take(/\b(?:lo|la)\s+pago\s+[a-z]+\b/)}
+ take(/\b(?:mitad y mitad|a medias|(?:al\s+)?50 (?:y |a )?50|(?:al\s+)?50\/50)\b/);
+ if(m=take(new RegExp('\\b(?:todo|(?:el )?100 ?(?:%|por ciento))\\s+(?:de|para|a cargo de|lo paga)\\s+('+A+'|'+B+'|mi|ella)\\b')))r.pb=wh(m[1])=='b'?100:0;
+ if(take(/\b(?:antes de ayer|anteayer|antier)\b/))r.d=addDays(today(),-2);else if(take(/\b(?:de\s+)?ayer\b/))r.d=addDays(today(),-1);else if(take(/\b(?:de\s+)?hoy\b/));
+ else if(m=take(/\bhace (\d+|un) (dias?|semanas?)\b/))r.d=addDays(today(),-(m[1]=='un'?1:+m[1])*(m[2][0]=='s'?7:1));
+ else if(m=take(new RegExp('\\b(?:del?\\s+|el\\s+)+('+VZ_D.join('|')+')(\\s+pasado)?\\b'))){const g=(new Date(today()+'T12:00').getDay()-VZ_D.indexOf(m[1])+7)%7;r.d=addDays(today(),-(g||(m[2]?7:0)))}
+ else if(m=take(new RegExp('\\b(?:del|el)(?: dia)? (\\d{1,2})(?: de ('+VZ_MES.join('|')+'))?\\b(?!\\.| (?:pesos|dolares|mil|%))'))){const y=+today().slice(0,4),p=x=>String(x).padStart(2,'0'),dd=+m[1];let mo=m[2]?`${y}-${p(VZ_MES.indexOf(m[2])+1)}`:today().slice(0,7);const mk=x=>x+'-'+p(Math.min(Math.max(1,dd),dim(x)));if(mk(mo)>today())mo=m[2]?`${y-1}${mo.slice(4)}`:addMonths(mo,-1);r.d=mk(mo)}
+ if(r.m==null){const pre='(?:\\b(?:de|por|a)\\s+)?';let x;
+  if(x=take(new RegExp(pre+'(?:us\\$|u\\$s)\\s*'+N))||take(new RegExp(pre+'\\b'+N+' (?:dolares|dolar|usd|verdes)\\b(?: con (\\d{1,2})(?: centavos)?\\b)?'))){r.cur='usd';r.m=+x[1]+(x[2]?+x[2]/100:0)}
+  else if(x=take(new RegExp(pre+'\\$\\s*'+N+'(?: pesos)?'))||take(new RegExp(pre+'\\b'+N+' (?:pesos|mangos|ars)\\b')))r.m=+x[1];
+  else{const L=[...n.matchAll(new RegExp('\\b'+N+'\\b','g'))].map(z=>z[1]).sort((a,b)=>b-a);if(L.length){r.m=+L[0];take(new RegExp(pre+'\\b'+L[0].replace('.','\\.')+'\\b'))}}}
+ if(take(/\b(?:en\s+)?(?:dolares|dolar|usd)\b/))r.cur='usd';take(/\b(?:en\s+)?pesos\b/);
+ if(m=take(/\b(?:en la\s+|de la\s+|de\s+)?(?:categoria|rubro)\s+(?:de\s+)?([a-z ]+?)(?=[\s,.]*(?:\u0001|$))/))r.cat=vzCat(m[1]);
+ if(!(r.m>0))r.m=null;
+ r.t=rest(/^(?:de|del|en|por|para|con|y|que|a|al|el|la|los|las|un|una|unos|unas|fue)\s+/i,/\s+(?:de|del|en|por|para|con|y|que|a|al|el|la|lo)$/i);
+ if(/^(?:de|del|en|por|para|con|y|que|a|al|el|la|lo|los|las)$/i.test(r.t))r.t='';
+ if(!r.cat||r.cat=='otros')r.cat=vzCat(r.t);if(!r.t&&r.cat!='otros')r.t=catOf(r.cat)[1];
+ if(r.own)r.by=me;return r}
+/* monto de cada cuota: si dijiste el total, se divide */
+const vzPer=r=>r.q&&!r.per?Math.round(r.m/r.q*100)/100:r.m;
+/* 3. Escuchar */
+let vz=null,vzR=null;
+const VZ_EJ=['Añadí un gasto de 15.000 pesos de supermercado','Gasto propio de 8.000 de farmacia, ayer','Gasto de 50 dólares de Netflix que lo pagó Lu','Una tele de 300.000 pesos en 6 cuotas, empezando el mes que viene','Añadí una misión de limpiar el horno, difícil','Misión de regar las plantas, fácil, todas las semanas'];
+const vzHead=t=>`<div class="sh-h"><h2>${t}</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>`;
+function vozStop(){const x=vzR;vzR=null;if(x)try{x.abort()}catch(e){}}
+function vozOpen(txt){vozStop();vib(10);vz=null;
+ openSheet(`<form id="voz" onsubmit="event.preventDefault();vozTxt()">${vzHead('¿Qué cargamos?')}
+ <button type="button" class="vmic" id="vmic" onclick="vzR?vozEnd():vozListen()" aria-label="Hablar">${ic('mic',34,1.9)}</button>
+ <p class="vst" id="vst" aria-live="polite"></p><p class="vtx" id="vtx"></p>
+ <div class="vej"><small>Por ejemplo</small>${VZ_EJ.map((t,i)=>`<button type="button" onclick="vozTry(VZ_EJ[${i}])">“${esc(t)}”</button>`).join('')}</div>
+ <div class="ncw"><input id="vin" placeholder="O escribilo acá" autocomplete="off" enterkeyhint="go" aria-label="Escribir el pedido" value="${esc(txt||'')}"><button class="go sm">Listo</button></div></form>`);
+ if(txt)vozSay('Corregí el texto o hablá de nuevo');else vozListen()}
+const vozSay=(t,c)=>{const e=$('#vst');if(e){e.textContent=t;e.className='vst '+(c||'')}},vozOn=b=>{const e=$('#vmic');if(e){e.classList.toggle('on',b);e.setAttribute('aria-label',b?'Terminar':'Hablar')}};
+function vozEnd(){try{vzR&&vzR.stop()}catch(e){}}
+function vozListen(){vozStop();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){vozSay('Este navegador no reconoce la voz. Podés escribirlo abajo.','er');return}
+ const x=vzR=new SR();let t='',err='';x.lang='es-AR';x.interimResults=true;x.continuous=false;x.maxAlternatives=1;
+ x.onstart=()=>{if(vzR==x){vozOn(true);vozSay('Te escucho…')}};
+ x.onresult=e=>{if(vzR!=x)return;let a='';for(let i=0;i<e.results.length;i++){const p=e.results[i][0].transcript.trim();a=vzFold(p).startsWith(vzFold(a))?p:a+' '+p}t=a.trim();const o=$('#vtx');if(o)o.textContent=t};
+ x.onerror=e=>{err=e.error};
+ x.onend=()=>{if(vzR!=x)return;vzR=null;vozOn(false);if(!$('#voz'))return;if(t){vozTry(t);return}
+  vozSay(err=='not-allowed'||err=='service-not-allowed'?'No tengo permiso para usar el micrófono. Habilitalo en los permisos de la app, o escribilo abajo.':err=='network'?'Sin conexión no puedo reconocer la voz. Podés escribirlo abajo.':err=='audio-capture'?'No encuentro el micrófono. Podés escribirlo abajo.':'No te escuché. Tocá el micrófono y probá de nuevo.','er')};
+ vozSay('Preparando el micrófono…');try{x.start()}catch(e){vzR=null;vozSay('No pude abrir el micrófono. Podés escribirlo abajo.','er')}}
+function vozTxt(){const t=$('#vin').value.trim();if(!t){$('#vin').focus();return}vozTry(t)}
+function vozTry(t,k){vozStop();vz=vozParse(t,k);vib(12);vozCard()}
+/* 4. Tarjeta de confirmación */
+const vzSeg=(n,L,v,f)=>`<div class="vseg" role="radiogroup" aria-label="${n}">${L.map(([k,l])=>`<label><input type="radio" name="vz-${f}" value="${k}"${String(k)==String(v)?' checked':''} onchange="vozSet('${f}',this.value)"><span>${l}</span></label>`).join('')}</div>`;
+const vzRow=(l,v)=>`<div class="vrow"><span>${l}</span><div>${v}</div></div>`;
+function vozSet(f,v){vozKeep();vz[f]=f=='dif'||f=='nx'?+v:f=='per'?+v||0:v;if(f=='dif')vz.nt=[];vozCard(1)}
+function vozKeep(){if($('#vzt'))vz.t=$('#vzt').value.trim();if($('#vzm')){const m=+$('#vzm').value;vz.m=m>0?m:null}}
+function vozCard(keep){const r=vz,st=keep&&$('#voz')?$('#voz').scrollTop:0,say=`<p class="vq">“${esc(r.raw)}”</p>`;let b='';
+ if(!r.k){openSheet(`<form id="voz" onsubmit="return false">${vzHead('No me quedó claro')}${say}<p class="vnt">¿Es un gasto o una misión?</p><div class="vbt"><button type="button" class="sec" onclick="vozTry(vz.raw,'ex')">${ic('receipt',18)}Gasto</button><button type="button" class="sec" onclick="vozTry(vz.raw,'tk')">${ic('sword',18)}Misión</button></div><button type="button" class="vre" onclick="vozOpen()">${ic('mic',16)}Hablar de nuevo</button></form>`);return}
+ const ti=`<label class="vti">${r.k=='tk'?'¿Qué hay que hacer?':'¿Qué fue?'}<input id="vzt" value="${esc(r.t)}" placeholder="${r.k=='tk'?'Ej: Limpiar el horno':'Ej: Verdulería'}" autocomplete="off"></label>`;
+ if(r.k=='tk')b=ti+vzRow('Dificultad',vzSeg('Dificultad',[1,2,3].map(n=>[n,`${DIF[n]}<em>${COIN(12)}${MANA(12)}${GOLD[n]}</em>`]),r.dif,'dif'))+vzRow('Repetición',`<b>${r.fq?`${fqName(r.fq)}, desde ${r.due==today()?'hoy':'el '+fd(r.due)}`:'Sin repetición'}</b>`);
+ else{const g=!r.own&&actGrp(),p=r.m?vzPer(r):0,mo=addMonths(today().slice(0,7),r.nx||0),d=r.d==today()?'Hoy':r.d==addDays(today(),-1)?'Ayer':fd(r.d);
+  b=`<div class="vam"><label>${r.q?(r.per?'Cada cuota':'Total'):'Monto'}<span><i>${r.cur?'US$':'$'}</i><input id="vzm" type="number" min="0.01" step="any" inputmode="decimal" placeholder="0" value="${r.m||''}"${r.q?' onchange="vozKeep();vozCard(1)"':''}></span></label>${vzSeg('Moneda',[['','$'],['usd','US$']],r.cur,'cur')}</div>`+ti
+  +vzRow('Categoría',`<select id="vzc" aria-label="Categoría" onchange="vozSet('cat',this.value)">${[...cats(),NOCAT].map(c=>`<option value="${c[0]}"${c[0]==r.cat?' selected':''}>${esc(c[1])}</option>`).join('')}</select>`)
+  +(r.own?vzRow('Tipo','<b>Gasto propio</b><small>No entra en las cuentas de los dos</small>'):vzRow(r.q||r.fix?'Paga':'Pagó',vzSeg('Quién pagó',[['a',P.a],['b',P.b]],r.by,'by'))+vzRow('Reparto',`<b>${r.pb==50?'50 / 50':r.pb==100?'100% '+P.b:r.pb==0?'100% '+P.a:`${100-r.pb}% ${P.a} · ${r.pb}% ${P.b}`}</b>`))
+  +(r.q?`<div class="vcu">${vzRow('El monto es',vzSeg('El monto es',[[0,'El total'],[1,'De cada cuota']],r.per?1:0,'per'))}${vzRow('Primera cuota',vzSeg('Primera cuota',[[0,'Este mes'],[1,'El que viene']],r.nx,'nx'))}<p>${r.m?`<b>${r.q} ${r.q==1?'cuota':'cuotas'} de ${money(p,r.cur)}</b> · total ${money(r.per?p*r.q:r.m,r.cur)}<br>De ${ml(mo).toLowerCase()} a ${ml(addMonths(mo,r.q-1)).toLowerCase()}`:'Falta el monto'}</p></div>`
+  :r.fix?vzRow('Repetición',`<b>Todos los meses, el día ${+r.d.slice(8)}</b>`):vzRow('Fecha',`<b>${d}</b>`))+(g?vzRow('Grupo',`<b>${esc(g.n)}</b>`):'')}
+ openSheet(`<form id="voz" class="vcard" onsubmit="event.preventDefault();vozSave()">${vzHead(r.k=='tk'?'¿Cargo esta misión?':'¿Cargo este gasto?')}${say}${r.nt.map(x=>`<p class="vnt">${esc(x)}</p>`).join('')}${b}<p class="vnt er" id="vzer" hidden></p>
+ <div class="vbt"><button type="button" class="sec" onclick="vozFix()">${ic('pencil',17)}Corregir</button><button class="go save">Guardar</button></div><button type="button" class="vre" onclick="vozOpen()">${ic('mic',16)}Hablar de nuevo</button></form>`);
+ if(keep){$('#voz').style.animation='none';$('#voz').scrollTop=st}}
+/* Llena el formulario de siempre: así la voz guarda con las mismas reglas que la carga a mano */
+function vozFill(){const r=vz,on=(i,v)=>{const e=$(i);if(e)e.checked=v};sheet(r.k);$('#f1').value=r.t;
+ if(r.k=='tk'){document.querySelectorAll('input[name=dif]').forEach(e=>e.checked=+e.value==r.dif);if(r.fq){on('#f6',true);$('#fqw').hidden=false;$('#f7').value=r.fq;$('#f14').value=r.due;fqUI()}return}
+ $('#f2').value=r.m?vzPer(r):'';document.querySelectorAll('input[name=cur]').forEach(e=>e.checked=e.value==r.cur);$('#f5').value=r.d;
+ if(r.cat=='otros')$('#f8').insertAdjacentHTML('afterbegin',`<option value="otros">${NOCAT[1]}</option>`);$('#f8').value=r.cat;$('#f3').value=r.by;$('#f4').value=r.pb;
+ if(r.own){on('#f10',true);ownUI()}if($('#f9'))$('#f9').value=+(r.q?today():r.d).slice(8);
+ if(r.q){on('#f11',true);$('#f12').value=r.q;$('#f13').value=r.nx?'1':'0';repUI(11)}else if(r.fix){on('#f6',true);repUI(6)}splitUI()}
+function vozFix(){vozKeep();vozFill()}
+function vozSave(){vozKeep();const r=vz,e=$('#vzer'),bad=(t,i)=>{e.textContent=t;e.hidden=false;$(i).focus()};if(!r.t)return bad(r.k=='tk'?'Falta decir qué hay que hacer.':'Falta decir qué fue.','#vzt');if(r.k=='ex'&&!r.m)return bad('Falta el monto.','#vzm');
+ if(snapWait())return;const k=r.k;vozFill();save({preventDefault(){}},k);vz=null}
 /* Accesos directos (widget e ícono): #gasto, #mision y #nota abren la ventana de carga; #inicio va al inicio */
 const GOH={'#gasto':'ex','#mision':'tk','#nota':'nt','#inicio':'home'};
 function goNew(){const k=GOH[location.hash.toLowerCase()];if(!k||!goNew.ok||snapMode)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
@@ -1900,7 +2059,7 @@ addEventListener('pointerdown',guard,{once:true,capture:true});
 function saveNav(){try{sessionStorage.setItem('nido-nav',JSON.stringify({tab,seg,stM}))}catch(e){}}
 function who(k){setMe(k)}
 function openSheet(h){coCtx=null;openSheet.t0=Date.now();const s=$('#sh');clearTimeout(closeSheet.t);s.classList.remove('closing');s.innerHTML=h;s.classList.add('open')}
-function closeSheet(){coCtx=null;const s=$('#sh');ph=[];ed=null;if(!s.classList.contains('open'))return;if(RM){s.classList.remove('open');return}s.classList.add('closing');clearTimeout(closeSheet.t);closeSheet.t=setTimeout(()=>s.classList.remove('open','closing'),230)}
+function closeSheet(){coCtx=null;vozStop();const s=$('#sh');ph=[];ed=null;if(!s.classList.contains('open'))return;if(RM){s.classList.remove('open');return}s.classList.add('closing');clearTimeout(closeSheet.t);closeSheet.t=setTimeout(()=>s.classList.remove('open','closing'),230)}
 function askMe(){openSheet(`<form onsubmit="return false"><h2>¿Quién sos?</h2><p style="margin:0;color:var(--mut)">Elegí tu nombre. Se guarda en tu cuenta y define el color de lo que cargues.</p><button class="go" style="padding:12px" onclick="pick('a')">${P.a}</button><button class="go" style="padding:12px;background:var(--b);color:#33291d" onclick="pick('b')">${P.b}</button></form>`)}
 function pick(k){closeSheet();setMe(k)}
 function del(k,id){if(armed!=k+id){armed=k+id;return list()}armed=null;vib(18);const o=S[k].find(x=>x.id==id),cs=k=='nt'?S.cm.filter(c=>c.nid==id):[];cs.forEach(c=>rm('cm',c.id));rm(k,id);undoToast('Borrado',()=>{restore(k,o);cs.forEach(c=>restore('cm',c))})}
