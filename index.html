@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="1fa2247cb6"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="b81f5d0c47"><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#8b5a34"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -1894,7 +1894,14 @@ function backStep(){const sh=$('#sh');if(sh&&sh.classList.contains('open')){clos
  while(navS.length&&navS[navS.length-1]==tab)navS.pop();
  const k=navS.length?navS.pop():(tab!='home'?'home':null);if(!k)return false;go.bk=1;go(k);go.bk=0;return true}
 function guard(){try{history.pushState({nido:1},'',location.href)}catch(e){}}
-addEventListener('popstate',()=>{if(backStep()){guard();return}toast('Tocá atrás de nuevo para salir');clearTimeout(guard.t);guard.t=setTimeout(guard,2000)});
+/* Accesos directos (widget e ícono): #gasto, #mision y #nota abren la ventana de carga; #inicio va al inicio */
+const GOH={'#gasto':'ex','#mision':'tk','#nota':'nt','#inicio':'home'};
+function goNew(){const k=GOH[location.hash.toLowerCase()];if(!k||!goNew.ok||snapMode)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+ const s=$('#sh');if(s.classList.contains('open')&&[...s.querySelectorAll('input:not([type=hidden]),textarea')].some(i=>/^(text|number|textarea)$/.test(i.type)&&i.value!=i.defaultValue)){toast('Guardá o cerrá lo que estabas cargando');return}
+ if(k=='home'){if(s.classList.contains('open'))closeSheet();gF=null;if(tab!='home')go('home');$('#m').scrollTop=0;return}
+ sheet(k);const f=$('#f1');if(f)try{f.focus()}catch(e){}}
+addEventListener('hashchange',goNew);
+addEventListener('popstate',()=>{if(GOH[location.hash.toLowerCase()])return;if(backStep()){guard();return}toast('Tocá atrás de nuevo para salir');clearTimeout(guard.t);guard.t=setTimeout(guard,2000)});
 addEventListener('pointerdown',guard,{once:true,capture:true});
 function saveNav(){try{sessionStorage.setItem('nido-nav',JSON.stringify({tab,seg,stM}))}catch(e){}}
 function who(k){setMe(k)}
@@ -1989,7 +1996,7 @@ db.doc('cfg/rwinit').onSnapshot(sn=>{rwInit=sn.exists;if(realm)seedRw()},er);
 db.doc('cfg/coinit').onSnapshot(sn=>{coInit=sn.exists;seedCo()},er);
 db.doc('cfg/cats').onSnapshot(sn=>{CX=sn.exists&&Array.isArray(sn.data().list)?sn.data().list.filter(c=>c&&typeof c.id=='string'&&typeof c.n=='string'):[];viewSoon()},er);
 db.doc('cfg/app').onSnapshot(sn=>{if(sn.exists){const d=sn.data();T.title=d.title&&d.title!='Nido'?d.title:T.title;T.sub=d.sub||T.sub;const nm=d.names||{},ch=(nm.a&&nm.a!=P.a)||(nm.b&&nm.b!=P.b);if(nm.a)P.a=nm.a;if(nm.b)P.b=nm.b;hdr();if(ch)view()}},er);
-db.doc('profiles/'+uid).onSnapshot(sn=>{if(sn.exists){me=sn.data().me||'a';view();if(!pushSync.done){pushSync.done=1;setTimeout(pushSync,3000);setTimeout(()=>{if(live)bkCloud(false)},20000)}}else askMe()},er);
+db.doc('profiles/'+uid).onSnapshot(sn=>{if(sn.exists){me=sn.data().me||'a';view();if(!goNew.ok){goNew.ok=1;goNew()}if(!pushSync.done){pushSync.done=1;setTimeout(pushSync,3000);setTimeout(()=>{if(live)bkCloud(false)},20000)}}else askMe()},er);
 });
 })()}
 if(window.firebase&&window.FIREBASE_CONFIG)fbStart();else addEventListener('DOMContentLoaded',fbStart);
