@@ -2,7 +2,7 @@
 <html lang="es" class="realm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="71d4c6b2e8"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="8a2f5e91c3"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -746,6 +746,7 @@ nav button{min-width:0;font-size:11.5px}
 .vseg{display:flex;gap:3px;background:var(--bg);border-radius:13px;padding:3px}.vseg label{flex:1;min-width:0;display:block;cursor:pointer}.vseg input{position:absolute;opacity:0;width:1px;height:1px}.vseg label>span{display:grid;place-items:center;text-align:center;min-height:36px;border-radius:10px;padding:3px 6px;font:700 13.5px/1.15 var(--sans);color:var(--mut)}
 .vseg input:checked+span{background:var(--a);color:var(--on-a)}.vseg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:1px}.vseg em{display:flex;align-items:center;gap:2px;font-style:normal;font-size:12px}
 .vcu{background:var(--bg);border-radius:16px;padding:6px 12px 12px}.vcu .vseg{background:var(--card)}.vcu .vrow+.vrow{margin-top:6px}.vcu p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.vits{display:grid;gap:6px}.vit{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:3px 4px 3px 4px}.vit input{flex:1;min-width:0;border-color:transparent;background:none;font-weight:700;padding:8px}.vit small{flex:none;max-width:38%;color:var(--mut);font-size:12.5px;text-align:right}.vit small.ya{color:var(--ink);font-weight:700}.vit .lx{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}
 .vbt{display:flex;gap:8px;margin-top:4px}.vbt button{flex:1;padding:12px}.vre{border:0;background:none;color:var(--mut);font:700 13.5px var(--sans);display:flex;gap:6px;justify-content:center;align-items:center;padding:8px;cursor:pointer}
 </style></head>
 <body><div class="app">
@@ -1937,7 +1938,44 @@ function vzCat(t){const W=vzW(t),R=W.map(vzS),all=c=>vzW(c).filter(w=>w.length>2
  const own=CX.find(c=>all(c.n).some(w=>w.length>3&&!vzNo.test(w)&&R.includes(w)));if(own)return own.id;
  const b=CAT0.find(c=>all(c[1]).every(w=>R.includes(w))||VZ_CAT[c[0]].split(' ').some(w=>R.includes(vzS(w))));if(b)return b[0];
  return top(H.filter(e=>vzW(e.t).some(w=>w.length>3&&!vzNo.test(w)&&R.includes(vzS(w)))))||'otros'}
-function vozParse(raw,kind){const T=vzTok(raw),r={raw:raw.trim(),nt:[]};let n=T.map(x=>x.t).join(' ');
+/* Lista de compras: "añadí pollo y pan a la lista", "poné yerba en la lista del chino", "hay que comprar leche", "falta aceite" */
+const VZ_AL=new Set('leche pan huevo manteca queso crema yogur ricota dulce mermelada miel yerba cafe te azucar edulcorante sal pimienta oregano aceite vinagre mayonesa ketchup mostaza harina maicena levadura arroz fideo polenta avena cereal lenteja garbanzo poroto arveja choclo atun caldo salsa pure galletita alfajor chocolate cacao snack mani tostada tapa noqui raviol pollo carne picada milanesa pechuga suprema cerdo bondiola asado vacio chorizo salchicha hamburguesa pescado merluza salmon jamon salame mortadela panceta tomate papa batata cebolla ajo zanahoria lechuga rucula acelga espinaca zapallo zapallito calabaza morron pepino berenjena brocoli coliflor remolacha apio puerro verdeo palta limon naranja mandarina banana manzana pera uva frutilla durazno kiwi anana perejil albahaca champignon agua soda gaseosa coca jugo cerveza vino fernet detergente lavandina jabon shampoo champu acondicionador desodorante servilleta esponja suavizante papel rollo trapo algodon piedrita'.split(' ').map(ingKey));
+const VZ_PAR=/^(?:queso (?:crema|manteca|pan)|(?:pan|galletitas?) (?:queso|manteca|salvado|agua)|(?:pure|salsa) (?:de )?tomates?|(?:jugo|mermelada|yogur|te|gaseosa|agua|helado|galletitas?|alfajor|leche|dulce|torta|barritas?|jalea) (?:frutillas?|naranja|limon|manzana|pera|uva|durazno|banana|anana|batata|leche|chocolate|cacao|miel|avena|arroz)|(?:tapas?) (?:empanadas?|tartas?|pascualina)|(?:milanesas?|hamburguesas?|caldo|pechugas?|supremas?|empanadas?|salchichas?) (?:pollo|carne|cerdo|verdura|pescado|merluza)|(?:jabon|papel|crema|sal|azucar|cafe|pan|agua|rollo) (?:papel|cafe|limon|ajo))$/;
+const VZ_UN='(?:kilos?|kg|gramos?|grs?|litros?|lts?|ml|docenas?|paquetes?|bolsas?|botellas?|latas?|cajas?|frascos?|sachets?|potes?|unidades|atados?|cabezas?|bidon(?:es)?|barras?|rollos?|maples?|packs?|sobres?|tarros?|bandejas?|porcion(?:es)?|cuartos?)',VZ_NU='(?:\\d+(?:[.,/]\\d+)?|un|una|medio|media|cuarto|'+Object.keys(VZ_U).filter(w=>w.length>2&&w!='una'&&w!='cero').join('|')+')';
+const VZ_CA=new RegExp('^(?:(?:'+VZ_NU+')(?: y (?:medio|media|cuarto))?\\s*(?:'+VZ_UN+'\\b)?|'+VZ_UN+'(?: y (?:medio|media|cuarto))?(?= de ))(?:\\s+de)?\\s+(?=\\S)');
+const vzBase=t=>t.slice((vzFold(t).match(VZ_CA)||[''])[0].length),vzShop=()=>S.nt.filter(n=>isList(n)&&!n.arc&&/super|compra|mercad|chino|almacen/.test(norm(n.t))).sort((a,b)=>(b.ts||0)-(a.ts||0))[0]||coShop(),vzLists=()=>{const d=vzShop();return S.nt.filter(n=>isList(n)&&!n.arc).sort((a,b)=>(b==d)-(a==d)||(b.ts||0)-(a.ts||0))};
+function vzIng(t){const b=vzBase(t),k=ingKey(b);return S.ing.find(i=>ingKey(i.n)==ingKey(t))||S.ing.find(i=>ingKey(i.n)==k)||null}
+function vzSplit(t){ /* sin comas ("leche pan huevos"): corta donde empieza otro producto conocido */
+ const W=t.split(/\s+/),F=W.map(vzFold),K=F.map(ingKey),own=S.ing.map(i=>ingKey(i.n)),kn=i=>VZ_AL.has(K[i])||own.includes(K[i]),nu=new RegExp('^'+VZ_NU+'$'),un=new RegExp('^'+VZ_UN+'$'),out=[];let a=0;if(own.includes(ingKey(t)))return[t];
+ const cur=i=>vzBase(W.slice(a,i).join(' '));
+ for(let i=1;i<W.length;i++){const p=F[i-1],h=vzFold(cur(i)).split(' ')[0],ok=VZ_AL.has(ingKey(h))||own.includes(ingKey(h));if(!ok||/^(de|del|con|sin|para|al|a|en|la|el|los|las|tipo|sabor)$/.test(p)||nu.test(p)||un.test(p)&&!kn(i-1))continue;
+  if(nu.test(F[i])){let j=i+1;while(j<W.length&&(un.test(F[j])||/^(de|y|medio|media)$/.test(F[j])))j++;if(j<W.length&&kn(j)){out.push(W.slice(a,i).join(' '));a=i}continue}
+  if(kn(i)&&!VZ_PAR.test(p+' '+F[i])&&!own.some(o=>o.includes(' ')&&(o+' ').startsWith(K[a]+' ')&&o.split(' ').some(w=>ingKey(w)==K[i]))){out.push(W.slice(a,i).join(' '));a=i}}
+ out.push(W.slice(a).join(' '));return out}
+function vozLi(raw,force){let s=raw.trim().replace(/\s+/g,' ').replace(/[.!?¡¿"“”]+$/,'').replace(/^[¡¿"“\s]+/,''),f=vzFold(s),on=!!force,name='';
+ if(!force&&/\b(mision(es)?|tareas?|gast(o|os|e|amos|aron)|compre|compramos|pag(ue|amos|o)|pesos|dolares|usd|cuotas?)\b|\$/.test(f))return null;
+ const cut=re=>{const m=f.match(re);if(!m||!m[0])return null;s=(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim();f=vzFold(s);return m};
+ const q=x=>vzFold(x).split(/[^a-z0-9]+/).filter(Boolean).join('[\\s/,\\-]+(?:y\\s+)?'),PL='(?:compras?|super(?:mercado)?|chino|mercado|mercadito|almacen|verduleria|carniceria|fiambreria|panaderia|dietetica|farmacia)',TI=vzLists().map(n=>q(n.t)).filter(x=>x.length>2).sort((a,b)=>b.length-a.length),NM='((?:'+[...TI,PL+'(?:[\\s/]+(?:o |y )?(?:de |del |de la )?'+PL+')?'].join('|')+')\\b)';
+ cut(/[,\s]*\bpor favor\b[,\s]*/);let m;
+ const V=/^(?:(?:me |nos )?(?:podes|podrias|quiero|queria|necesito)\s+)?(?:(?:anad|agreg|anot|incorpor)[a-z]*|sum(?:a|ar|ame|anos|ale|en|emos)|carga(?:r|me|nos|le)?|pon(?:e|er|eme|enos|ele|ga|gan|gamos)|mete(?:r|me|le)?|manda(?:r|me|le)?|inclui(?:r|me)?)\b[\s,:]*/;
+ if(m=cut(new RegExp('[,\\s]*(?:\\b(?:a|en|para)\\s+)?(?:\\b(?:la|mi|nuestra|una)\\s+)\\blista\\b(?:\\s+(?:(?:de|para)\\s+(?:las?\\s+|los\\s+|el\\s+)?|del\\s+)?'+NM+'|\\s+del?\\s+(?:la\\s+)?([a-z]+)$)?[,:\\s]*'))||cut(new RegExp('^()lista\\s+(?:(?:de|para)\\s+(?:las?\\s+|el\\s+)?|del\\s+)?'+NM+'[,:\\s]*'))){on=true;name=m[1]||m[2]||'';if(m[1]=='')name=m[2]}
+ const v=!!cut(V);
+ if(m=f.match(/^(?:que\s+)?(?:(?:(?:hay|tenemos|tengo|habria|tendriamos)\s+que|acorda(?:te|rse|rme|rnos)\s+de|recorda(?:r|me|nos)?)\s+)?comprar\b[\s,:]*|^(?:que\s+)?(?:(?:nos|me)\s+)?(?:faltan?|hacen? falta|necesitamos|necesito|se (?:nos )?(?:termino|terminaron|acabo|acabaron)|no (?:hay|queda|quedan|tenemos)(?: mas)?)\b[\s,:]*/)){const w=f.slice(m[0].length).split(/[\s,]/)[0]||'';if(on||(w&&!(/(?:ar|er|ir|arse|erse)$/.test(w)&&!/^azucar$/.test(w)&&w.length>3))){s=s.slice(m[0].length).trim();f=vzFold(s);on=true}}
+ if(!name&&(m=(on||v)&&(f.match(new RegExp('[,\\s]*\\b(?:al|en el|para el|a la|en la|para la|del|a las|para las)\\s+'+NM+'$'))||f.match(new RegExp('^(?:al|en el|para el|a la|en la|para la|a las|para las)\\s+'+NM+'[,:\\s]+'))))){const rest=(f.slice(0,m.index)+f.slice(m.index+m[0].length)).trim();if(on||(rest&&!vzTok(rest).some(x=>/^\$? ?\d+/.test(x.t)&&parseFloat(x.t.replace(/[^\d.]/g,''))>=1000))){on=true;name=m[1];s=(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).trim();f=vzFold(s)}}
+ cut(V);if(!on)return null;
+ const P1=[];let a=0;for(const z of f.matchAll(/\s*[,;]+(?!\d)\s*(?:(?:y|e|tambien|ademas)\s+)*|\s+(?:y|e|mas|tambien|ademas)\s+(?!medi[oa]\b|cuarto\b|(?:un|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b(?<=(?:treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa) y \w+))/g)){P1.push(s.slice(a,z.index));a=z.index+z[0].length}P1.push(s.slice(a));
+ const seen={},it=[];P1.forEach(p=>vzSplit(p.trim()).forEach(x=>{let b;x=x.replace(/^[\s,.;:\-]+|[\s,.;:\-]+$/g,'');
+  do{b=x;const g=vzFold(x),z=g.match(/^(?:y|e|tambien|ademas|mas|otro|otra|el|la|los|las|de|que|unos|unas|algo de|un poco de|un poquito de)\s+/)||(new RegExp('^una?\\s+(?!(?:y\\s+)?(?:medi[oa]|cuarto|'+VZ_UN+')\\b)').exec(g));if(z)x=x.slice(z[0].length)}while(x!=b);
+  x=x.replace(/\s+(?:a|en|al|para|tambien|también)$/i,'').slice(0,60);if(!/[a-zñáéíóú]{2}/i.test(x))return;x=x[0].toUpperCase()+x.slice(1);const k=ingKey(x);if(!seen[k]){seen[k]=1;it.push(x)}}));
+ if(!it.length&&!force&&!name&&!/lista/.test(vzFold(raw)))return null;
+ const L=vzLists(),w=vzFold(name).split(/[^a-z0-9]+/).filter(x=>x.length>2&&!/^(del?|la|las|el)$/.test(x)),sc=n=>{const t=vzFold(n.t).split(/[^a-z0-9]+/);return w.filter(x=>t.some(y=>y.length>2&&(y.startsWith(x)||x.startsWith(y)))).length},best=w.length?[...L].sort((x,y)=>sc(y)-sc(x))[0]:null,hit=best&&sc(best)?best:null,def=hit||vzShop();
+ const r={raw:raw.trim(),k:'li',nt:[],it,li:def?def.id:'new'};
+ if(w.length&&!hit&&!new RegExp('^'+PL+'$').test(w[0]))r.nt.push(`No encontré una lista de ${name}. Fijate a cuál va.`);
+ return r}
+/* ya está pendiente en esa lista, con el mismo nombre o el mismo ingrediente de la Despensa */
+function vzDup(t,id){const i=vzIng(t),k=ingKey(t),pl=vzBase(t)==t;return id!='new'&&liGet(id).some(x=>!x.ok&&(ingKey(x.t)==k||(pl&&((i&&x.ing==i.id)||ingKey(vzBase(x.t))==k))))}
+function vzItem(t){const i=vzIng(t),b=vzBase(t),o={id:rid(),t:t.slice(0,60),ok:null};if(i)o.ing=i.id;else if(b!=t)o.sec=secGuess(b);return o}
+function vozParse(raw,kind){if(!kind||kind=='li'){const l=vozLi(raw,kind);if(l)return l}const T=vzTok(raw),r={raw:raw.trim(),nt:[]};let n=T.map(x=>x.t).join(' ');
  const N='(\\d+(?:\\.\\d+)?)',take=re=>{const m=n.match(re);if(!m||!m[0].trim())return null;n=n.slice(0,m.index)+m[0].replace(/[^ ]/g,'\u0001')+n.slice(m.index+m[0].length);return m};
  const G='[\\s\\u0001]*',rest=(lead,tail)=>{let s=T.filter(x=>!n.slice(x.i,x.j).replace(/\u0001$/,z=>/[,;:]$/.test(x.t)?'':z).includes('\u0001')).map(x=>x.o).join(' '),a;do{a=s;s=s.replace(/^[\s,.;:\-]+|[\s,;:\-]+$/g,'').replace(lead,'').replace(tail,'')}while(s!=a);s=s.replace(/\.$/,'');return s?s[0].toUpperCase()+s.slice(1):''};
  const iT=n.search(/\b(mision(es)?|tareas?)\b/),iE=n.search(/\b(gast(o|os|e|amos|aron)|compre|compramos|pag(ue|amos|o))\b/),mon=/\$|\b(pesos|dolares|usd|cuotas?)\b/.test(n);
@@ -1997,7 +2035,7 @@ function vozParse(raw,kind){const T=vzTok(raw),r={raw:raw.trim(),nt:[]};let n=T.
 const vzPer=r=>r.q&&!r.per?Math.round(r.m/r.q*100)/100:r.m;
 /* 3. Escuchar */
 let vz=null,vzR=null;
-const VZ_EJ=['Añadí un gasto de 15.000 pesos de supermercado','Gasto propio de 8.000 de farmacia, ayer','Gasto de 50 dólares de Netflix que lo pagó Lu','Una tele de 300.000 pesos en 6 cuotas, empezando el mes que viene','Añadí una misión de limpiar el horno, difícil','Misión de regar las plantas, fácil, todas las semanas'];
+const VZ_EJ=['Añadí un gasto de 15.000 pesos de supermercado','Añadí pollo, leche y pan a la lista de compras','Gasto propio de 8.000 de farmacia, ayer','Gasto de 50 dólares de Netflix que lo pagó Lu','Una tele de 300.000 pesos en 6 cuotas, empezando el mes que viene','Añadí una misión de limpiar el horno, difícil','Misión de regar las plantas, fácil, todas las semanas'];
 const vzHead=t=>`<div class="sh-h"><h2>${t}</h2><button type="button" class="x" onclick="closeSheet()" aria-label="Cerrar ventana">${ic('x',20,2.2)}</button></div>`;
 function vozStop(){const x=vzR;vzR=null;if(x)try{x.abort()}catch(e){}}
 function vozOpen(txt){vozStop();vib(10);vz=null;
@@ -2023,9 +2061,10 @@ function vozTry(t,k){vozStop();vz=vozParse(t,k);vib(12);vozCard()}
 const vzSeg=(n,L,v,f)=>`<div class="vseg" role="radiogroup" aria-label="${n}">${L.map(([k,l])=>`<label><input type="radio" name="vz-${f}" value="${k}"${String(k)==String(v)?' checked':''} onchange="vozSet('${f}',this.value)"><span>${l}</span></label>`).join('')}</div>`;
 const vzRow=(l,v)=>`<div class="vrow"><span>${l}</span><div>${v}</div></div>`;
 function vozSet(f,v){vozKeep();vz[f]=f=='dif'||f=='nx'?+v:f=='per'?+v||0:v;if(f=='dif')vz.nt=[];vozCard(1)}
-function vozKeep(){if($('#vzt'))vz.t=$('#vzt').value.trim();if($('#vzm')){const m=+$('#vzm').value;vz.m=m>0?m:null}}
+function vozKeep(){if(vz&&vz.k=='li'){const L=[...document.querySelectorAll('#voz .vit input')];if(L.length)vz.it=L.map(e=>e.value.trim());return}if($('#vzt'))vz.t=$('#vzt').value.trim();if($('#vzm')){const m=+$('#vzm').value;vz.m=m>0?m:null}}
 function vozCard(keep){const r=vz,st=keep&&$('#voz')?$('#voz').scrollTop:0,say=`<p class="vq">“${esc(r.raw)}”</p>`;let b='';
- if(!r.k){openSheet(`<form id="voz" onsubmit="return false">${vzHead('No me quedó claro')}${say}<p class="vnt">¿Es un gasto o una misión?</p><div class="vbt"><button type="button" class="sec" onclick="vozTry(vz.raw,'ex')">${ic('receipt',18)}Gasto</button><button type="button" class="sec" onclick="vozTry(vz.raw,'tk')">${ic('sword',18)}Misión</button></div><button type="button" class="vre" onclick="vozOpen()">${ic('mic',16)}Hablar de nuevo</button></form>`);return}
+ if(!r.k){openSheet(`<form id="voz" onsubmit="return false">${vzHead('No me quedó claro')}${say}<p class="vnt">¿Es un gasto, una misión o algo para comprar?</p><div class="vbt"><button type="button" class="sec" onclick="vozTry(vz.raw,'ex')">${ic('receipt',18)}Gasto</button><button type="button" class="sec" onclick="vozTry(vz.raw,'tk')">${ic('sword',18)}Misión</button><button type="button" class="sec" onclick="vozTry(vz.raw,'li')">${ic('cart',18)}Lista</button></div><button type="button" class="vre" onclick="vozOpen()">${ic('mic',16)}Hablar de nuevo</button></form>`);return}
+ if(r.k=='li'){vozLiCard(keep,st);return}
  const ti=`<label class="vti">${r.k=='tk'?'¿Qué hay que hacer?':'¿Qué fue?'}<input id="vzt" value="${esc(r.t)}" placeholder="${r.k=='tk'?'Ej: Limpiar el horno':'Ej: Verdulería'}" autocomplete="off"></label>`;
  if(r.k=='tk')b=ti+vzRow('Dificultad',vzSeg('Dificultad',[1,2,3].map(n=>[n,`${DIF[n]}<em>${COIN(12)}${MANA(12)}${GOLD[n]}</em>`]),r.dif,'dif'))+vzRow('Repetición',`<b>${r.fq?`${fqName(r.fq)}, desde ${r.due==today()?'hoy':'el '+fd(r.due)}`:'Sin repetición'}</b>`);
  else{const g=!r.own&&actGrp(),p=r.m?vzPer(r):0,mo=addMonths(today().slice(0,7),r.nx||0),d=r.d==today()?'Hoy':r.d==addDays(today(),-1)?'Ayer':fd(r.d);
@@ -2037,6 +2076,19 @@ function vozCard(keep){const r=vz,st=keep&&$('#voz')?$('#voz').scrollTop:0,say=`
  openSheet(`<form id="voz" class="vcard" onsubmit="event.preventDefault();vozSave()">${vzHead(r.k=='tk'?'¿Cargo esta misión?':'¿Cargo este gasto?')}${say}${r.nt.map(x=>`<p class="vnt">${esc(x)}</p>`).join('')}${b}<p class="vnt er" id="vzer" hidden></p>
  <div class="vbt"><button type="button" class="sec" onclick="vozFix()">${ic('pencil',17)}Corregir</button><button class="go save">Guardar</button></div><button type="button" class="vre" onclick="vozOpen()">${ic('mic',16)}Hablar de nuevo</button></form>`);
  if(keep){$('#voz').style.animation='none';$('#voz').scrollTop=st}}
+/* Tarjeta de la lista: a cuál va, los ítems (se pueden corregir, quitar o sumar) y en qué sección caen */
+function vozLiCard(keep,st){const r=vz,L=vzLists(),n=r.it.filter(t=>t&&!vzDup(t,r.li)).length;
+ openSheet(`<form id="voz" class="vcard" onsubmit="event.preventDefault();vozSave()">${vzHead('¿Lo sumo a la lista?')}<p class="vq">“${esc(r.raw)}”</p>${r.nt.map(x=>`<p class="vnt">${esc(x)}</p>`).join('')}
+ ${vzRow('Lista',L.length>1?`<select id="vzl" aria-label="Lista" onchange="vozSet('li',this.value)">${L.map(l=>`<option value="${l.id}"${l.id==r.li?' selected':''}>${esc(l.t)}</option>`).join('')}${r.li=='new'?'<option value="new" selected>Nueva: Supermercado</option>':''}</select>`:L.length&&r.li!='new'?`<b>${esc(L[0].t)}</b>`:'<b>Supermercado</b><small>No hay una lista de compras, así que se crea</small>')}
+ <div class="vits">${r.it.map((t,i)=>`<div class="vit"><input value="${esc(t)}" maxlength="60" placeholder="Ej: Pollo" autocomplete="off" aria-label="Ítem ${i+1}" oninput="vozLiUpd()"><small${t&&vzDup(t,r.li)?' class="ya"':''}>${!t?'':vzDup(t,r.li)?'Ya está en la lista':secName(secOf(vzItem(t))).split(',')[0]}</small><button type="button" class="lx" onclick="vozKeep();vz.it.splice(${i},1);vozCard(1)" aria-label="Quitar ${esc(t)}">${ic('x',14,2.2)}</button></div>`).join('')}
+ <button type="button" class="vre" onclick="vozKeep();vz.it.push('');vozCard(1);[...document.querySelectorAll('#voz .vit input')].pop().focus()">${ic('plus',16)}Agregar otro</button></div><p class="vnt er" id="vzer" hidden></p>
+ <div class="vbt"><button type="button" class="sec" onclick="vozOpen()">${ic('mic',17)}Hablar de nuevo</button><button class="go save">${n>1?`Sumar los ${n}`:'Sumar'}</button></div></form>`);
+ if(keep){$('#voz').style.animation='none';$('#voz').scrollTop=st}}
+function vozLiUpd(){vozKeep();const r=vz;document.querySelectorAll('#voz .vit').forEach((e,i)=>{const t=r.it[i],d=t&&vzDup(t,r.li),m=e.querySelector('small');m.className=d?'ya':'';m.textContent=!t?'':d?'Ya está en la lista':secName(secOf(vzItem(t))).split(',')[0]});const n=r.it.filter(t=>t&&!vzDup(t,r.li)).length;$('#voz .save').textContent=n>1?`Sumar los ${n}`:'Sumar'}
+function vozLiSave(){const r=vz,I=r.it.filter(Boolean),e=$('#vzer');if(!I.length){e.textContent='Falta decir qué hay que comprar.';e.hidden=false;return}if(snapWait())return;
+ const sn={},A=I.filter(t=>!vzDup(t,r.li)&&!sn[ingKey(t)]&&(sn[ingKey(t)]=1)),n=r.li!='new'&&S.nt.find(x=>x.id==r.li);vz=null;closeSheet();if(!A.length){toast(I.length==1?'Ya estaba en la lista':'Ya estaban en la lista');return}
+ vib(12);recStart();const items=A.map(vzItem),w=A.length==1?A[0]:A.length+' ítems';if(n)liSet(n.id,[...(n.items||[]),...items]);else put('nt',{kind:'list',by:me,d:today(),t:'Supermercado',x:'',items,c:[],arc:false});
+ recEnd(n?`${w} → ${n.t}`:`Creé la lista "Supermercado" con ${w}`)}
 /* Llena el formulario de siempre: así la voz guarda con las mismas reglas que la carga a mano */
 function vozFill(){const r=vz,on=(i,v)=>{const e=$(i);if(e)e.checked=v};sheet(r.k);$('#f1').value=r.t;
  if(r.k=='tk'){document.querySelectorAll('input[name=dif]').forEach(e=>e.checked=+e.value==r.dif);if(r.fq){on('#f6',true);$('#fqw').hidden=false;$('#f7').value=r.fq;$('#f14').value=r.due;fqUI()}return}
@@ -2045,7 +2097,7 @@ function vozFill(){const r=vz,on=(i,v)=>{const e=$(i);if(e)e.checked=v};sheet(r.
  if(r.own){on('#f10',true);ownUI()}if($('#f9'))$('#f9').value=+(r.q?today():r.d).slice(8);
  if(r.q){on('#f11',true);$('#f12').value=r.q;$('#f13').value=r.nx?'1':'0';repUI(11)}else if(r.fix){on('#f6',true);repUI(6)}splitUI()}
 function vozFix(){vozKeep();vozFill()}
-function vozSave(){vozKeep();const r=vz,e=$('#vzer'),bad=(t,i)=>{e.textContent=t;e.hidden=false;$(i).focus()};if(!r.t)return bad(r.k=='tk'?'Falta decir qué hay que hacer.':'Falta decir qué fue.','#vzt');if(r.k=='ex'&&!r.m)return bad('Falta el monto.','#vzm');
+function vozSave(){vozKeep();if(vz&&vz.k=='li')return vozLiSave();const r=vz,e=$('#vzer'),bad=(t,i)=>{e.textContent=t;e.hidden=false;$(i).focus()};if(!r.t)return bad(r.k=='tk'?'Falta decir qué hay que hacer.':'Falta decir qué fue.','#vzt');if(r.k=='ex'&&!r.m)return bad('Falta el monto.','#vzm');
  if(snapWait())return;const k=r.k;vozFill();save({preventDefault(){}},k);vz=null}
 /* Accesos directos (widget e ícono): #gasto, #mision y #nota abren la ventana de carga; #inicio va al inicio y #voz abre el micrófono */
 const GOH={'#gasto':'ex','#mision':'tk','#nota':'nt','#inicio':'home','#voz':'voz'};
