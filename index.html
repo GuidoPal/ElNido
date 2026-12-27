@@ -2,7 +2,7 @@
 <html lang="es" class="realm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="b41c7d20fa"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="c93e5a17d4"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -654,6 +654,9 @@ ul.li .empty.e2{padding:8px 0}ul.li .empty.e2 .eart{width:72px;height:auto}
 .qsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
 .qsug button{border:1px solid var(--line);background:var(--glass2);border-radius:14px;padding:6px 10px;font:700 13px var(--sans);color:var(--ink);cursor:pointer;display:flex;gap:6px;align-items:baseline}
 .qsug small{font-weight:600;color:var(--mut)}
+main,.scr,ul.li{touch-action:pan-y pinch-zoom}
+.mw.swp{overflow:hidden}.mw.swp>main{position:absolute;inset:0;width:100%;will-change:transform;overflow:hidden}.mw.swp>.vine{opacity:0}.mw.swp>#m #l1>*:nth-child(n+16){display:none}
+main.still #l1>*,main.still ul.li li{animation:none}
 #m.tin-r>*{animation:tinr .24s cubic-bezier(.2,.8,.2,1) both}
 #m.tin-l>*{animation:tinl .24s cubic-bezier(.2,.8,.2,1) both}
 @keyframes tinr{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
@@ -1861,6 +1864,35 @@ function qexMenu(){const C=catsSorted().slice(0,3),q=$('.quick');const old=$('#q
 d.innerHTML=`<b>Gasto rápido</b><div class="qg">${C.map(c=>`<button type="button" onclick="quickEx('${c[0]}')">${ic(c[2]||'tag',20)}<span>${esc(c[1])}</span></button>`).join('')}</div>`;q.after(d);setTimeout(()=>d.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}),60);
 setTimeout(()=>document.addEventListener('click',function f(e){if(!e.target.closest('#qm,#qex')){const m=$('#qm');if(m)m.remove();document.removeEventListener('click',f)}}),0)}
 function quickEx(k){const m=$('#qm');if(m)m.remove();sheet('ex');$('#f8').value=k}
+/* --- deslizar entre pestañas ---
+   La pestaña vecina se dibuja en un panel aparte y los dos siguen al dedo. Si se suelta antes, vuelve a la de antes sin redibujarla. Lo que ya se desliza de costado (carrusel de notas, filtros) tiene prioridad hasta llegar a su borde */
+const dz={},SWO=['home','ex','tk','nt','co','rn'];
+const swNext=d=>tab=='st'?(d<0?'ex':null):SWO[(SWO.indexOf(tab)+d+SWO.length)%SWO.length]; /* sin fin: después de Reino viene Inicio, y al revés */
+function swInner(t,d){for(let e=t;e&&e.id!='m';e=e.parentElement){if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&e==document.activeElement)return true;if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX)){const x=e.scrollLeft,M=e.scrollWidth-e.clientWidth;if(d>0?x<M-2:x>2)return true}}return false}
+function swBegin(d){const k=swNext(d),o=$('#m'),w=o.parentElement;Object.assign(dz,{on:1,d,k,o,w,W:w.clientWidth,n:null,late:0,x:0,was:{tab,armed,sumC,nt:seg.nt}});
+ document.dispatchEvent(new Event('pointercancel'));w.classList.add('swp');if(!k)return;
+ dz.ids=[...o.querySelectorAll('[id]')].map(e=>{const i=e.id;e.removeAttribute('id');return[e,i]}); /* para que la pestaña nueva no escriba en la que se va */
+ const n=document.createElement('main');o.id='mo';n.id='m';n.className='still';n.style.transform=`translate3d(${d*dz.W}px,0,0)`;o.before(n);n.addEventListener('scroll',sumScroll,{passive:true});dz.n=n;
+ if(k=='nt'&&seg.nt=='sup')seg.nt='on';tab=k;armed=null;sumC=false;dz.mk=1;try{view()}finally{dz.mk=0}chrome(dz.was.tab)}
+function swPut(x){dz.x=x;dz.o.style.transform=`translate3d(${x}px,0,0)`;if(dz.n)dz.n.style.transform=`translate3d(${x+dz.d*dz.W}px,0,0)`}
+function swMove(dx){dz.dx=dx;if(dz.raf)return;dz.raf=requestAnimationFrame(()=>{dz.raf=0;if(!dz.on||dz.end)return;const v=dz.d>0?Math.min(0,Math.max(-dz.W,dz.dx)):Math.max(0,Math.min(dz.W,dz.dx));swPut(dz.n?v:v*.22)})}
+/* v: velocidad del dedo en px/ms */
+function swDrop(v,no){if(!dz.on||dz.end)return;cancelAnimationFrame(dz.raf);dz.raf=0;const p=Math.abs(dz.x)/dz.W,f=-v*dz.d;dz.ok=!!dz.n&&!no&&(f>.3||(p>.35&&f>-.2));const to=dz.ok?-dz.d*dz.W:0,left=Math.abs(to-dz.x),ms=RM?0:Math.round(Math.max(150,Math.min(300,left/Math.max(Math.abs(v),1.1))));
+ dz.end=1;if(dz.ok)chrome(dz.k);if(!ms||left<1)return swEnd();
+ [dz.o,dz.n].forEach(e=>{if(e)e.style.transition=`transform ${ms}ms cubic-bezier(.22,.8,.3,1)`});void dz.w.offsetWidth;swPut(to);dz.t=setTimeout(swEnd,ms+20)}
+function swEnd(){if(!dz.on)return;clearTimeout(dz.t);cancelAnimationFrame(dz.raf);dz.raf=0;const{o,n,w,ok,was}=dz;
+ if(n&&ok){o.remove();navS.push(was.tab);if(navS.length>30)navS.shift()}
+ else if(n){n.remove();o.id='m';dz.ids.forEach(([e,i])=>{e.id=i});tab=was.tab;armed=was.armed;sumC=was.sumC;seg.nt=was.nt}
+ const m=$('#m');m.style.transform=m.style.transition='';w.classList.remove('swp');dz.on=dz.end=dz.ok=0;dz.o=dz.n=dz.ids=null;saveNav();chrome();
+ if(dz.late){dz.late=0;const st=m.classList.contains('still');view();if(st)$('#m').classList.add('still')}else glowAll()}
+(function(){const w=$('.mw');let a=null;
+ const vel=()=>{const h=a.h,z=h[h.length-1],y=h.find(q=>z.t-q.t<90)||z;return performance.now()-z.t>80||z.t==y.t?0:(z.x-y.x)/(z.t-y.t)};
+ w.addEventListener('touchstart',e=>{if(e.touches.length>1){if(dz.on)swDrop(0,1);a=null;return}if(dz.on)swEnd();const t=e.touches[0];a={x:t.clientX,y:t.clientY,t:e.target,h:[]}},{passive:true});
+ w.addEventListener('touchmove',e=>{if(!a)return;const t=e.touches[0],dx=t.clientX-a.x,dy=t.clientY-a.y;
+  if(!a.go){if(Math.abs(dx)<9&&Math.abs(dy)<9)return;const d=dx<0?1:-1;if(Math.abs(dx)<Math.abs(dy)*1.25||!e.cancelable||swInner(a.t,d)){a=null;return}a.go=1;a.x+=dx<0?-9:9;swBegin(d)}
+  if(e.cancelable)e.preventDefault();a.h.push({x:t.clientX,t:performance.now()});if(a.h.length>12)a.h.shift();swMove(t.clientX-a.x)},{passive:false});
+ w.addEventListener('touchend',()=>{if(a&&a.go){dz.x!=dz.dx&&dz.raf&&(cancelAnimationFrame(dz.raf),dz.raf=0,swPut(dz.n?(dz.d>0?Math.min(0,Math.max(-dz.W,dz.dx)):Math.max(0,Math.min(dz.W,dz.dx))):dz.x));swDrop(vel())}a=null});
+ w.addEventListener('touchcancel',()=>{if(a&&a.go)swDrop(0,1);a=null})})();
 /* --- transiciones --- */
 const TORD=['home','ex','tk','nt','co','rn','st'];let _tdir='';
 function tabAnim(){const m=$('#m');if(!_tdir||RM){_tdir='';return}m.classList.remove('tin-l','tin-r');void m.offsetWidth;m.classList.add(_tdir);_tdir=''}
@@ -1880,7 +1912,12 @@ return `<div class="card boss${dead?' dead':''}${near?' near':''}"><div class="b
 <p class="weak">${ic('flame',14)}<span>Punto débil: <b>${BWEAK[bossIdx(wk)][1]}</b> le hace el doble de daño.</span></p><div class="dmg"><span class="chip a">${P.a} le quitó ${by.a}</span><span class="chip b">${P.b} le quitó ${by.b}</span></div>
 <small class="bs">${dead?'¡Derrotado! Ya cobraron +40 de oro y +40 de maná cada uno. El lunes llega otro jefe.':near?`<b class="nearb">${ic('flame',14)}¡Está por caer! Una misión más puede derrotarlo.</b> ${days<=1?'Hoy es el último día.':`Quedan ${days} días.`}`:days<=1?'Hoy es el último día.':`Quedan ${days} días.`}</small>
 <details class="bhow"><summary>¿Cómo funciona?</summary><ul><li>Cada lunes aparece un jefe nuevo con ${BOSS_HP} de vida.</li><li>Cada misión que completa cualquiera de los dos le quita vida: fácil ${GOLD[1]}, media ${GOLD[2]}, difícil ${GOLD[3]}.</li><li>Cada jefe tiene un punto débil: las misiones relacionadas le quitan el doble. Por ejemplo, al Troll de la Basura le duele más sacar la basura que regar las plantas.</li><li>Si lo derrotan antes de que termine el domingo, cada uno gana +40 de oro y +40 de maná.</li><li>Si no llegan, se va sin premio y el lunes llega otro. No se pierde nada.</li></ul></details></div>`}
-function view(){try{notifyCheck()}catch(e){}try{const fk=(festHoy()||{}).k||'';if(view._fk!==fk){view._fk=fk;festApply();hdr()}}catch(e){}try{vine()}catch(e){}if(tab=='st'&&!stM)stM=today().slice(0,7);saveNav();
+/* Botón +, barra de abajo y fondo de la pestaña t */
+function chrome(t=tab){$('#fab').style.display=t=='home'||t=='st'||t=='rn'||(t=='nt'&&seg.nt=='sup')?'none':'grid';$('#fab').innerHTML=ic('plus',28,2.4);
+const nt=t=='st'?'ex':t;
+const nq=notif();$('#nav').innerHTML=[['home','home','Inicio'],['ex','receipt','Gastos'],['tk','sword','Misiones'],['nt','note','Notas'],['co','pot','Cocina'],['rn','castle','Reino']].map(([k,i,l])=>`<button class="${nt==k?'on':''}" onclick="${k=='nt'?`if(seg.nt=='sup')seg.nt='on';`:''}go('${k}')">${ic(i,22)}${l}${k=='rn'&&nq?`<span class="dotn" aria-label="${nq} pedidos"></span>`:''}</button>`).join('');
+$('.app').classList.toggle('woody',t=='nt')}
+function view(){if(dz.on&&!dz.mk){dz.late=1;return}if(!dz.mk)$('#m').classList.remove('still');try{notifyCheck()}catch(e){}try{const fk=(festHoy()||{}).k||'';if(view._fk!==fk){view._fk=fk;festApply();hdr()}}catch(e){}try{vine()}catch(e){}if(tab=='st'&&!stM)stM=today().slice(0,7);saveNav();
 const m=$('#m'),T0=today(),pend=S.tk.filter(t=>!t.done),due=pend.filter(t=>!(t.due&&t.due>T0)),pn=pend.length,dn=S.tk.length-pn;
 if(tab=='home')m.innerHTML=`${festBanner()}${coToday()}${board()}<div class="hdiv" aria-hidden="true"></div><div class="quick"><button id="qex" onclick="qexClick(event)" oncontextmenu="return false" aria-label="Crear gasto. Mantené apretado para elegir una categoría"><b>${ic('receipt',24)}</b>Crear gasto</button><button onclick="sheet('tk')"><b>${ic('sword',24)}</b>Crear misión</button><button onclick="sheet('nt')"><b>${ic('note',24)}</b>Crear nota</button></div>${supBtn()}<h2>Cuentas al día</h2>${sum()}<h2>Misiones pendientes (${due.length})</h2><div class="scrw"><div class="scr" id="l1"></div></div><h2>Notas</h2><div id="l2"></div>`;
 if(tab=='ex')m.innerHTML=`<div class="sum">${sum(1)}</div><div id="sumsp" aria-hidden="true"></div>${srch('Buscar por nombre, monto, categoría, mes, propios o dólares',q.ex,"'ex'")}<div id="l1"></div>`;if(tab=='ex')requestAnimationFrame(sumScroll);
@@ -1889,15 +1926,12 @@ if(tab=='rn')m.innerHTML=realmView();
 if(tab=='co')m.innerHTML=coView();
 if(tab=='tk')m.innerHTML=`<div class="seg"><button class="${seg.tk=='todo'?'on':''}" onclick="seg.tk='todo';view()">Pendientes (${pn})</button><button class="${seg.tk=='ok'?'on':''}" onclick="seg.tk='ok';view()">Realizadas (${dn})</button></div>${srch(seg.tk=='ok'?'Buscar en realizadas':'Buscar en pendientes',q[seg.tk],'seg.tk')}<div id="l1"></div>`;
 if(tab=='nt'){const sn=supN();m.innerHTML=`<div class="seg"><button class="${seg.nt=='on'?'on':''}" onclick="seg.nt='on';view()">Notas (${S.nt.filter(n=>!n.arc).length})</button><button class="${seg.nt=='sup'?'on':''}" onclick="goSup()">${ic('cart',16)}Súper${sn?` (${sn})`:''}</button><button class="${seg.nt=='arc'?'on':''}" onclick="seg.nt='arc';view()">${ic('folder',16)}Archivo (${S.nt.filter(n=>n.arc).length})</button></div>${seg.nt=='sup'?'':srch('Buscar notas por título o texto',q.nt,"'nt'")}<div id="l1" class="wall${seg.nt=='sup'?' sup':''}"></div>`}
-$('#fab').style.display=tab=='home'||tab=='st'||tab=='rn'||(tab=='nt'&&seg.nt=='sup')?'none':'grid';$('#fab').innerHTML=ic('plus',28,2.4);
-const nt=tab=='st'?'ex':tab;
-const nq=notif();$('#nav').innerHTML=[['home','home','Inicio'],['ex','receipt','Gastos'],['tk','sword','Misiones'],['nt','note','Notas'],['co','pot','Cocina'],['rn','castle','Reino']].map(([k,i,l])=>`<button class="${nt==k?'on':''}" onclick="${k=='nt'?`if(seg.nt=='sup')seg.nt='on';`:''}go('${k}')">${ic(i,22)}${l}${k=='rn'&&nq?`<span class="dotn" aria-label="${nq} pedidos"></span>`:''}</button>`).join('');
-$('#m').classList.toggle('woodwall',tab=='nt');$('.app').classList.toggle('woody',tab=='nt');hdr();list();glowAll();if(coCtx&&$('#sh').classList.contains('open')&&!$('#sh').classList.contains('closing'))coCtx()}
+chrome();$('#m').classList.toggle('woodwall',tab=='nt');hdr();list();glowAll();if(coCtx&&$('#sh').classList.contains('open')&&!$('#sh').classList.contains('closing'))coCtx()}
 const LT='<svg class="lt" width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 1C13.5 7 13.5 18 7 25C.5 18 .5 7 7 1Z" fill="currentColor"/><path d="M7 4.5V23M7 10l3-2.5M7 15l-3-2.5M7 19l3-2.5" stroke="rgba(30,45,20,.35)" stroke-width="1" stroke-linecap="round" fill="none"/></svg>';
 function upd(el,mv){const g=el.parentElement.querySelector(':scope>.vine');if(!g)return;const h=el.clientHeight,sh=el.scrollHeight;if(sh<=h+2){g.style.display='none';return}g.style.display='';
 const lf=g.firstElementChild,y=6+el.scrollTop/(sh-h)*(h-38),v=mv?el.scrollTop-(g.ly||0):0;g.ly=el.scrollTop;const r=Math.max(-20,Math.min(20,v*.9));
 lf.style.transform=`translateY(${y}px) rotate(${r}deg)`;clearTimeout(g.rt);if(r)g.rt=setTimeout(()=>{lf.style.transform=`translateY(${y}px) rotate(0deg)`},160)}
-function glow(el){let g=el.parentElement.querySelector(':scope>.vine');if(!g){g=document.createElement('div');g.className='vine';g.innerHTML=LT;el.parentElement.appendChild(g);el.addEventListener('scroll',()=>{upd(el,1);g.classList.add('hot');clearTimeout(g.t);g.t=setTimeout(()=>g.classList.remove('hot'),900)},{passive:true})}upd(el)}
+function glow(el){let g=el.parentElement.querySelector(':scope>.vine');if(!g){g=document.createElement('div');g.className='vine';g.innerHTML=LT;el.parentElement.appendChild(g)}if(!el._gl){el._gl=1;el.addEventListener('scroll',()=>{const g=el.id!='mo'&&el.parentElement&&el.parentElement.querySelector(':scope>.vine');if(!g)return;upd(el,1);g.classList.add('hot');clearTimeout(g.t);g.t=setTimeout(()=>g.classList.remove('hot'),900)},{passive:true})}upd(el)}
 function glowAll(){requestAnimationFrame(()=>{glow($('#m'));const s=$('.scr');if(s)glow(s);document.querySelectorAll('ul.li.more').forEach(glow)})}
 function paint(){list();glowAll()}
 function carS(el){ci=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i==ci))}
@@ -1916,7 +1950,7 @@ const html=months(now,ok?'dd':'c').map(([k,a])=>`<div class="mh"><b>${ml(k)}</b>
 l.innerHTML=html||(s?E2('bola','No encontramos misiones con ese título.'):ok?E2('libro','Cuando completen misiones, aparecen acá.'):E2('dragon','Todo al día. Tocá + para sumar una misión.'))}
 if(tab=='nt'&&seg.nt=='sup'){l.innerHTML=supView();return}
 if(tab=='nt'){const a=seg.nt=='arc',s=q.nt.trim(),qn=norm(s),it=S.nt.filter(n=>!!n.arc==a&&(!s||norm(n.t+' '+(n.x||'')+' '+(n.items||[]).map(x=>x.t).join(' ')).includes(qn)));l.innerHTML=it.map(ntCard).join('')||(s?E2('bola','No encontramos notas con esa búsqueda.'):a?E2('arcon','No hay notas archivadas.'):E2('pluma','No hay notas. Tocá + para escribir una o armar una lista.'))}}
-function go(k){if(k!=tab&&!go.bk){navS.push(tab);if(navS.length>30)navS.shift()}const a=TORD.indexOf(tab),b=TORD.indexOf(k);_tdir=a<0||b<0||a==b?'':b>a?'tin-r':'tin-l';tab=k;armed=null;$('#m').scrollTop=0;sumC=false;saveNav();view();tabAnim()}
+function go(k){swEnd();if(k!=tab&&!go.bk){navS.push(tab);if(navS.length>30)navS.shift()}const a=TORD.indexOf(tab),b=TORD.indexOf(k);_tdir=a<0||b<0||a==b?'':b>a?'tin-r':'tin-l';tab=k;armed=null;$('#m').scrollTop=0;sumC=false;saveNav();view();tabAnim()}
 let navS=[];
 /* Botón atrás del celular: vuelve a la pantalla anterior en vez de cerrar la app */
 function backStep(){const sh=$('#sh');if(sh&&sh.classList.contains('open')){closeSheet();return true}
