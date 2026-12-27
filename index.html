@@ -2,7 +2,7 @@
 <html lang="es" class="realm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="5e8b30d9a1"><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="71d4c6b2e8"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -2047,10 +2047,11 @@ function vozFill(){const r=vz,on=(i,v)=>{const e=$(i);if(e)e.checked=v};sheet(r.
 function vozFix(){vozKeep();vozFill()}
 function vozSave(){vozKeep();const r=vz,e=$('#vzer'),bad=(t,i)=>{e.textContent=t;e.hidden=false;$(i).focus()};if(!r.t)return bad(r.k=='tk'?'Falta decir qué hay que hacer.':'Falta decir qué fue.','#vzt');if(r.k=='ex'&&!r.m)return bad('Falta el monto.','#vzm');
  if(snapWait())return;const k=r.k;vozFill();save({preventDefault(){}},k);vz=null}
-/* Accesos directos (widget e ícono): #gasto, #mision y #nota abren la ventana de carga; #inicio va al inicio */
-const GOH={'#gasto':'ex','#mision':'tk','#nota':'nt','#inicio':'home'};
+/* Accesos directos (widget e ícono): #gasto, #mision y #nota abren la ventana de carga; #inicio va al inicio y #voz abre el micrófono */
+const GOH={'#gasto':'ex','#mision':'tk','#nota':'nt','#inicio':'home','#voz':'voz'};
 function goNew(){const k=GOH[location.hash.toLowerCase()];if(!k||!goNew.ok||snapMode)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
  const s=$('#sh');if(s.classList.contains('open')&&[...s.querySelectorAll('input:not([type=hidden]),textarea')].some(i=>/^(text|number|textarea)$/.test(i.type)&&i.value!=i.defaultValue)){toast('Guardá o cerrá lo que estabas cargando');return}
+ if(k=='voz'){vozOpen();return}
  if(k=='home'){if(s.classList.contains('open'))closeSheet();gF=null;if(tab!='home')go('home');$('#m').scrollTop=0;return}
  sheet(k);const f=$('#f1');if(f)try{f.focus()}catch(e){}}
 addEventListener('hashchange',goNew);
