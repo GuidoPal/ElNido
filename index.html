@@ -2,7 +2,7 @@
 <html lang="es" class="realm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Castillo</title>
-<!--PWA--><meta name="nido-build" content="c93e5a17d4"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
+<!--PWA--><meta name="nido-build" content="d57f2b90ae"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#6b4426"><meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="El Castillo">
 <link rel="apple-touch-icon" href="castillo-180.png"><link rel="icon" href="castillo-192.png"><!--PWA-END-->
@@ -752,6 +752,7 @@ nav button{min-width:0;font-size:11.5px}
 .vseg{display:flex;gap:3px;background:var(--bg);border-radius:13px;padding:3px}.vseg label{flex:1;min-width:0;display:block;cursor:pointer}.vseg input{position:absolute;opacity:0;width:1px;height:1px}.vseg label>span{display:grid;place-items:center;text-align:center;min-height:36px;border-radius:10px;padding:3px 6px;font:700 13.5px/1.15 var(--sans);color:var(--mut)}
 .vseg input:checked+span{background:var(--a);color:var(--on-a)}.vseg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:1px}.vseg em{display:flex;align-items:center;gap:2px;font-style:normal;font-size:12px}
 .vcu{background:var(--bg);border-radius:16px;padding:6px 12px 12px}.vcu .vseg{background:var(--card)}.vcu .vrow+.vrow{margin-top:6px}.vcu p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.vmil{justify-self:start;border:0;border-radius:14px;background:var(--a);color:var(--on-a);font:700 14.5px var(--sans);padding:10px 14px;cursor:pointer}
 .vits{display:grid;gap:6px}.vit{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:3px 4px 3px 4px}.vit input{flex:1;min-width:0;border-color:transparent;background:none;font-weight:700;padding:8px}.vit small{flex:none;max-width:38%;color:var(--mut);font-size:12.5px;text-align:right}.vit small.ya{color:var(--ink);font-weight:700}.vit .lx{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}
 .vbt{display:flex;gap:8px;margin-top:4px}.vbt button{flex:1;padding:12px}.vre{border:0;background:none;color:var(--mut);font:700 13.5px var(--sans);display:flex;gap:6px;justify-content:center;align-items:center;padding:8px;cursor:pointer}
 </style></head>
@@ -2029,7 +2030,14 @@ function vozLi(raw,force){let s=raw.trim().replace(/\s+/g,' ').replace(/[.!?¡¿
 const vzSt=(t,id)=>id=='new'?'':liWhat(liGet(id),vzItem(t)),vzDup=(t,id)=>vzSt(t,id)=='dup';
 const vzLab=(t,id)=>{if(!t)return['',''];const w=vzSt(t,id);return w?['ya',{dup:'Ya está en la lista',back:'De nuevo por comprar',qty:'Cambia la cantidad'}[w]]:['',secName(secOf(vzItem(t))).split(',')[0]]};
 function vzItem(t){const i=vzIng(t),b=vzBase(t),o={id:rid(),t:t.slice(0,60),ok:null};if(i)o.ing=i.id;else if(b!=t)o.sec=secGuess(b);return o}
-function vozParse(raw,kind){if(!kind||kind=='li'){const l=vozLi(raw,kind);if(l)return l}const T=vzTok(raw),r={raw:raw.trim(),nt:[]};let n=T.map(x=>x.t).join(' ');
+/* El dictado escribe los montos de muchas formas ("67,000", "67 000", "$67mil", "67.000$"): acá quedan todas como 67.000. La misma regla que usa el reloj. No toca cantidades como "1,500 kg" */
+function vzMon(t){return String(t).replace(/[\u00a0\u202f\u2009]/g,' ')
+ .replace(/(^|[^\d.,])([1-9]\d{0,2}(?:,\d{3})+)(?:\.(\d{1,2}))?(?![\d,]|\.\d|\s*(?:kg|kilos?|gramos?|grs?|litros?|lts?|ml)\b)/gi,(m,a,n,d)=>a+n.replace(/,/g,'.')+(d?','+d:''))
+ .replace(/(^|[^\d.,])([1-9]\d{0,2}(?: \d{3})* 000)(?![\d.,]\d|\d)/g,(m,a,n)=>a+n.replace(/ /g,'.'))
+ .replace(/\bAR\s?\$\s*|\bARS\s*(?=\d)/gi,'$$').replace(/(\d)\s*ARS\b/gi,'$1 pesos')
+ .replace(/(^|\s)(\d[\d.,]*)\s?\$(?=\s|$|[.,;])/g,'$1$$$2')
+ .replace(/(\d)(mil|lucas?|palos?|millones|millon|millón)\b/gi,'$1 $2').replace(/(\d) k\b/gi,'$1k')}
+function vozParse(raw,kind){raw=vzMon(raw);if(!kind||kind=='li'){const l=vozLi(raw,kind);if(l)return l}const T=vzTok(raw),r={raw:raw.trim(),nt:[]};let n=T.map(x=>x.t).join(' ');
  const N='(\\d+(?:\\.\\d+)?)',take=re=>{const m=n.match(re);if(!m||!m[0].trim())return null;n=n.slice(0,m.index)+m[0].replace(/[^ ]/g,'\u0001')+n.slice(m.index+m[0].length);return m};
  const G='[\\s\\u0001]*',rest=(lead,tail)=>{let s=T.filter(x=>!n.slice(x.i,x.j).replace(/\u0001$/,z=>/[,;:]$/.test(x.t)?'':z).includes('\u0001')).map(x=>x.o).join(' '),a;do{a=s;s=s.replace(/^[\s,.;:\-]+|[\s,;:\-]+$/g,'').replace(lead,'').replace(tail,'')}while(s!=a);s=s.replace(/\.$/,'');return s?s[0].toUpperCase()+s.slice(1):''};
  const iT=n.search(/\b(mision(es)?|tareas?)\b/),iE=n.search(/\b(gast(o|os|e|amos|aron)|compre|compramos|pag(ue|amos|o))\b/),mon=/\$|\b(pesos|dolares|usd|cuotas?)\b/.test(n);
@@ -2114,6 +2122,7 @@ function vozTry(t,k){vozStop();vz=vozParse(t,k);vib(12);vozCard()}
 /* 4. Tarjeta de confirmación */
 const vzSeg=(n,L,v,f)=>`<div class="vseg" role="radiogroup" aria-label="${n}">${L.map(([k,l])=>`<label><input type="radio" name="vz-${f}" value="${k}"${String(k)==String(v)?' checked':''} onchange="vozSet('${f}',this.value)"><span>${l}</span></label>`).join('')}</div>`;
 const vzRow=(l,v)=>`<div class="vrow"><span>${l}</span><div>${v}</div></div>`;
+function vozMil(){vozKeep();vz.m=Math.round(vz.m*1e5)/100;vozCard(1)}
 function vozSet(f,v){vozKeep();vz[f]=f=='dif'||f=='nx'?+v:f=='per'?+v||0:v;if(f=='dif')vz.nt=[];vozCard(1)}
 function vozKeep(){if(vz&&vz.k=='li'){const L=[...document.querySelectorAll('#voz .vit input')];if(L.length)vz.it=L.map(e=>e.value.trim());return}if($('#vzt'))vz.t=$('#vzt').value.trim();if($('#vzm')){const m=+$('#vzm').value;vz.m=m>0?m:null}}
 function vozCard(keep){const r=vz,st=keep&&$('#voz')?$('#voz').scrollTop:0,say=`<p class="vq">“${esc(r.raw)}”</p>`;let b='';
@@ -2122,7 +2131,7 @@ function vozCard(keep){const r=vz,st=keep&&$('#voz')?$('#voz').scrollTop:0,say=`
  const ti=`<label class="vti">${r.k=='tk'?'¿Qué hay que hacer?':'¿Qué fue?'}<input id="vzt" value="${esc(r.t)}" placeholder="${r.k=='tk'?'Ej: Limpiar el horno':'Ej: Verdulería'}" autocomplete="off"></label>`;
  if(r.k=='tk')b=ti+vzRow('Dificultad',vzSeg('Dificultad',[1,2,3].map(n=>[n,`${DIF[n]}<em>${COIN(12)}${MANA(12)}${GOLD[n]}</em>`]),r.dif,'dif'))+vzRow('Repetición',`<b>${r.fq?`${fqName(r.fq)}, desde ${r.due==today()?'hoy':'el '+fd(r.due)}`:'Sin repetición'}</b>`);
  else{const g=!r.own&&actGrp(),p=r.m?vzPer(r):0,mo=addMonths(today().slice(0,7),r.nx||0),d=r.d==today()?'Hoy':r.d==addDays(today(),-1)?'Ayer':fd(r.d);
-  b=`<div class="vam"><label>${r.q?(r.per?'Cada cuota':'Total'):'Monto'}<span><i>${r.cur?'US$':'$'}</i><input id="vzm" type="number" min="0.01" step="any" inputmode="decimal" placeholder="0" value="${r.m||''}"${r.q?' onchange="vozKeep();vozCard(1)"':''}></span></label>${vzSeg('Moneda',[['','$'],['usd','US$']],r.cur,'cur')}</div>`+ti
+  b=`<div class="vam"><label>${r.q?(r.per?'Cada cuota':'Total'):'Monto'}<span><i>${r.cur?'US$':'$'}</i><input id="vzm" type="number" min="0.01" step="any" inputmode="decimal" placeholder="0" value="${r.m||''}"${r.q?' onchange="vozKeep();vozCard(1)"':''}></span></label>${vzSeg('Moneda',[['','$'],['usd','US$']],r.cur,'cur')}</div>${r.m>0&&r.m<1000&&!r.cur&&!r.q?`<button type="button" class="vmil" onclick="vozMil()">¿Eran ${money(r.m*1000)}?</button>`:''}`+ti
   +vzRow('Categoría',`<select id="vzc" aria-label="Categoría" onchange="vozSet('cat',this.value)">${[...cats(),NOCAT].map(c=>`<option value="${c[0]}"${c[0]==r.cat?' selected':''}>${esc(c[1])}</option>`).join('')}</select>`)
   +(r.own?vzRow('Tipo','<b>Gasto propio</b><small>No entra en las cuentas de los dos</small>'):vzRow(r.q||r.fix?'Paga':'Pagó',vzSeg('Quién pagó',[['a',P.a],['b',P.b]],r.by,'by'))+vzRow('Reparto',`<b>${r.pb==50?'50 / 50':r.pb==100?'100% '+P.b:r.pb==0?'100% '+P.a:`${100-r.pb}% ${P.a} · ${r.pb}% ${P.b}`}</b>`))
   +(r.q?`<div class="vcu">${vzRow('El monto es',vzSeg('El monto es',[[0,'El total'],[1,'De cada cuota']],r.per?1:0,'per'))}${vzRow('Primera cuota',vzSeg('Primera cuota',[[0,'Este mes'],[1,'El que viene']],r.nx,'nx'))}<p>${r.m?`<b>${r.q} ${r.q==1?'cuota':'cuotas'} de ${money(p,r.cur)}</b> · total ${money(r.per?p*r.q:r.m,r.cur)}<br>De ${ml(mo).toLowerCase()} a ${ml(addMonths(mo,r.q-1)).toLowerCase()}`:'Falta el monto'}</p></div>`
